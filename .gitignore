@@ -36,3 +36,8 @@ __pycache__/
 .DS_Store
 Thumbs.db
 .vscode/settings.json
+
+# Paquetes locales de entrega (PDF/ZIP pesados fuera del repositorio de codigo)
+/Equipo*_Asissta_Cierre/
+/Equipo*_Asissta_Cierre.zip
+/TEXTO_EN_LINEA_PARA_ENTREGAR.md
