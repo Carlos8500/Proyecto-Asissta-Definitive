@@ -1,0 +1,624 @@
+/* ==========================================================================
+   Asissta — Sistema de Diseño UX/UI Responsivo, 5 Temas de Color y Accesibilidad
+   ========================================================================== */
+
+/* ── Tema 1: Azul Asissta (Predeterminado) ───────────────────────────────── */
+:root,
+html[data-theme="asissta"] {
+  --c-primary: 0 87 217;
+  --c-primary-container: 0 70 176;
+  --c-on-primary: 255 255 255;
+  --c-primary-fixed: 219 234 254;
+  --c-primary-fixed-dim: 147 197 253;
+  --c-on-primary-fixed: 10 37 64;
+  --c-on-primary-fixed-variant: 0 70 176;
+  --c-secondary: 71 85 105;
+  --c-secondary-container: 226 232 240;
+  --c-on-secondary-container: 51 65 85;
+  --c-tertiary: 0 130 155;
+  --c-tertiary-container: 0 105 125;
+  --c-tertiary-fixed: 207 250 254;
+  --c-on-tertiary-fixed: 8 51 68;
+  --c-on-tertiary-fixed-variant: 21 94 117;
+  --c-surface: 244 247 251;
+  --c-surface-lowest: 255 255 255;
+  --c-surface-low: 241 245 249;
+  --c-surface-mid: 232 238 245;
+  --c-surface-high: 221 229 240;
+  --c-on-surface: 15 23 42;
+  --c-on-surface-variant: 71 85 105;
+  --c-outline: 100 116 139;
+  --c-outline-variant: 220 228 239;
+  --c-error: 220 38 38;
+  --c-error-container: 254 226 226;
+  --c-on-error-container: 153 27 27;
+  --c-inverse-surface: 15 23 42;
+  --c-inverse-on-surface: 248 250 252;
+  --c-inverse-primary: 56 189 248;
+
+  --grad-btn: linear-gradient(135deg, #0057d9 0%, #0077e6 55%, #0099c6 100%);
+  --grad-hero: linear-gradient(145deg, #061c3d 0%, #003e99 48%, #007da8 85%, #00a8b5 100%);
+  --auth-bg: radial-gradient(circle at 12% 18%, rgba(0, 119, 255, 0.11), transparent 42%),
+             radial-gradient(circle at 88% 82%, rgba(6, 214, 160, 0.11), transparent 44%),
+             radial-gradient(circle at 85% 12%, rgba(0, 180, 216, 0.08), transparent 36%);
+  --header-glass: rgba(255, 255, 255, 0.9);
+  --bottom-nav-bg: rgba(255, 255, 255, 0.95);
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05), 0 4px 12px rgba(15, 23, 42, 0.03);
+  --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --logo-filter: none;
+}
+
+/* ── Tema 2: Modo Oscuro (Nocturno) ──────────────────────────────────────── */
+html[data-theme="oscuro"] {
+  color-scheme: dark;
+  --c-primary: 56 189 248;
+  --c-primary-container: 14 165 233;
+  --c-on-primary: 8 24 44;
+  --c-primary-fixed: 12 45 78;
+  --c-primary-fixed-dim: 2 132 199;
+  --c-on-primary-fixed: 224 242 254;
+  --c-on-primary-fixed-variant: 125 211 252;
+  --c-secondary: 148 163 184;
+  --c-secondary-container: 30 41 59;
+  --c-on-secondary-container: 226 232 240;
+  --c-tertiary: 45 212 191;
+  --c-tertiary-container: 20 184 166;
+  --c-tertiary-fixed: 17 58 63;
+  --c-on-tertiary-fixed: 204 251 241;
+  --c-on-tertiary-fixed-variant: 94 234 212;
+  --c-surface: 11 17 32;
+  --c-surface-lowest: 17 24 39;
+  --c-surface-low: 30 41 59;
+  --c-surface-mid: 39 52 73;
+  --c-surface-high: 51 65 85;
+  --c-on-surface: 241 245 249;
+  --c-on-surface-variant: 148 163 184;
+  --c-outline: 148 163 184;
+  --c-outline-variant: 51 65 85;
+  --c-error: 248 113 113;
+  --c-error-container: 69 20 26;
+  --c-on-error-container: 254 202 202;
+  --c-inverse-surface: 241 245 249;
+  --c-inverse-on-surface: 15 23 42;
+  --c-inverse-primary: 0 87 217;
+
+  --grad-btn: linear-gradient(135deg, #0284c7 0%, #0ea5e9 60%, #14b8a6 100%);
+  --grad-hero: linear-gradient(145deg, #020617 0%, #0f172a 50%, #0c4a6e 100%);
+  --auth-bg: radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.14), transparent 44%),
+             radial-gradient(circle at 88% 82%, rgba(20, 184, 166, 0.12), transparent 44%);
+  --header-glass: rgba(17, 24, 39, 0.9);
+  --bottom-nav-bg: rgba(17, 24, 39, 0.96);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.38), 0 4px 12px rgba(0, 0, 0, 0.22);
+  --shadow-md: 0 6px 22px rgba(0, 0, 0, 0.48);
+  --logo-filter: brightness(1.22) saturate(1.12) drop-shadow(0 0 6px rgba(56, 189, 248, 0.28));
+}
+
+/* ── Tema 3: Terracota Gourmet ───────────────────────────────────────────── */
+html[data-theme="terracota"] {
+  --c-primary: 184 67 11;
+  --c-primary-container: 154 52 18;
+  --c-on-primary: 255 255 255;
+  --c-primary-fixed: 255 237 213;
+  --c-primary-fixed-dim: 253 186 116;
+  --c-on-primary-fixed: 67 20 7;
+  --c-on-primary-fixed-variant: 154 52 18;
+  --c-secondary: 87 83 78;
+  --c-secondary-container: 231 229 228;
+  --c-on-secondary-container: 68 64 60;
+  --c-tertiary: 180 83 9;
+  --c-tertiary-container: 146 64 14;
+  --c-tertiary-fixed: 254 243 199;
+  --c-on-tertiary-fixed: 69 26 3;
+  --c-on-tertiary-fixed-variant: 146 64 14;
+  --c-surface: 251 248 244;
+  --c-surface-lowest: 255 255 255;
+  --c-surface-low: 245 240 235;
+  --c-surface-mid: 238 230 222;
+  --c-surface-high: 229 218 207;
+  --c-on-surface: 28 25 23;
+  --c-on-surface-variant: 87 83 78;
+  --c-outline: 120 113 108;
+  --c-outline-variant: 231 220 209;
+  --c-error: 220 38 38;
+  --c-error-container: 254 226 226;
+  --c-on-error-container: 153 27 27;
+  --c-inverse-surface: 28 25 23;
+  --c-inverse-on-surface: 250 250 249;
+  --c-inverse-primary: 251 146 60;
+
+  --grad-btn: linear-gradient(135deg, #b8430b 0%, #d95d1e 55%, #d97706 100%);
+  --grad-hero: linear-gradient(145deg, #431407 0%, #9a3412 52%, #c2410c 85%, #d97706 100%);
+  --auth-bg: radial-gradient(circle at 15% 20%, rgba(194, 65, 12, 0.11), transparent 44%),
+             radial-gradient(circle at 85% 80%, rgba(217, 119, 6, 0.11), transparent 44%);
+  --header-glass: rgba(255, 255, 255, 0.9);
+  --bottom-nav-bg: rgba(255, 255, 255, 0.95);
+  --shadow-sm: 0 1px 2px rgba(28, 25, 23, 0.05), 0 4px 12px rgba(28, 25, 23, 0.03);
+  --shadow-md: 0 4px 16px rgba(28, 25, 23, 0.08);
+  --logo-filter: sepia(1) hue-rotate(-22deg) saturate(3.4) brightness(0.95);
+}
+
+/* ── Tema 4: Esmeralda Fresco ────────────────────────────────────────────── */
+html[data-theme="esmeralda"] {
+  --c-primary: 4 120 87;
+  --c-primary-container: 6 95 70;
+  --c-on-primary: 255 255 255;
+  --c-primary-fixed: 209 250 229;
+  --c-primary-fixed-dim: 110 231 183;
+  --c-on-primary-fixed: 6 78 59;
+  --c-on-primary-fixed-variant: 4 120 87;
+  --c-secondary: 71 85 105;
+  --c-secondary-container: 226 232 240;
+  --c-on-secondary-container: 51 65 85;
+  --c-tertiary: 15 118 110;
+  --c-tertiary-container: 17 94 89;
+  --c-tertiary-fixed: 204 251 241;
+  --c-on-tertiary-fixed: 19 78 74;
+  --c-on-tertiary-fixed-variant: 15 118 110;
+  --c-surface: 242 250 246;
+  --c-surface-lowest: 255 255 255;
+  --c-surface-low: 235 245 240;
+  --c-surface-mid: 222 238 231;
+  --c-surface-high: 209 231 221;
+  --c-on-surface: 15 23 42;
+  --c-on-surface-variant: 71 85 105;
+  --c-outline: 100 116 139;
+  --c-outline-variant: 209 231 221;
+  --c-error: 220 38 38;
+  --c-error-container: 254 226 226;
+  --c-on-error-container: 153 27 27;
+  --c-inverse-surface: 6 78 59;
+  --c-inverse-on-surface: 236 253 245;
+  --c-inverse-primary: 52 211 153;
+
+  --grad-btn: linear-gradient(135deg, #047857 0%, #059669 55%, #0d9488 100%);
+  --grad-hero: linear-gradient(145deg, #022c22 0%, #065f46 50%, #047857 82%, #0d9488 100%);
+  --auth-bg: radial-gradient(circle at 12% 18%, rgba(5, 150, 105, 0.11), transparent 44%),
+             radial-gradient(circle at 88% 82%, rgba(13, 148, 136, 0.11), transparent 44%);
+  --header-glass: rgba(255, 255, 255, 0.9);
+  --bottom-nav-bg: rgba(255, 255, 255, 0.95);
+  --shadow-sm: 0 1px 2px rgba(6, 78, 59, 0.05), 0 4px 12px rgba(6, 78, 59, 0.03);
+  --shadow-md: 0 4px 16px rgba(6, 78, 59, 0.08);
+  --logo-filter: hue-rotate(-55deg) saturate(1.08) brightness(0.92);
+}
+
+/* ── Tema 5: Amatista Moderno ────────────────────────────────────────────── */
+html[data-theme="violeta"] {
+  --c-primary: 109 40 217;
+  --c-primary-container: 91 33 182;
+  --c-on-primary: 255 255 255;
+  --c-primary-fixed: 237 233 254;
+  --c-primary-fixed-dim: 196 181 253;
+  --c-on-primary-fixed: 46 16 101;
+  --c-on-primary-fixed-variant: 91 33 182;
+  --c-secondary: 71 85 105;
+  --c-secondary-container: 226 232 240;
+  --c-on-secondary-container: 51 65 85;
+  --c-tertiary: 147 51 234;
+  --c-tertiary-container: 126 34 206;
+  --c-tertiary-fixed: 243 232 255;
+  --c-on-tertiary-fixed: 59 7 100;
+  --c-on-tertiary-fixed-variant: 126 34 206;
+  --c-surface: 247 245 252;
+  --c-surface-lowest: 255 255 255;
+  --c-surface-low: 241 238 249;
+  --c-surface-mid: 232 226 246;
+  --c-surface-high: 221 213 242;
+  --c-on-surface: 15 23 42;
+  --c-on-surface-variant: 71 85 105;
+  --c-outline: 100 116 139;
+  --c-outline-variant: 226 218 242;
+  --c-error: 220 38 38;
+  --c-error-container: 254 226 226;
+  --c-on-error-container: 153 27 27;
+  --c-inverse-surface: 30 27 75;
+  --c-inverse-on-surface: 245 243 255;
+  --c-inverse-primary: 196 181 253;
+
+  --grad-btn: linear-gradient(135deg, #6d28d9 0%, #7c3aed 55%, #9333ea 100%);
+  --grad-hero: linear-gradient(145deg, #1e1b4b 0%, #4c1d95 50%, #6d28d9 85%, #9333ea 100%);
+  --auth-bg: radial-gradient(circle at 12% 18%, rgba(109, 40, 217, 0.11), transparent 44%),
+             radial-gradient(circle at 88% 82%, rgba(147, 51, 234, 0.11), transparent 44%);
+  --header-glass: rgba(255, 255, 255, 0.9);
+  --bottom-nav-bg: rgba(255, 255, 255, 0.95);
+  --shadow-sm: 0 1px 2px rgba(46, 16, 101, 0.05), 0 4px 12px rgba(46, 16, 101, 0.03);
+  --shadow-md: 0 4px 16px rgba(46, 16, 101, 0.08);
+  --logo-filter: hue-rotate(60deg) saturate(1.18) brightness(0.92);
+}
+
+/* ── Logo dinámico de Asissta adaptado al tema activo ────────────────────── */
+img[src*="logo-asissta.png"] {
+  filter: var(--logo-filter, none);
+  transition: filter 0.25s ease;
+}
+
+/* ── Base y tipografía ───────────────────────────────────────────────────── */
+html, body {
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+body {
+  overscroll-behavior-y: none;
+  background-color: rgb(var(--c-surface));
+  color: rgb(var(--c-on-surface));
+}
+
+@media (max-width: 767px) {
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Ajuste de badges de estado de Tailwind en Modo Oscuro */
+html[data-theme="oscuro"] .bg-amber-50\/90,
+html[data-theme="oscuro"] .bg-amber-100 {
+  background-color: rgba(245, 158, 11, 0.18) !important;
+  color: #fde68a !important;
+  border-color: rgba(245, 158, 11, 0.35) !important;
+}
+html[data-theme="oscuro"] .bg-emerald-50,
+html[data-theme="oscuro"] .bg-emerald-50\/90,
+html[data-theme="oscuro"] .bg-emerald-100 {
+  background-color: rgba(16, 185, 129, 0.18) !important;
+  color: #a7f3d0 !important;
+  border-color: rgba(16, 185, 129, 0.35) !important;
+}
+html[data-theme="oscuro"] .text-amber-800,
+html[data-theme="oscuro"] .text-amber-900 {
+  color: #fde68a !important;
+}
+html[data-theme="oscuro"] .text-emerald-700,
+html[data-theme="oscuro"] .text-emerald-800,
+html[data-theme="oscuro"] .text-emerald-900 {
+  color: #a7f3d0 !important;
+}
+
+/* Componentes reutilizables */
+.asissta-auth-bg {
+  background-color: rgb(var(--c-surface));
+  background-image: var(--auth-bg);
+}
+
+.asissta-hero-panel {
+  background: var(--grad-hero);
+  position: relative;
+  overflow: hidden;
+}
+
+.asissta-hero-panel::before {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  background:
+    radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.16), transparent 45%),
+    radial-gradient(circle at 80% 75%, rgba(255, 255, 255, 0.12), transparent 45%);
+  pointer-events: none;
+}
+
+.asissta-btn-gradient {
+  background-image: var(--grad-btn);
+  color: #ffffff !important;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.asissta-btn-gradient:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 8px 20px -6px rgb(var(--c-primary) / 0.45);
+}
+
+.asissta-btn-gradient:active {
+  transform: scale(0.985);
+}
+
+.asissta-card {
+  background: rgb(var(--c-surface-lowest));
+  border: 1px solid rgb(var(--c-outline-variant) / 0.85);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
+}
+
+.asissta-card-hover:hover {
+  border-color: rgb(var(--c-primary) / 0.4);
+  box-shadow: var(--shadow-md);
+}
+
+.asissta-header-glass {
+  background: var(--header-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.asissta-input {
+  border: 1px solid rgb(var(--c-outline-variant));
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.asissta-input:focus {
+  outline: none;
+  border-color: rgb(var(--c-primary));
+  background-color: rgb(var(--c-surface-lowest));
+  box-shadow: 0 0 0 3px rgb(var(--c-primary) / 0.18);
+}
+
+.asissta-switch {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 46px;
+  height: 26px;
+  border-radius: 9999px;
+  background-color: rgb(var(--c-outline) / 0.42);
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.asissta-switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.28);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.asissta-switch:checked {
+  background-color: rgb(var(--c-primary));
+}
+
+.asissta-switch:checked::after {
+  transform: translateX(20px);
+}
+
+.asissta-switch:focus-visible {
+  outline: 3px solid rgb(var(--c-primary));
+  outline-offset: 2px;
+}
+
+.asissta-scroll-x {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.asissta-scroll-x::-webkit-scrollbar {
+  display: none;
+}
+
+.asissta-bottom-nav {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: var(--bottom-nav-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.08);
+}
+
+@keyframes asisstaFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.asissta-animate-in {
+  animation: asisstaFadeUp 0.22s ease-out both;
+}
+
+/* ==========================================================================
+   ACCESIBILIDAD GLOBAL (WCAG 2.1 AA / AAA)
+   ========================================================================== */
+
+/* Enlace "Saltar al contenido principal" visible al navegar con teclado */
+.asissta-skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 9999;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: rgb(var(--c-primary));
+  color: rgb(var(--c-on-primary));
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  transition: top 0.15s ease;
+}
+
+.asissta-skip-link:focus {
+  top: 14px;
+  outline: 3px solid #facc15;
+  outline-offset: 2px;
+}
+
+/* Región solo para lectores de pantalla */
+.asissta-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Foco de teclado accesible en toda la interfaz */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2.5px solid rgb(var(--c-primary));
+  outline-offset: 2px;
+}
+
+/* Escala de texto accesible */
+html.a11y-font-grande {
+  font-size: 112.5%;
+}
+html.a11y-font-grande body {
+  zoom: 1.08;
+}
+
+html.a11y-font-muy_grande {
+  font-size: 125%;
+}
+html.a11y-font-muy_grande body {
+  zoom: 1.18;
+}
+
+/* Alto contraste (WCAG AAA) */
+html.a11y-high-contrast:not([data-theme="oscuro"]) {
+  --c-surface: 255 255 255;
+  --c-surface-lowest: 255 255 255;
+  --c-surface-low: 243 244 246;
+  --c-on-surface: 0 0 0;
+  --c-on-surface-variant: 17 24 39;
+  --c-outline: 0 0 0;
+  --c-outline-variant: 17 24 39;
+}
+
+html.a11y-high-contrast[data-theme="oscuro"] {
+  --c-surface: 0 0 0;
+  --c-surface-lowest: 10 10 14;
+  --c-surface-low: 22 26 36;
+  --c-on-surface: 255 255 255;
+  --c-on-surface-variant: 241 245 249;
+  --c-outline: 255 255 255;
+  --c-outline-variant: 203 213 225;
+}
+
+html.a11y-high-contrast .asissta-card,
+html.a11y-high-contrast input,
+html.a11y-high-contrast select,
+html.a11y-high-contrast textarea,
+html.a11y-high-contrast button {
+  border-width: 2px !important;
+}
+
+html.a11y-high-contrast a {
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+
+/* Accesibilidad completa para el selector y barra de estado en tarjetas de pedidos */
+select.asissta-status-select {
+  background-color: rgb(var(--c-surface-lowest));
+  color: rgb(var(--c-on-surface));
+  border-color: rgb(var(--c-outline-variant));
+}
+
+select.asissta-status-select option {
+  background-color: rgb(var(--c-surface-lowest));
+  color: rgb(var(--c-on-surface));
+}
+
+select.asissta-status-select:focus-visible {
+  outline: 3px solid rgb(var(--c-primary)) !important;
+  outline-offset: 2px !important;
+}
+
+html.a11y-high-contrast:not([data-theme="oscuro"]) .asissta-status-bar,
+html.a11y-high-contrast:not([data-theme="oscuro"]) .asissta-status-badge {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border: 2px solid #000000 !important;
+}
+
+html.a11y-high-contrast:not([data-theme="oscuro"]) select.asissta-status-select,
+html.a11y-high-contrast:not([data-theme="oscuro"]) select.asissta-status-select option {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border: 2px solid #000000 !important;
+}
+
+html.a11y-high-contrast[data-theme="oscuro"] .asissta-status-bar,
+html.a11y-high-contrast[data-theme="oscuro"] .asissta-status-badge {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+}
+
+html.a11y-high-contrast[data-theme="oscuro"] select.asissta-status-select,
+html.a11y-high-contrast[data-theme="oscuro"] select.asissta-status-select option {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+}
+
+html.a11y-dyslexia select.asissta-status-select,
+html.a11y-dyslexia select.asissta-status-select option {
+  letter-spacing: 0.04em !important;
+  word-spacing: 0.14em !important;
+}
+
+/* Lectura fácil / Espaciado amplio (apoyo a dislexia y baja visión) */
+html.a11y-dyslexia body,
+html.a11y-dyslexia button,
+html.a11y-dyslexia input,
+html.a11y-dyslexia select,
+html.a11y-dyslexia textarea {
+  letter-spacing: 0.04em !important;
+  word-spacing: 0.14em !important;
+  line-height: 1.65 !important;
+}
+
+/* Resaltar foco de teclado */
+html.a11y-focus-highlight *:focus,
+html.a11y-focus-highlight *:focus-visible {
+  outline: 3.5px solid #f59e0b !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.28) !important;
+}
+
+/* Reducir animaciones y movimiento */
+html.a11y-reduce-motion *,
+html.a11y-reduce-motion *::before,
+html.a11y-reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .asissta-animate-in,
+  .animate-pulse,
+  .animate-spin {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* Scrollbar sutil en escritorio */
+@media (min-width: 768px) {
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--c-outline) / 0.3);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--c-outline) / 0.5);
+  }
+}

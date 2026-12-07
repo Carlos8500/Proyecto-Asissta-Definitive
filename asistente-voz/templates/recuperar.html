@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Asissta — Recuperar contraseña</title>
+  <link href="/static/favicon.ico" rel="icon" type="image/x-icon">
+  <link href="/static/favicon.ico" rel="shortcut icon">
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <link href="/static/asissta-ui.css" rel="stylesheet">
+  <script src="/static/asissta-prefs.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "rgb(var(--c-primary) / <alpha-value>)",
+            "primary-container": "rgb(var(--c-primary-container) / <alpha-value>)",
+            "on-primary": "rgb(var(--c-on-primary) / <alpha-value>)",
+            "primary-fixed": "rgb(var(--c-primary-fixed) / <alpha-value>)",
+            "on-primary-fixed": "rgb(var(--c-on-primary-fixed) / <alpha-value>)",
+            "tertiary": "rgb(var(--c-tertiary) / <alpha-value>)",
+            "tertiary-fixed": "rgb(var(--c-tertiary-fixed) / <alpha-value>)",
+            "on-tertiary-fixed": "rgb(var(--c-on-tertiary-fixed) / <alpha-value>)",
+            "surface": "rgb(var(--c-surface) / <alpha-value>)",
+            "surface-container-lowest": "rgb(var(--c-surface-lowest) / <alpha-value>)",
+            "surface-container-low": "rgb(var(--c-surface-low) / <alpha-value>)",
+            "surface-container": "rgb(var(--c-surface-mid) / <alpha-value>)",
+            "on-surface": "rgb(var(--c-on-surface) / <alpha-value>)",
+            "on-surface-variant": "rgb(var(--c-on-surface-variant) / <alpha-value>)",
+            "outline": "rgb(var(--c-outline) / <alpha-value>)",
+            "outline-variant": "rgb(var(--c-outline-variant) / <alpha-value>)",
+            "error": "rgb(var(--c-error) / <alpha-value>)",
+            "error-container": "rgb(var(--c-error-container) / <alpha-value>)",
+            "on-error-container": "rgb(var(--c-on-error-container) / <alpha-value>)"
+          },
+          borderRadius: { "DEFAULT": "0.375rem", "lg": "0.625rem", "xl": "1rem", "2xl": "1.25rem", "full": "9999px" },
+          fontFamily: {
+            "headline-md": ["Plus Jakarta Sans", "Inter", "sans-serif"],
+            "headline-sm": ["Plus Jakarta Sans", "Inter", "sans-serif"],
+            "body-md": ["Inter", "sans-serif"],
+            "body-sm": ["Inter", "sans-serif"],
+            "label-lg": ["Inter", "sans-serif"],
+            "label-md": ["Inter", "sans-serif"],
+            "label-sm": ["Inter", "sans-serif"]
+          },
+          fontSize: {
+            "headline-md": ["24px", { lineHeight: "32px", letterSpacing: "-0.015em", fontWeight: "700" }],
+            "headline-sm": ["20px", { lineHeight: "28px", letterSpacing: "-0.01em", fontWeight: "700" }],
+            "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+            "body-sm": ["12px", { lineHeight: "17px", fontWeight: "400" }],
+            "label-lg": ["14px", { lineHeight: "20px", fontWeight: "600" }],
+            "label-md": ["12px", { lineHeight: "16px", fontWeight: "500" }],
+            "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.02em", fontWeight: "600" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="asissta-auth-bg font-body-md text-body-md text-on-surface min-h-[100dvh] flex items-center justify-center p-4 sm:p-6">
+  <main class="w-full max-w-md bg-surface-container-lowest rounded-2xl p-6 sm:p-8 shadow-[0_18px_50px_rgba(15,23,42,0.09)] border border-outline-variant/80 asissta-animate-in">
+    <div class="flex flex-col w-full gap-5">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-surface-container-low border border-outline-variant/80 flex items-center justify-center p-1.5 shadow-sm shrink-0">
+          <img alt="Logo Asissta" class="w-full h-full object-contain" src="/static/logo-asissta.png">
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-label-sm text-label-sm uppercase tracking-wider text-primary">Asissta</span>
+          <h1 class="font-headline-md text-headline-md text-on-surface truncate">Recuperar contraseña</h1>
+        </div>
+      </div>
+
+      <p class="font-body-md text-body-md text-on-surface-variant" id="recoverSubtitle">
+        Ingresa tu correo electrónico registrado y te enviaremos un código de 6 dígitos para crear una nueva contraseña.
+      </p>
+
+      <!-- Paso 1: Solicitar código -->
+      <form class="flex flex-col gap-4" id="forgotForm" novalidate="">
+        <div class="flex flex-col gap-1.5">
+          <label class="font-label-md text-label-md text-on-surface" for="recoverEmail">Correo electrónico</label>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px] pointer-events-none">mail</span>
+            <input autocomplete="email" class="asissta-input w-full min-h-[48px] pl-11 pr-4 py-2.5 rounded-xl bg-surface-container-low text-on-surface placeholder:text-outline font-body-md text-body-md" id="recoverEmail" placeholder="correo@restaurante.mx" required="" type="email">
+          </div>
+        </div>
+        <div class="hidden rounded-xl p-3 bg-error-container text-on-error-container font-body-sm text-body-sm flex items-center gap-2" id="forgotFeedback">
+          <span class="material-symbols-outlined text-[18px]" id="forgotFeedbackIcon">error</span>
+          <span id="forgotFeedbackText"></span>
+        </div>
+        <button class="asissta-btn-gradient w-full min-h-[48px] px-5 py-3 rounded-xl text-on-primary font-label-lg text-label-lg shadow-sm flex items-center justify-center gap-2 cursor-pointer" id="forgotSubmitBtn" type="submit">
+          <span>Enviar código de recuperación</span>
+          <span class="material-symbols-outlined text-[18px]">send</span>
+        </button>
+      </form>
+
+      <!-- Paso 2: Ingresar código y nueva contraseña -->
+      <form class="hidden flex-col gap-4 asissta-animate-in" id="resetForm" novalidate="">
+        <div class="rounded-xl bg-surface-container-low border border-outline-variant p-3.5 flex items-start gap-3">
+          <span class="material-symbols-outlined text-primary text-[22px] shrink-0" style="font-variation-settings: 'FILL' 1;">mark_email_unread</span>
+          <p class="font-body-sm text-body-sm text-on-surface-variant">
+            Ingresa el código enviado a <strong class="text-on-surface break-all" id="resetEmailDisplay"></strong> y define tu nueva contraseña.
+          </p>
+        </div>
+        <div class="hidden rounded-xl p-3 bg-primary-fixed text-on-primary-fixed font-body-sm text-body-sm flex items-start gap-2" id="resetDevBanner">
+          <span class="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5">info</span>
+          <div>
+            <span class="font-semibold">Modo local (SMTP sin configurar):</span> tu código de recuperación es <strong class="font-mono text-base tracking-widest" id="resetDevCode"></strong>
+          </div>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <label class="font-label-md text-label-md text-on-surface" for="resetCode">Código de recuperación (6 dígitos)</label>
+          <input autocomplete="one-time-code" class="asissta-input w-full min-h-[52px] px-4 py-2.5 rounded-xl bg-surface-container-low text-on-surface text-center font-mono text-xl tracking-[0.4em] placeholder:tracking-normal placeholder:font-sans placeholder:text-sm placeholder:text-outline" id="resetCode" inputmode="numeric" maxlength="6" placeholder="000000" required="" type="text">
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <label class="font-label-md text-label-md text-on-surface" for="newPassword">Nueva contraseña</label>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px] pointer-events-none">lock</span>
+            <input autocomplete="new-password" class="asissta-input w-full min-h-[48px] pl-11 pr-12 py-2.5 rounded-xl bg-surface-container-low text-on-surface placeholder:text-outline font-body-md text-body-md" id="newPassword" placeholder="Mínimo 6 caracteres" required="" type="password">
+            <button aria-label="Mostrar contraseña" class="absolute right-0.5 min-h-[44px] min-w-[44px] flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer" id="toggleNewPassword" type="button">
+              <span class="material-symbols-outlined text-[20px]">visibility</span>
+            </button>
+          </div>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <label class="font-label-md text-label-md text-on-surface" for="confirmNewPassword">Confirmar nueva contraseña</label>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px] pointer-events-none">lock_reset</span>
+            <input autocomplete="new-password" class="asissta-input w-full min-h-[48px] pl-11 pr-4 py-2.5 rounded-xl bg-surface-container-low text-on-surface placeholder:text-outline font-body-md text-body-md" id="confirmNewPassword" placeholder="Repite tu nueva contraseña" required="" type="password">
+          </div>
+        </div>
+        <div class="hidden rounded-xl p-3 bg-error-container text-on-error-container font-body-sm text-body-sm flex items-center gap-2" id="resetFeedback">
+          <span class="material-symbols-outlined text-[18px]" id="resetFeedbackIcon">error</span>
+          <span id="resetFeedbackText"></span>
+        </div>
+        <button class="asissta-btn-gradient w-full min-h-[48px] px-5 py-3 rounded-xl text-on-primary font-label-lg text-label-lg shadow-sm flex items-center justify-center gap-2 cursor-pointer" id="resetSubmitBtn" type="submit">
+          <span class="material-symbols-outlined text-[18px]">check_circle</span>
+          <span>Restablecer contraseña</span>
+        </button>
+        <button class="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-surface-container-low border border-outline-variant text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors flex items-center justify-center gap-2 cursor-pointer" id="resetResendBtn" type="button">
+          <span class="material-symbols-outlined text-[18px]">refresh</span>
+          <span>Reenviar código</span>
+        </button>
+      </form>
+
+      <div class="pt-3 border-t border-outline-variant/60 flex items-center justify-center">
+        <a class="min-h-[44px] px-3 flex items-center justify-center gap-1.5 font-label-lg text-label-lg text-primary hover:text-primary-container transition-colors" href="/login">
+          <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+          <span>Volver a iniciar sesión</span>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const forgotForm = document.getElementById('forgotForm');
+      const recoverEmail = document.getElementById('recoverEmail');
+      const forgotFeedback = document.getElementById('forgotFeedback');
+      const forgotFeedbackIcon = document.getElementById('forgotFeedbackIcon');
+      const forgotFeedbackText = document.getElementById('forgotFeedbackText');
+      const forgotSubmitBtn = document.getElementById('forgotSubmitBtn');
+
+      const resetForm = document.getElementById('resetForm');
+      const resetEmailDisplay = document.getElementById('resetEmailDisplay');
+      const resetDevBanner = document.getElementById('resetDevBanner');
+      const resetDevCode = document.getElementById('resetDevCode');
+      const resetCode = document.getElementById('resetCode');
+      const newPassword = document.getElementById('newPassword');
+      const confirmNewPassword = document.getElementById('confirmNewPassword');
+      const toggleNewPassword = document.getElementById('toggleNewPassword');
+      const resetFeedback = document.getElementById('resetFeedback');
+      const resetFeedbackIcon = document.getElementById('resetFeedbackIcon');
+      const resetFeedbackText = document.getElementById('resetFeedbackText');
+      const resetSubmitBtn = document.getElementById('resetSubmitBtn');
+      const resetResendBtn = document.getElementById('resetResendBtn');
+      const recoverSubtitle = document.getElementById('recoverSubtitle');
+
+      let targetEmail = '';
+
+      function showBox(box, iconEl, textEl, msg, isError) {
+        textEl.textContent = msg;
+        iconEl.textContent = isError ? 'error' : 'check_circle';
+        box.className = isError
+          ? 'rounded-xl p-3 bg-error-container text-on-error-container font-body-sm text-body-sm flex items-center gap-2'
+          : 'rounded-xl p-3 bg-tertiary-fixed text-on-tertiary-fixed font-body-sm text-body-sm flex items-center gap-2';
+      }
+
+      toggleNewPassword.addEventListener('click', function () {
+        const isPass = newPassword.type === 'password';
+        newPassword.type = isPass ? 'text' : 'password';
+        confirmNewPassword.type = isPass ? 'text' : 'password';
+        toggleNewPassword.querySelector('span').textContent = isPass ? 'visibility_off' : 'visibility';
+      });
+
+      async function requestCode(correo, isResend) {
+        const btn = isResend ? resetResendBtn : forgotSubmitBtn;
+        btn.disabled = true;
+        btn.classList.add('opacity-75');
+        try {
+          const res = await fetch('/api/auth/forgot-password', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ correo: correo })
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            if (isResend) {
+              showBox(resetFeedback, resetFeedbackIcon, resetFeedbackText, data.error || 'No se pudo reenviar el código.', true);
+            } else {
+              showBox(forgotFeedback, forgotFeedbackIcon, forgotFeedbackText, data.error || 'No se pudo enviar el código.', true);
+            }
+            return;
+          }
+          targetEmail = data.correo || correo;
+          resetEmailDisplay.textContent = targetEmail;
+          if (data.dev_mode && data.dev_code) {
+            resetDevCode.textContent = data.dev_code;
+            resetDevBanner.classList.remove('hidden');
+          } else {
+            resetDevBanner.classList.add('hidden');
+          }
+          forgotForm.classList.add('hidden');
+          recoverSubtitle.classList.add('hidden');
+          resetForm.classList.remove('hidden');
+          resetForm.classList.add('flex');
+          if (isResend) {
+            showBox(resetFeedback, resetFeedbackIcon, resetFeedbackText, 'Enviamos un nuevo código de recuperación.', false);
+          } else {
+            resetFeedback.classList.add('hidden');
+          }
+          resetCode.focus();
+        } catch (err) {
+          const target = isResend
+            ? [resetFeedback, resetFeedbackIcon, resetFeedbackText]
+            : [forgotFeedback, forgotFeedbackIcon, forgotFeedbackText];
+          showBox(target[0], target[1], target[2], 'Error de conexión con el servidor.', true);
+        } finally {
+          btn.disabled = false;
+          btn.classList.remove('opacity-75');
+        }
+      }
+
+      forgotForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const correo = recoverEmail.value.trim();
+        if (!correo) {
+          showBox(forgotFeedback, forgotFeedbackIcon, forgotFeedbackText, 'Ingresa tu correo electrónico registrado.', true);
+          recoverEmail.focus();
+          return;
+        }
+        requestCode(correo, false);
+      });
+
+      resetResendBtn.addEventListener('click', function () {
+        if (targetEmail) requestCode(targetEmail, true);
+      });
+
+      resetForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const codigo = resetCode.value.trim();
+        const pass1 = newPassword.value;
+        const pass2 = confirmNewPassword.value;
+
+        if (!codigo || codigo.length < 6) {
+          showBox(resetFeedback, resetFeedbackIcon, resetFeedbackText, 'Ingresa el código de 6 dígitos.', true);
+          resetCode.focus();
+          return;
+        }
+        if (pass1.length < 6) {
+          showBox(resetFeedback, resetFeedbackIcon, resetFeedbackText, 'La nueva contraseña debe tener al menos 6 caracteres.', true);
+          newPassword.focus();
+          return;
+        }
+        if (pass1 !== pass2) {
+          showBox(resetFeedback, resetFeedbackIcon, resetFeedbackText, 'Las contraseñas no coinciden.', true);
+          confirmNewPassword.focus();
+          return;
+        }
+
+        resetSubmitBtn.disabled = true;
+        resetSubmitBtn.classList.add('opacity-75');
+        try {
+          const res = await fetch('/api/auth/reset-password', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              correo: targetEmail,
+              codigo: codigo,
+              password_nueva: pass1
+            })
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            showBox(resetFeedback, resetFeedbackIcon, resetFeedbackText, data.error || 'No se pudo restablecer la contraseña.', true);
+            resetSubmitBtn.disabled = false;
+            resetSubmitBtn.classList.remove('opacity-75');
+            return;
+          }
+          showBox(resetFeedback, resetFeedbackIcon, resetFeedbackText, 'Contraseña actualizada. Redirigiendo a iniciar sesión...', false);
+          setTimeout(function () {
+            window.location.href = data.redirect || '/login';
+          }, 900);
+        } catch (err) {
+          showBox(resetFeedback, resetFeedbackIcon, resetFeedbackText, 'Error de conexión con el servidor.', true);
+          resetSubmitBtn.disabled = false;
+          resetSubmitBtn.classList.remove('opacity-75');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

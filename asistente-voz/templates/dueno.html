@@ -1,0 +1,2875 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><title>Asissta — Panel de Administrador</title><link href="/static/favicon.ico" rel="icon" type="image/x-icon"><link href="/static/favicon.ico" rel="shortcut icon"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="/static/asissta-ui.css" rel="stylesheet"><script src="/static/asissta-prefs.js"></script><script src="/static/asissta-sound.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"on-primary-container":"rgb(var(--c-on-primary) / <alpha-value>)","on-surface-variant":"rgb(var(--c-on-surface-variant) / <alpha-value>)","secondary":"rgb(var(--c-secondary) / <alpha-value>)","on-secondary-container":"rgb(var(--c-on-secondary-container) / <alpha-value>)","secondary-container":"rgb(var(--c-secondary-container) / <alpha-value>)","tertiary-fixed-dim":"#67e8f9","background":"rgb(var(--c-surface) / <alpha-value>)","on-error-container":"rgb(var(--c-on-error-container) / <alpha-value>)","on-primary":"rgb(var(--c-on-primary) / <alpha-value>)","outline-variant":"rgb(var(--c-outline-variant) / <alpha-value>)","surface":"rgb(var(--c-surface) / <alpha-value>)","surface-tint":"rgb(var(--c-primary) / <alpha-value>)","on-primary-fixed":"rgb(var(--c-on-primary-fixed) / <alpha-value>)","tertiary":"rgb(var(--c-tertiary) / <alpha-value>)","on-secondary-fixed-variant":"rgb(var(--c-on-secondary-container) / <alpha-value>)","surface-bright":"rgb(var(--c-surface) / <alpha-value>)","surface-container-low":"rgb(var(--c-surface-low) / <alpha-value>)","surface-container-high":"rgb(var(--c-surface-high) / <alpha-value>)","on-secondary":"#ffffff","tertiary-container":"rgb(var(--c-tertiary-container) / <alpha-value>)","tertiary-fixed":"rgb(var(--c-tertiary-fixed) / <alpha-value>)","on-tertiary":"#ffffff","primary-fixed":"rgb(var(--c-primary-fixed) / <alpha-value>)","on-error":"#ffffff","inverse-primary":"rgb(var(--c-inverse-primary) / <alpha-value>)","inverse-on-surface":"rgb(var(--c-inverse-on-surface) / <alpha-value>)","inverse-surface":"rgb(var(--c-inverse-surface) / <alpha-value>)","error-container":"rgb(var(--c-error-container) / <alpha-value>)","secondary-fixed":"rgb(var(--c-secondary-container) / <alpha-value>)","error":"rgb(var(--c-error) / <alpha-value>)","primary-fixed-dim":"rgb(var(--c-primary-fixed-dim) / <alpha-value>)","primary-container":"rgb(var(--c-primary-container) / <alpha-value>)","on-tertiary-fixed-variant":"rgb(var(--c-on-tertiary-fixed-variant) / <alpha-value>)","surface-container-lowest":"rgb(var(--c-surface-lowest) / <alpha-value>)","on-surface":"rgb(var(--c-on-surface) / <alpha-value>)","on-secondary-fixed":"rgb(var(--c-on-surface) / <alpha-value>)","primary":"rgb(var(--c-primary) / <alpha-value>)","on-primary-fixed-variant":"rgb(var(--c-on-primary-fixed-variant) / <alpha-value>)","on-tertiary-container":"#ffffff","outline":"rgb(var(--c-outline) / <alpha-value>)","surface-container":"rgb(var(--c-surface-mid) / <alpha-value>)","on-tertiary-fixed":"rgb(var(--c-on-tertiary-fixed) / <alpha-value>)","on-background":"rgb(var(--c-on-surface) / <alpha-value>)","surface-variant":"rgb(var(--c-surface-high) / <alpha-value>)","secondary-fixed-dim":"rgb(var(--c-outline-variant) / <alpha-value>)","surface-container-highest":"rgb(var(--c-surface-high) / <alpha-value>)","surface-dim":"rgb(var(--c-surface-high) / <alpha-value>)"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-sm":"0.5rem","space-lg":"1.5rem","margin":"1.5rem","space-xs":"0.25rem","space-md":"1rem","gutter":"1rem","space-xl":"2rem"},"fontFamily":{"headline-md":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"body-md":["Inter"],"headline-lg-mobile":["Plus Jakarta Sans"],"title-md":["Inter"],"body-sm":["Inter"],"body-lg":["Inter"],"label-sm":["Inter"],"label-md":["Inter"],"headline-sm":["Plus Jakarta Sans"],"label-lg":["Inter"]},"fontSize":{"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"headline-lg-mobile":["26px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"700"}],"title-md":["16px",{"lineHeight":"24px","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"16px","fontWeight":"400"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.02em","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"500"}],"headline-sm":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"label-lg":["14px",{"lineHeight":"20px","fontWeight":"600"}]}}}}</script></head><body class="bg-surface font-body-md text-body-md text-on-surface" data-auth="true"><div class="fixed inset-0 z-[55] hidden bg-black/50 backdrop-blur-[1px] transition-opacity" id="gh-nav-backdrop"></div><aside aria-hidden="true" aria-label="Menú principal" class="fixed inset-y-0 left-0 z-[60] w-72 bg-surface-container-lowest border-r border-outline-variant shadow-2xl flex flex-col pt-4 pb-5 -translate-x-full transition-transform duration-200 ease-out" id="gh-nav-drawer"><div class="px-4 pb-4 mb-3 border-b border-outline-variant/70 flex items-center justify-between gap-3"><a class="flex items-center gap-2.5 min-w-0" href="/empleado"><div class="w-9 h-9 rounded-xl bg-surface-container-low border border-outline-variant/70 flex items-center justify-center p-1 shrink-0"><img alt="Logo Asissta" class="w-full h-full object-contain" src="/static/logo-asissta.png"></div><div class="flex flex-col min-w-0"><span class="font-headline-sm text-headline-sm text-on-surface leading-tight">Asissta</span><span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">Administración</span></div></a><button aria-label="Cerrar menú de navegación" class="w-9 h-9 rounded-lg hover:bg-surface-container-low text-on-surface-variant hover:text-on-surface inline-flex items-center justify-center transition-colors cursor-pointer" id="btn-gh-nav-close" type="button"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">close</span></button></div><nav class="flex-1 overflow-y-auto px-3 flex flex-col gap-1" aria-label="Navegación principal"><a class="asissta-btn-gradient flex items-center min-h-[44px] px-3.5 rounded-xl text-on-primary font-semibold shadow-sm" href="/empleado"><span class="material-symbols-outlined mr-3 text-[20px]" aria-hidden="true">receipt_long</span><span>Pedidos</span></a><a class="flex items-center min-h-[44px] px-3.5 rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label-lg text-label-lg transition-colors" href="/empleado?ver_menu=1"><span class="material-symbols-outlined mr-3 text-[20px]" aria-hidden="true">restaurant_menu</span><span>Ver Menú</span></a><button aria-current="page" class="tab-btn w-full min-h-[44px] px-3.5 rounded-xl font-label-lg text-label-lg flex items-center gap-3 text-left transition-all bg-primary-fixed text-on-primary-fixed font-semibold cursor-pointer" data-tab="menu" type="button"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">menu_book</span><span>Gestión del Menú</span></button><button class="tab-btn w-full min-h-[44px] px-3.5 rounded-xl font-label-lg text-label-lg flex items-center gap-3 text-left transition-all text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface cursor-pointer" data-tab="filtros" type="button"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">tune</span><span>Filtros de Pedidos</span></button><button class="tab-btn w-full min-h-[44px] px-3.5 rounded-xl font-label-lg text-label-lg flex items-center gap-3 text-left transition-all text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface cursor-pointer" data-tab="empleados" type="button"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">badge</span><span>Colaboradores</span></button><button class="tab-btn w-full min-h-[44px] px-3.5 rounded-xl font-label-lg text-label-lg flex items-center gap-3 text-left transition-all text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface cursor-pointer" data-tab="corte" type="button"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">point_of_sale</span><span>Corte de Caja</span></button><button class="tab-btn w-full min-h-[44px] px-3.5 rounded-xl font-label-lg text-label-lg flex items-center gap-3 text-left transition-all text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface cursor-pointer" data-tab="ventas" type="button"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">receipt_long</span><span>Historial de Ventas</span></button><button class="tab-btn w-full min-h-[44px] px-3.5 rounded-xl font-label-lg text-label-lg flex items-center gap-3 text-left transition-all text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface cursor-pointer" data-tab="notificaciones" type="button"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">notifications_active</span><span>Notificaciones</span></button><button class="tab-btn w-full min-h-[44px] px-3.5 rounded-xl font-label-lg text-label-lg flex items-center gap-3 text-left transition-all text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface cursor-pointer" data-tab="perfil" type="button"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">account_circle</span><span>Mi Perfil</span></button></nav><div class="px-3 pt-4 mt-auto border-t border-outline-variant/70"><button class="w-full flex items-center min-h-[44px] px-3.5 rounded-xl text-on-surface-variant hover:bg-error-container hover:text-on-error-container font-label-lg text-label-lg transition-colors cursor-pointer" id="btn-logout" type="button"><span class="material-symbols-outlined mr-3 text-[20px]" aria-hidden="true">logout</span><span>Cerrar sesión</span></button></div></aside><div><header class="asissta-header-glass fixed top-0 left-0 right-0 h-16 border-b border-outline-variant/80 z-40 px-3 sm:px-5 flex items-center justify-between gap-3"><div class="flex items-center gap-2.5 min-w-0"><button aria-controls="gh-nav-drawer" aria-expanded="false" aria-label="Abrir menú de navegación" class="w-10 h-10 rounded-xl bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/80 text-on-surface inline-flex items-center justify-center transition-colors cursor-pointer shrink-0" id="btn-gh-nav-open" type="button"><span aria-hidden="true" class="material-symbols-outlined text-[22px]">menu</span></button><a class="flex items-center gap-2.5 min-w-0" href="/empleado" title="Ir a Pedidos"><div class="w-9 h-9 rounded-xl bg-surface-container-low border border-outline-variant/70 flex items-center justify-center p-1 shrink-0"><img alt="Logo Asissta" class="w-full h-full object-contain" src="/static/logo-asissta.png"></div><span class="font-title-md text-title-md font-bold text-on-surface truncate" id="admin-header-section-title">Gestión del Menú</span></a></div><div class="flex items-center gap-2 shrink-0"><div class="hidden sm:flex min-h-[40px] px-3 rounded-xl bg-surface-container-low border border-outline-variant/70 text-on-surface-variant items-center justify-center gap-1.5"><span aria-hidden="true" class="material-symbols-outlined text-[18px] text-primary">calendar_today</span><span class="font-label-md text-label-md whitespace-nowrap" id="current-date-label">Hoy</span></div><div class="relative" id="gh-user-menu-wrap"><button aria-controls="gh-user-menu-dropdown" aria-expanded="false" aria-haspopup="menu" aria-label="Menú de cuenta" class="w-10 h-10 rounded-full bg-primary-fixed text-on-primary-fixed border border-outline-variant/80 hover:ring-2 hover:ring-primary/40 flex items-center justify-center overflow-hidden transition-all cursor-pointer shrink-0" id="btn-gh-user-menu" type="button"><img alt="Logo de perfil" class="w-full h-full object-cover hidden" id="header-owner-logo" src=""><span class="material-symbols-outlined text-[20px]" id="header-owner-icon" style="font-variation-settings: 'FILL' 1;">verified_user</span></button><div aria-labelledby="btn-gh-user-menu" class="hidden absolute right-0 top-full mt-2 w-60 rounded-2xl bg-surface-container-lowest border border-outline-variant shadow-2xl p-2 z-50 flex-col gap-1" id="gh-user-menu-dropdown" role="menu"><div class="px-3 py-2 border-b border-outline-variant/70 mb-1"><p class="font-label-lg text-label-lg text-on-surface truncate" id="header-owner-name">{{ usuario.nombre if usuario else 'Administrador' }}</p><p class="font-label-sm text-label-sm text-primary uppercase tracking-wider">Administrador</p></div><button class="w-full min-h-[40px] px-3 rounded-xl hover:bg-surface-container-low text-on-surface font-label-md text-label-md flex items-center gap-2.5 text-left transition-colors cursor-pointer" id="btn-user-menu-perfil" role="menuitem" type="button"><span aria-hidden="true" class="material-symbols-outlined text-[18px] text-primary">account_circle</span><span>Mi Perfil</span></button><button class="w-full min-h-[40px] px-3 rounded-xl hover:bg-surface-container-low text-on-surface font-label-md text-label-md flex items-center gap-2.5 text-left transition-colors cursor-pointer" id="btn-user-menu-tema" role="menuitem" type="button"><span aria-hidden="true" class="material-symbols-outlined text-[18px] text-primary">palette</span><span>Tema</span></button><button class="w-full min-h-[40px] px-3 rounded-xl hover:bg-surface-container-low text-on-surface font-label-md text-label-md flex items-center gap-2.5 text-left transition-colors cursor-pointer" id="btn-user-menu-accesibilidad" role="menuitem" type="button"><span aria-hidden="true" class="material-symbols-outlined text-[18px] text-primary">accessibility_new</span><span>Accesibilidad</span></button><div class="my-1 border-t border-outline-variant/70"></div><button class="w-full min-h-[40px] px-3 rounded-xl hover:bg-error-container text-on-surface-variant hover:text-on-error-container font-label-md text-label-md flex items-center gap-2.5 text-left transition-colors cursor-pointer" id="btn-logout-dropdown" role="menuitem" type="button"><span aria-hidden="true" class="material-symbols-outlined text-[18px]">logout</span><span>Cerrar sesión</span></button></div></div></div></header><main class="w-full max-w-[1440px] mx-auto pt-20 pb-24 md:pb-8 px-4 md:px-6 lg:px-8 bg-surface"><div class="flex flex-col w-full gap-5 pb-6">
+<!-- SECCIÓN A: Gestión del Menú y Categorías -->
+<section class="flex flex-col gap-5" id="section-menu">
+<!-- Barra de acciones del menú (2 botones que abren sus respectivos modales) -->
+<div aria-label="Acciones de gestión del menú" class="asissta-card rounded-2xl p-3 sm:p-4 flex items-center gap-2.5 flex-wrap" id="menu-subnav-bar">
+<button class="min-h-[42px] px-4 rounded-full font-label-md sm:font-label-lg text-[13px] sm:text-[14px] inline-flex items-center gap-1.5 transition-all bg-primary text-on-primary hover:bg-primary-container shadow-sm cursor-pointer" id="btn-open-add-prod-modal" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>Agregar nuevo producto</span>
+</button>
+<button class="min-h-[42px] px-4 rounded-full font-label-md sm:font-label-lg text-[13px] sm:text-[14px] inline-flex items-center gap-1.5 transition-all bg-surface-container-low text-on-surface hover:bg-surface-container-high border border-outline-variant/60 cursor-pointer" id="btn-open-add-cat-modal" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-primary">category</span>
+<span>Agregar categoría de alimento</span>
+</button>
+</div>
+<!-- Catálogo de productos siempre visible -->
+<div class="flex flex-col gap-space-md w-full" id="menu-catalog-panel">
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/75 p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-space-md">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="min-h-[44px] w-full pl-10 pr-space-md rounded-lg bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:bg-surface-container-lowest focus:shadow-sm transition-all font-body-md text-body-md" id="search-productos" placeholder="Buscar platillo, ingrediente o categoría..." type="search">
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<div class="flex items-center gap-space-sm bg-surface-container-low px-3 py-2 rounded-lg"><span class="material-symbols-outlined text-primary text-[20px]">restaurant_menu</span><div class="flex items-baseline gap-1.5"><span class="metric-productos-val font-headline-sm text-headline-sm text-on-surface tabular-nums">0</span><span class="font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">Productos</span></div></div>
+<span class="font-label-md text-label-md text-on-surface-variant whitespace-nowrap px-1" id="count-productos-filtrados">Cargando...</span>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-space-md" id="grid-productos"></div>
+</div>
+</section>
+<!-- Modal Agregar Nuevo Producto -->
+<div aria-labelledby="form-prod-title" aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center bg-on-surface/40 backdrop-blur-sm p-space-md" id="add-prod-modal" role="dialog">
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/80 shadow-2xl max-w-xl w-full max-h-[92dvh] flex flex-col overflow-hidden asissta-animate-in">
+<div class="p-space-md md:p-space-lg border-b border-outline-variant flex items-center justify-between gap-space-md shrink-0">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed shrink-0">
+<span class="material-symbols-outlined text-[20px]" id="form-prod-icon">add_circle</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary" id="form-prod-kicker">Catálogo</span>
+<h2 class="font-title-md text-title-md text-on-surface" id="form-prod-title">Agregar nuevo producto al menú</h2>
+</div>
+</div>
+<button aria-label="Cerrar modal de agregar producto" class="w-10 h-10 rounded-lg hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer" id="btn-close-add-prod-modal" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[22px]">close</span>
+</button>
+</div>
+<form class="flex-1 overflow-y-auto p-space-md md:p-space-lg flex flex-col gap-space-md" id="form-producto">
+<div class="flex flex-col gap-1.5">
+<label class="font-label-lg text-label-lg text-on-surface" for="prod-nombre">Nombre del producto</label>
+<input class="min-h-[44px] w-full px-space-md rounded-lg bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/60 focus:bg-surface-container-lowest focus:shadow-md transition-all font-body-md text-body-md" id="prod-nombre" placeholder="ej. Pizza Pepperoni" required="" type="text">
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div class="flex flex-col gap-1.5">
+<label class="font-label-lg text-label-lg text-on-surface" for="prod-precio">Precio en $ MXN</label>
+<div class="relative flex items-center">
+<span class="absolute left-3 font-label-lg text-label-lg text-on-surface-variant">$</span>
+<input class="min-h-[44px] w-full pl-8 pr-14 rounded-lg bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/60 focus:bg-surface-container-lowest focus:shadow-md transition-all font-body-md text-body-md tabular-nums" id="prod-precio" min="1" placeholder="189.00" required="" step="0.01" type="number">
+<span class="absolute right-3 font-label-sm text-label-sm text-on-surface-variant">MXN</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-lg text-label-lg text-on-surface" for="prod-categoria">Categoría</label>
+<select class="min-h-[44px] w-full px-space-md rounded-lg bg-surface-container-low text-on-surface focus:bg-surface-container-lowest focus:shadow-md transition-all font-body-md text-body-md" id="prod-categoria"></select>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-lg text-label-lg text-on-surface" for="prod-descripcion">Descripción del producto</label>
+<textarea class="w-full p-space-md rounded-lg bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/60 focus:bg-surface-container-lowest focus:shadow-md transition-all font-body-md text-body-md resize-none" id="prod-descripcion" placeholder="Ingredientes y detalle del platillo (opcional)..." rows="3"></textarea>
+</div>
+<div class="flex items-center justify-end gap-space-sm pt-space-xs">
+<button class="min-h-[44px] px-space-md rounded-lg bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg transition-colors cursor-pointer" id="btn-cancel-add-prod-modal" type="button">Cancelar</button>
+<button class="hidden" id="btn-cancel-edit-prod" type="button"></button>
+<button class="min-h-[44px] px-space-lg rounded-lg bg-primary text-on-primary hover:bg-primary-container font-label-lg text-label-lg inline-flex items-center justify-center gap-2 shadow-sm transition-colors cursor-pointer" id="btn-submit-producto" type="submit">
+<span class="material-symbols-outlined text-[20px]" id="btn-submit-prod-icon">add</span>
+<span id="btn-submit-prod-text">Agregar al menú</span>
+</button>
+</div>
+</form>
+</div>
+</div>
+<!-- Modal Agregar Categoría de Alimento -->
+<div aria-labelledby="add-cat-modal-title" aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center bg-on-surface/40 backdrop-blur-sm p-space-md" id="add-cat-modal" role="dialog">
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/80 shadow-2xl max-w-xl w-full max-h-[92dvh] flex flex-col overflow-hidden asissta-animate-in">
+<div class="p-space-md md:p-space-lg border-b border-outline-variant flex items-center justify-between gap-space-md shrink-0">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed shrink-0">
+<span class="material-symbols-outlined text-[20px]">category</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-tertiary">Categorías</span>
+<h2 class="font-title-md text-title-md text-on-surface" id="add-cat-modal-title">Categorías de alimentos</h2>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<div class="flex items-center gap-space-sm bg-surface-container-low px-3 py-1.5 rounded-lg shrink-0"><span class="material-symbols-outlined text-tertiary text-[18px]">category</span><div class="flex items-baseline gap-1"><span class="metric-categorias-val font-title-md text-title-md text-on-surface tabular-nums">0</span><span class="font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">Categorías</span></div></div>
+<button aria-label="Cerrar modal de categorías" class="w-10 h-10 rounded-lg hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer" id="btn-close-add-cat-modal" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[22px]">close</span>
+</button>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto p-space-md md:p-space-lg flex flex-col gap-space-md">
+<form class="flex items-center gap-space-sm" id="form-categoria">
+<input class="min-h-[44px] flex-1 px-space-md rounded-lg bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/60 focus:bg-surface-container-lowest focus:shadow-sm transition-all font-body-md text-body-md" id="cat-nombre" placeholder="Nueva categoría (ej. Postres)" required="" type="text">
+<button class="min-h-[44px] px-space-md rounded-lg bg-primary text-on-primary hover:bg-primary-container font-label-lg text-label-lg inline-flex items-center gap-1 shadow-sm transition-colors cursor-pointer shrink-0" type="submit">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Agregar</span>
+</button>
+</form>
+<div class="flex items-center gap-space-sm flex-wrap" id="lista-categorias"></div>
+</div>
+</div>
+</div>
+<!-- SECCIÓN B: Control de Filtros del Estado del Pedido -->
+<section class="grid-cols-1 lg:grid-cols-12 gap-space-lg items-stretch hidden" id="section-filtros">
+<div class="lg:col-span-7 h-full bg-surface-container-lowest rounded-2xl border border-outline-variant/75 p-5 sm:p-6 shadow-sm flex flex-col gap-space-md" id="filtros-main-card">
+<div class="flex items-center justify-between">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary">Barra de estado</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mt-0.5">Categorías de filtros visibles</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Activa o desactiva qué filtros de estado del pedido aparecen en la pantalla de Pedidos.</p>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed shrink-0">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+</div>
+</div>
+<div class="flex flex-col divide-y divide-outline-variant/40" id="lista-filtros-principales">
+<label class="min-h-[56px] py-2 flex items-center justify-between gap-space-md cursor-pointer">
+<div><p class="font-label-lg text-label-lg text-on-surface">Todos</p><p class="font-body-sm text-body-sm text-on-surface-variant">Muestra todos los pedidos sin filtrar.</p></div>
+<input class="filtro-toggle asissta-switch" data-filtro-key="todos" type="checkbox" checked="">
+</label>
+<label class="min-h-[56px] py-2 flex items-center justify-between gap-space-md cursor-pointer">
+<div><p class="font-label-lg text-label-lg text-on-surface">Pendientes</p><p class="font-body-sm text-body-sm text-on-surface-variant">Pedidos recién recibidos por atender.</p></div>
+<input class="filtro-toggle asissta-switch" data-filtro-key="pendiente" type="checkbox" checked="">
+</label>
+<label class="min-h-[56px] py-2 flex items-center justify-between gap-space-md cursor-pointer">
+<div><p class="font-label-lg text-label-lg text-on-surface">Tomados</p><p class="font-body-sm text-body-sm text-on-surface-variant">Pedidos en preparación o ya atendidos.</p></div>
+<input class="filtro-toggle asissta-switch" data-filtro-key="tomado" type="checkbox" checked="">
+</label>
+<label class="min-h-[56px] py-2 flex items-center justify-between gap-space-md cursor-pointer">
+<div><p class="font-label-lg text-label-lg text-on-surface">Terminados</p><p class="font-body-sm text-body-sm text-on-surface-variant">Pedidos completados y listos/entregados.</p></div>
+<input class="filtro-toggle asissta-switch" data-filtro-key="terminado" type="checkbox" checked="">
+</label>
+<label class="min-h-[56px] py-2 flex items-center justify-between gap-space-md cursor-pointer">
+<div><p class="font-label-lg text-label-lg text-on-surface">Cancelados</p><p class="font-body-sm text-body-sm text-on-surface-variant">Pedidos cancelados por segunda llamada del cliente o personal.</p></div>
+<input class="filtro-toggle asissta-switch" data-filtro-key="cancelado" type="checkbox" checked="">
+</label>
+<label class="min-h-[56px] py-2 flex items-center justify-between gap-space-md cursor-pointer">
+<div><p class="font-label-lg text-label-lg text-on-surface">Restaurante</p><p class="font-body-sm text-body-sm text-on-surface-variant">Pedidos en restaurante (despliega subcategorías).</p></div>
+<input class="filtro-toggle asissta-switch" data-filtro-key="restaurante" type="checkbox" checked="">
+</label>
+<label class="min-h-[56px] py-2 flex items-center justify-between gap-space-md cursor-pointer">
+<div><p class="font-label-lg text-label-lg text-on-surface">Domicilio</p><p class="font-body-sm text-body-sm text-on-surface-variant">Pedidos con envío a domicilio.</p></div>
+<input class="filtro-toggle asissta-switch" data-filtro-key="domicilio" type="checkbox" checked="">
+</label>
+</div>
+</div>
+<div class="lg:col-span-5 h-full bg-surface-container-lowest rounded-2xl border border-outline-variant/75 p-5 sm:p-6 shadow-sm flex flex-col justify-between gap-space-md" id="filtros-restaurante-card">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-tertiary">Restaurante</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mt-0.5">Subcategorías de Restaurante</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Elige qué opciones se despliegan al hacer clic en el botón Restaurante.</p>
+</div>
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed shrink-0">
+<span class="material-symbols-outlined text-[20px]">restaurant</span>
+</div>
+</div>
+<div class="flex flex-col divide-y divide-outline-variant/40">
+<label class="min-h-[56px] py-2 flex items-center justify-between gap-space-md cursor-pointer">
+<div><p class="font-label-lg text-label-lg text-on-surface">Para llevar</p><p class="font-body-sm text-body-sm text-on-surface-variant">Pedidos para recoger en el restaurante.</p></div>
+<input class="filtro-toggle asissta-switch" data-filtro-key="restaurante_para_llevar" type="checkbox" checked="">
+</label>
+<label class="min-h-[56px] py-2 flex items-center justify-between gap-space-md cursor-pointer">
+<div><p class="font-label-lg text-label-lg text-on-surface">Comer aquí</p><p class="font-body-sm text-body-sm text-on-surface-variant">Pedidos para consumir dentro del local.</p></div>
+<input class="filtro-toggle asissta-switch" data-filtro-key="restaurante_comer_aqui" type="checkbox" checked="">
+</label>
+</div>
+</div>
+<div class="rounded-lg bg-surface-container-low p-space-sm text-on-surface-variant font-body-sm text-body-sm">
+Los cambios se guardan en la base de datos y se reflejan automáticamente en la pantalla de Pedidos.
+</div>
+</div>
+</section>
+<!-- SECCIÓN C: Gestión de Perfiles de Colaboradores (Lista completa + Modal de Registro) -->
+<section class="flex-col gap-space-md hidden" id="section-empleados">
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/75 p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-space-md">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Personal</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mt-0.5">Perfiles de colaboradores registrados</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Administra las cuentas activas, verifica correos pendientes o elimina perfiles de colaboradores.</p>
+</div>
+<div class="flex items-center gap-2.5 flex-wrap shrink-0">
+<div class="flex items-center gap-space-sm bg-surface-container-low px-3 py-2 rounded-lg"><span class="material-symbols-outlined text-secondary text-[20px]">group</span><div class="flex items-baseline gap-1.5"><span class="metric-empleados-val font-headline-sm text-headline-sm text-on-surface tabular-nums">0</span><span class="font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">Colaboradores</span></div></div>
+<span class="hidden" id="count-empleados-label">0 colaboradores</span>
+<button class="asissta-btn-gradient min-h-[44px] px-4 rounded-xl text-on-primary font-label-lg text-label-lg inline-flex items-center justify-center gap-1.5 shadow-sm cursor-pointer" id="btn-open-reg-emp-modal" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">person_add</span>
+<span>Registrar colaborador</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-md" id="grid-empleados"></div>
+</section>
+<!-- SECCIÓN D: Corte de Caja (Historial completo + Modal para realizar corte) -->
+<section class="flex-col gap-space-md hidden" id="section-corte">
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/75 p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-space-md">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary">Caja</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mt-0.5">Cortes de caja anteriores</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5" id="corte-historial-count">Cargando historial...</p>
+</div>
+<div class="flex items-center gap-2 flex-wrap shrink-0">
+<button class="min-h-[44px] px-3.5 rounded-xl bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-md text-label-md inline-flex items-center gap-1.5 transition-colors cursor-pointer" id="btn-refrescar-corte" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]">refresh</span>
+<span>Actualizar</span>
+</button>
+<button class="asissta-btn-gradient min-h-[44px] px-4 rounded-xl text-on-primary font-label-lg text-label-lg inline-flex items-center justify-center gap-1.5 shadow-sm cursor-pointer" id="btn-open-corte-modal" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">point_of_sale</span>
+<span>Realizar corte de caja</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md" id="lista-cortes"></div>
+</section>
+<!-- SECCIÓN E: Historial de Ventas (50% izquierda tarjetas + 50% derecha detalle con scroll propio) -->
+<section class="grid-cols-1 lg:grid-cols-2 gap-space-lg items-stretch hidden" id="section-ventas">
+<div class="flex flex-col gap-space-md" id="ventas-left-col">
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/75 p-5 sm:p-6 shadow-sm flex flex-col gap-space-md">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary">Reportes</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mt-0.5">Historial de ventas</h2>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm items-end">
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="ventas-desde">Desde</label>
+<input class="min-h-[44px] w-full px-3 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container" id="ventas-desde" type="date">
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="ventas-hasta">Hasta</label>
+<input class="min-h-[44px] w-full px-3 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container" id="ventas-hasta" type="date">
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="ventas-tipo">Tipo de entrega</label>
+<select class="min-h-[44px] w-full px-3 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container" id="ventas-tipo">
+<option value="TODOS">Todos</option>
+<option value="RESTAURANTE">Restaurante</option>
+<option value="DOMICILIO">Domicilio</option>
+</select>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="ventas-estado">Estado</label>
+<select class="min-h-[44px] w-full px-3 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container" id="ventas-estado">
+<option value="TODOS">Todos</option>
+<option value="TERMINADO">Terminado</option>
+<option value="TOMADO">Tomado</option>
+<option value="PENDIENTE">Pendiente</option>
+<option value="CANCELADO">Cancelado</option>
+</select>
+</div>
+<button class="min-h-[44px] px-space-md rounded-lg bg-primary text-on-primary hover:bg-primary-container font-label-lg text-label-lg inline-flex items-center justify-center gap-1.5 shadow-sm transition-colors cursor-pointer" id="btn-filtrar-ventas" type="button">
+<span class="material-symbols-outlined text-[18px]">filter_alt</span>
+<span>Filtrar</span>
+</button>
+<button class="min-h-[44px] px-space-md rounded-lg bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-md text-label-md inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer" id="btn-limpiar-ventas" type="button">
+<span class="material-symbols-outlined text-[18px]">restart_alt</span>
+<span>Limpiar</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/75 p-space-md shadow-sm flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Total vendido</span>
+<span class="font-headline-md text-headline-md text-primary tabular-nums" id="ventas-kpi-total">$0.00</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/75 p-space-md shadow-sm flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Pedidos en rango</span>
+<span class="font-headline-md text-headline-md text-on-surface tabular-nums" id="ventas-kpi-pedidos">0</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/75 p-space-md shadow-sm flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Ticket promedio</span>
+<span class="font-headline-md text-headline-md text-tertiary tabular-nums" id="ventas-kpi-ticket">$0.00</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/75 p-space-md shadow-sm flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Restaurante / Domicilio</span>
+<span class="font-title-md text-title-md text-on-surface tabular-nums" id="ventas-kpi-desglose">$0 / $0</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/75 p-5 sm:p-6 shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<h3 class="font-title-md text-title-md text-on-surface">Productos más vendidos</h3>
+<span class="material-symbols-outlined text-primary text-[20px]">trending_up</span>
+</div>
+<div class="flex flex-col gap-space-sm" id="ventas-top-productos"></div>
+</div>
+</div>
+<div class="relative min-h-[420px]" id="ventas-right-col">
+<div class="lg:absolute lg:inset-0 bg-surface-container-lowest rounded-2xl border border-outline-variant/75 p-5 sm:p-6 shadow-sm flex flex-col gap-space-md overflow-hidden h-full">
+<div class="flex items-center justify-between shrink-0 pb-3 border-b border-outline-variant/70">
+<h3 class="font-title-md text-title-md text-on-surface">Detalle de ventas</h3>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-low font-label-md text-label-md text-on-surface-variant" id="ventas-count-label">0 ventas</span>
+</div>
+<div class="flex-1 min-h-0 overflow-y-auto pr-1 flex flex-col gap-space-sm" id="lista-ventas"></div>
+</div>
+</div>
+</section>
+<!-- SECCIÓN F: Mi Perfil (icono a la izquierda, controles y avatares a la derecha, botones abajo) -->
+<section class="flex-col gap-space-lg w-full hidden" id="section-perfil">
+<div class="w-full bg-surface-container-lowest rounded-2xl border border-outline-variant/75 p-5 sm:p-6 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+<div class="lg:col-span-3 flex flex-col items-center justify-center text-center gap-3 py-2" id="perfil-left-col">
+<div class="relative w-40 h-40 xl:w-44 xl:h-44 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center overflow-hidden border-2 border-primary/40 shadow-sm select-none touch-none" id="perfil-logo-stage" title="Arrastra la imagen para centrarla">
+<img alt="Logo de perfil" class="w-full h-full object-cover hidden pointer-events-none select-none" draggable="false" id="perfil-logo-preview" src="">
+<span class="material-symbols-outlined text-[56px]" id="perfil-logo-placeholder">storefront</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface" id="perfil-card-name">{{ usuario.nombre if usuario else 'Administrador' }}</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant break-all" id="perfil-card-email">{{ usuario.correo if usuario else '' }}</p>
+</div>
+</div>
+<div class="lg:col-span-9 flex flex-col gap-space-md w-full min-w-0" id="perfil-right-col">
+<div class="hidden w-full rounded-xl bg-surface-container-low p-4 flex-col gap-3 text-left" id="logo-position-controls">
+<div class="flex items-center justify-between gap-2">
+<span class="font-label-md text-label-md text-on-surface inline-flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">open_with</span>
+<span>Centrar y encuadrar logo</span>
+</span>
+<button class="px-2.5 py-1 rounded-lg bg-surface-container-lowest hover:bg-surface-container text-primary font-label-sm text-label-sm transition-colors cursor-pointer" id="btn-centrar-logo" type="button">Centrar</button>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Arrastra directamente sobre el círculo o usa los controles para posicionar tu logo.</p>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
+<label for="logo-pos-x">Horizontal (X)</label>
+<span class="tabular-nums" id="logo-pos-x-val">50%</span>
+</div>
+<input class="w-full accent-primary cursor-pointer" id="logo-pos-x" max="100" min="0" type="range" value="50">
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
+<label for="logo-pos-y">Vertical (Y)</label>
+<span class="tabular-nums" id="logo-pos-y-val">50%</span>
+</div>
+<input class="w-full accent-primary cursor-pointer" id="logo-pos-y" max="100" min="0" type="range" value="50">
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
+<label for="logo-zoom">Acercamiento (Zoom)</label>
+<span class="tabular-nums" id="logo-zoom-val">100%</span>
+</div>
+<input class="w-full accent-primary cursor-pointer" id="logo-zoom" max="250" min="100" type="range" value="100">
+</div>
+</div>
+</div>
+<div class="w-full rounded-xl bg-surface-container-low p-4 flex flex-col gap-3 text-left">
+<div class="flex items-center justify-between gap-2">
+<span class="font-label-lg text-label-lg text-on-surface inline-flex items-center gap-1.5">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-primary">face</span>
+<span>Elige un ícono de perfil (opcional)</span>
+</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">6 opciones</span>
+</div>
+<div aria-label="Íconos de perfil opcionales" class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3" id="perfil-avatars-grid" role="radiogroup">
+<button aria-checked="false" aria-label="Avatar Astronauta" class="perfil-avatar-opt group relative rounded-2xl p-2.5 sm:p-3 bg-surface-container-lowest border border-outline-variant/80 hover:border-primary transition-all flex flex-col items-center justify-center gap-2 cursor-pointer" data-avatar-url="/static/avatars/avatar-astronauta.jpg" role="radio" title="Astronauta" type="button"><div class="w-24 h-24 sm:w-24 sm:h-24 xl:w-24 xl:h-24 rounded-full overflow-hidden shrink-0 shadow-sm"><img alt="Astronauta" class="w-full h-full object-cover" decoding="async" loading="lazy" src="/static/avatars/avatar-astronauta.jpg"></div><span class="font-label-md text-label-md text-on-surface-variant group-hover:text-on-surface font-medium">Astronauta</span></button>
+<button aria-checked="false" aria-label="Avatar Búho" class="perfil-avatar-opt group relative rounded-2xl p-2.5 sm:p-3 bg-surface-container-lowest border border-outline-variant/80 hover:border-primary transition-all flex flex-col items-center justify-center gap-2 cursor-pointer" data-avatar-url="/static/avatars/avatar-buho.jpg" role="radio" title="Búho" type="button"><div class="w-24 h-24 sm:w-24 sm:h-24 xl:w-24 xl:h-24 rounded-full overflow-hidden shrink-0 shadow-sm"><img alt="Búho" class="w-full h-full object-cover" decoding="async" loading="lazy" src="/static/avatars/avatar-buho.jpg"></div><span class="font-label-md text-label-md text-on-surface-variant group-hover:text-on-surface font-medium">Búho</span></button>
+<button aria-checked="false" aria-label="Avatar Camaleón" class="perfil-avatar-opt group relative rounded-2xl p-2.5 sm:p-3 bg-surface-container-lowest border border-outline-variant/80 hover:border-primary transition-all flex flex-col items-center justify-center gap-2 cursor-pointer" data-avatar-url="/static/avatars/avatar-camaleon.jpg" role="radio" title="Camaleón" type="button"><div class="w-24 h-24 sm:w-24 sm:h-24 xl:w-24 xl:h-24 rounded-full overflow-hidden shrink-0 shadow-sm"><img alt="Camaleón" class="w-full h-full object-cover" decoding="async" loading="lazy" src="/static/avatars/avatar-camaleon.jpg"></div><span class="font-label-md text-label-md text-on-surface-variant group-hover:text-on-surface font-medium">Camaleón</span></button>
+<button aria-checked="false" aria-label="Avatar Dragón" class="perfil-avatar-opt group relative rounded-2xl p-2.5 sm:p-3 bg-surface-container-lowest border border-outline-variant/80 hover:border-primary transition-all flex flex-col items-center justify-center gap-2 cursor-pointer" data-avatar-url="/static/avatars/avatar-dragon.jpg" role="radio" title="Dragón" type="button"><div class="w-24 h-24 sm:w-24 sm:h-24 xl:w-24 xl:h-24 rounded-full overflow-hidden shrink-0 shadow-sm"><img alt="Dragón" class="w-full h-full object-cover" decoding="async" loading="lazy" src="/static/avatars/avatar-dragon.jpg"></div><span class="font-label-md text-label-md text-on-surface-variant group-hover:text-on-surface font-medium">Dragón</span></button>
+<button aria-checked="false" aria-label="Avatar Robot" class="perfil-avatar-opt group relative rounded-2xl p-2.5 sm:p-3 bg-surface-container-lowest border border-outline-variant/80 hover:border-primary transition-all flex flex-col items-center justify-center gap-2 cursor-pointer" data-avatar-url="/static/avatars/avatar-robot.jpg" role="radio" title="Robot" type="button"><div class="w-24 h-24 sm:w-24 sm:h-24 xl:w-24 xl:h-24 rounded-full overflow-hidden shrink-0 shadow-sm"><img alt="Robot" class="w-full h-full object-cover" decoding="async" loading="lazy" src="/static/avatars/avatar-robot.jpg"></div><span class="font-label-md text-label-md text-on-surface-variant group-hover:text-on-surface font-medium">Robot</span></button>
+<button aria-checked="false" aria-label="Avatar Zorro" class="perfil-avatar-opt group relative rounded-2xl p-2.5 sm:p-3 bg-surface-container-lowest border border-outline-variant/80 hover:border-primary transition-all flex flex-col items-center justify-center gap-2 cursor-pointer" data-avatar-url="/static/avatars/avatar-zorro.jpg" role="radio" title="Zorro" type="button"><div class="w-24 h-24 sm:w-24 sm:h-24 xl:w-24 xl:h-24 rounded-full overflow-hidden shrink-0 shadow-sm"><img alt="Zorro" class="w-full h-full object-cover" decoding="async" loading="lazy" src="/static/avatars/avatar-zorro.jpg"></div><span class="font-label-md text-label-md text-on-surface-variant group-hover:text-on-surface font-medium">Zorro</span></button>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row items-center gap-space-sm w-full">
+<label class="min-h-[44px] flex-1 w-full px-space-md rounded-lg bg-primary text-on-primary hover:bg-primary-container font-label-lg text-label-lg inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer" for="perfil-logo-input">
+<span class="material-symbols-outlined text-[18px]">upload</span>
+<span>Subir imagen</span>
+</label>
+<input accept="image/*" class="hidden" id="perfil-logo-input" type="file">
+<button class="min-h-[44px] w-full sm:w-auto px-space-lg rounded-lg bg-primary-fixed hover:bg-primary text-on-primary-fixed hover:text-on-primary font-label-lg text-label-lg inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer" id="btn-guardar-foto-perfil" type="button">
+<span class="material-symbols-outlined text-[18px]">save</span>
+<span>Guardar foto</span>
+</button>
+<button class="min-h-[44px] w-full sm:w-auto px-space-md rounded-lg bg-surface-container-low hover:bg-error-container text-on-surface-variant hover:text-on-error-container font-label-lg text-label-lg transition-colors cursor-pointer" id="btn-quitar-logo" type="button">Quitar</button>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-center sm:text-left">Elige uno de los 6 avatares optimizados o sube tu propia imagen (PNG/JPG/WebP).</p>
+</div>
+</div>
+<div class="w-full grid grid-cols-1 sm:grid-cols-2 gap-space-md" id="perfil-actions-bar">
+<button class="w-full min-h-[64px] px-6 py-4 rounded-2xl bg-surface-container-lowest hover:bg-primary-fixed/40 border border-outline-variant/80 hover:border-primary text-on-surface font-title-md text-title-md shadow-sm flex items-center justify-center gap-3 transition-all cursor-pointer" id="btn-open-edit-nombre-modal" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[24px] text-primary">edit</span>
+<span>Editar nombre</span>
+</button>
+<button class="w-full min-h-[64px] px-6 py-4 rounded-2xl bg-surface-container-lowest hover:bg-primary-fixed/40 border border-outline-variant/80 hover:border-primary text-on-surface font-title-md text-title-md shadow-sm flex items-center justify-center gap-3 transition-all cursor-pointer" id="btn-open-edit-pass-modal" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[24px] text-primary">lock_reset</span>
+<span>Cambiar contraseña</span>
+</button>
+</div>
+</section>
+<!-- SECCIÓN G: Notificaciones Sonoras de Nuevos Pedidos (Ambas tarjetas con exactamente la misma altura) -->
+<section class="grid-cols-1 lg:grid-cols-12 gap-space-lg items-stretch hidden" id="section-notificaciones">
+<div class="lg:col-span-5 h-full bg-surface-container-lowest rounded-2xl border border-outline-variant/75 p-5 sm:p-6 shadow-sm flex flex-col justify-between gap-space-md">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between gap-3">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary">Alertas en tiempo real</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mt-0.5">Notificaciones de pedidos</h2>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed shrink-0">
+<span class="material-symbols-outlined text-[20px]">notifications_active</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+Activa o desactiva el aviso sonoro que alerta a los colaboradores en la pantalla de <strong>Pedidos</strong> cada vez que entra un nuevo pedido por llamada telefónica.
+</p>
+<label class="min-h-[60px] p-3.5 rounded-xl bg-surface-container-low flex items-center justify-between gap-3 cursor-pointer" for="notif-sonido-activo">
+<div>
+<span class="block font-label-lg text-label-lg text-on-surface">Sonido al caer nuevo pedido</span>
+<span class="block font-body-sm text-body-sm text-on-surface-variant" id="notif-estado-desc">Activado — sonará automáticamente al recibir pedidos</span>
+</div>
+<input checked="" class="asissta-switch" id="notif-sonido-activo" type="checkbox">
+</label>
+<div class="p-3.5 rounded-xl bg-surface-container-low flex flex-col gap-2.5">
+<div class="flex items-center justify-between gap-2">
+<label class="font-label-lg text-label-lg text-on-surface inline-flex items-center gap-1.5" for="notif-volumen">
+<span aria-hidden="true" class="material-symbols-outlined text-[19px] text-primary">volume_up</span>
+<span>Volumen de notificación</span>
+</label>
+<span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-md text-label-md tabular-nums" id="notif-volumen-val">85%</span>
+</div>
+<div class="flex items-center gap-2">
+<button aria-label="Bajar volumen" class="w-9 h-9 rounded-lg bg-surface-container-lowest hover:bg-surface-container-high border border-outline-variant/80 text-on-surface inline-flex items-center justify-center transition-colors cursor-pointer shrink-0" id="btn-vol-down" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]">volume_down</span>
+</button>
+<input class="w-full accent-primary cursor-pointer" id="notif-volumen" max="100" min="0" step="5" type="range" value="85">
+<button aria-label="Subir volumen" class="w-9 h-9 rounded-lg bg-surface-container-lowest hover:bg-surface-container-high border border-outline-variant/80 text-on-surface inline-flex items-center justify-center transition-colors cursor-pointer shrink-0" id="btn-vol-up" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]">volume_up</span>
+</button>
+</div>
+</div>
+<div class="p-3.5 rounded-xl bg-surface-container-low flex flex-col gap-2.5">
+<div class="flex items-center justify-between gap-2">
+<label class="font-label-lg text-label-lg text-on-surface inline-flex items-center gap-1.5" for="notif-duracion-input">
+<span aria-hidden="true" class="material-symbols-outlined text-[19px] text-primary">timer</span>
+<span>Duración de la notificación</span>
+</label>
+<div class="inline-flex items-center gap-1.5">
+<input aria-label="Duración en segundos (1 a 120)" class="w-20 min-h-[36px] px-2.5 py-1 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface text-center font-label-lg text-label-lg tabular-nums" id="notif-duracion-input" inputmode="numeric" max="120" min="1" step="1" type="number" value="5">
+<span class="font-label-md text-label-md text-on-surface-variant">seg</span>
+</div>
+</div>
+<input aria-label="Control deslizante de duración en segundos" class="w-full accent-primary cursor-pointer" id="notif-duracion" max="120" min="1" step="1" type="range" value="5">
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>1 seg</span>
+<span>60 seg</span>
+<span>120 seg</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="min-h-[42px] flex-1 px-3.5 rounded-xl bg-primary text-on-primary hover:bg-primary-container font-label-md text-label-md inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer" id="btn-notif-probar-actual" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]">play_arrow</span>
+<span>Probar configuración</span>
+</button>
+<button class="min-h-[42px] px-3.5 rounded-xl bg-surface-container-low hover:bg-error-container text-on-surface-variant hover:text-on-error-container border border-outline-variant/80 font-label-md text-label-md inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer" id="btn-notif-detener" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]">stop</span>
+<span>Detener</span>
+</button>
+</div>
+</div>
+<div class="rounded-xl bg-surface-container-low/70 p-3.5 flex items-start gap-2.5 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">info</span>
+<span>Los cambios de estado, sonido, volumen y duración se guardan automáticamente y aplican en todas las pantallas de Pedidos abiertas.</span>
+</div>
+</div>
+<div class="lg:col-span-7 h-full bg-surface-container-lowest rounded-2xl border border-outline-variant/75 p-5 sm:p-6 shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between gap-3 shrink-0">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-tertiary">6 sonidos disponibles</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mt-0.5">Elige el tono de notificación</h2>
+</div>
+<span class="px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm" id="notif-sonido-actual-badge">Campana de cocina</span>
+</div>
+<div aria-label="Opciones de sonido de notificación" class="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-3 content-stretch" id="notif-sonidos-grid" role="radiogroup"></div>
+</div>
+</section>
+<!-- Modal Registrar Nuevo Colaborador -->
+<div aria-labelledby="reg-emp-modal-title" aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center bg-on-surface/40 backdrop-blur-sm p-space-md" id="reg-emp-modal" role="dialog">
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/80 shadow-2xl max-w-xl w-full max-h-[92dvh] flex flex-col overflow-hidden asissta-animate-in">
+<div class="p-space-md md:p-space-lg border-b border-outline-variant flex items-center justify-between gap-space-md shrink-0">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">person_add</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface" id="reg-emp-modal-title">Registrar nuevo colaborador</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Crea una cuenta con rol de Colaborador y verifica su correo</p>
+</div>
+</div>
+<button aria-label="Cerrar modal de registrar colaborador" class="w-10 h-10 rounded-lg hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer" id="btn-close-reg-emp-modal" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[22px]">close</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto p-space-md md:p-space-lg flex flex-col gap-space-md">
+<form class="flex flex-col gap-3.5" id="form-nuevo-empleado" novalidate="">
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface" for="emp-nombre">Nombre completo</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-[20px] pointer-events-none">person</span>
+<input class="w-full min-h-[44px] pl-10 pr-4 py-2 rounded-lg bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/60 font-body-md text-body-md focus:bg-surface-container transition-colors" id="emp-nombre" placeholder="Ej. Sofía Ramírez" required="" type="text">
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface" for="emp-correo">Correo electrónico</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-[20px] pointer-events-none">mail</span>
+<input class="w-full min-h-[44px] pl-10 pr-4 py-2 rounded-lg bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/60 font-body-md text-body-md focus:bg-surface-container transition-colors" id="emp-correo" placeholder="colaborador@restaurante.mx" required="" type="email">
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface" for="emp-password">Contraseña</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-[20px] pointer-events-none">lock</span>
+<input autocomplete="new-password" class="w-full min-h-[44px] pl-10 pr-12 py-2 rounded-lg bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/60 font-body-md text-body-md focus:bg-surface-container transition-colors" id="emp-password" placeholder="Mínimo 6 caracteres" required="" type="password">
+<button aria-label="Mostrar contraseña" class="absolute right-0 min-h-[44px] min-w-[44px] flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer" id="emp-toggle-password" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
+<div class="flex flex-col gap-1 mt-1">
+<div class="grid grid-cols-3 gap-1.5 h-1.5 w-full">
+<div class="h-full rounded-full bg-surface-container-high transition-colors duration-300" id="emp-strength-bar1"></div>
+<div class="h-full rounded-full bg-surface-container-high transition-colors duration-300" id="emp-strength-bar2"></div>
+<div class="h-full rounded-full bg-surface-container-high transition-colors duration-300" id="emp-strength-bar3"></div>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant" id="emp-strength-label">Nivel de seguridad</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant" id="emp-strength-hint">0/8+ caracteres</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface" for="emp-confirm-password">Confirmar contraseña</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-[20px] pointer-events-none">lock_reset</span>
+<input autocomplete="new-password" class="w-full min-h-[44px] pl-10 pr-10 py-2 rounded-lg bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/60 font-body-md text-body-md focus:bg-surface-container transition-colors" id="emp-confirm-password" placeholder="Repite la contraseña" required="" type="password">
+<span class="material-symbols-outlined absolute right-3 text-[20px] hidden" id="emp-match-icon">check_circle</span>
+</div>
+<span class="font-body-sm text-body-sm text-error hidden" id="emp-match-message">Las contraseñas no coinciden.</span>
+</div>
+<div class="hidden rounded-lg p-3 bg-error-container text-on-error-container font-body-sm text-body-sm flex items-center gap-2" id="emp-reg-feedback">
+<span class="material-symbols-outlined text-[18px]" id="emp-reg-feedback-icon">error</span>
+<span id="emp-reg-feedback-text"></span>
+</div>
+<div class="flex items-center justify-end gap-space-sm pt-1">
+<button class="min-h-[44px] px-space-md rounded-lg bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg transition-colors cursor-pointer" id="btn-cancel-reg-emp-modal" type="button">Cancelar</button>
+<button class="min-h-[44px] px-space-lg rounded-lg bg-primary text-on-primary hover:bg-primary-container font-label-lg text-label-lg shadow-sm transition-colors inline-flex items-center justify-center gap-2 cursor-pointer" id="btn-registrar-empleado" type="submit">
+<span class="material-symbols-outlined text-[20px]">person_add</span>
+<span>Registrar colaborador</span>
+</button>
+</div>
+</form>
+<!-- Paso 2: Verificación de correo del colaborador registrado -->
+<div class="hidden flex-col gap-3.5" id="emp-verify-section">
+<div class="rounded-xl bg-surface-container-low p-3.5 flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-[22px] shrink-0" style="font-variation-settings: 'FILL' 1;">mark_email_read</span>
+<div class="flex flex-col gap-0.5 min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface">Verifica el correo del colaborador</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+Ingresa el código de 6 dígitos enviado a <strong class="text-on-surface break-all" id="emp-verify-email-display"></strong>.
+</p>
+</div>
+</div>
+<div class="hidden rounded-lg p-3 bg-primary-fixed text-on-primary-fixed font-body-sm text-body-sm flex items-start gap-2" id="emp-verify-dev-banner">
+<span class="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5">info</span>
+<div>
+<span class="font-semibold">Modo local (SMTP sin configurar):</span> código <strong class="font-mono text-base tracking-widest" id="emp-verify-dev-code"></strong>
+</div>
+</div>
+<form class="flex flex-col gap-3" id="form-verificar-empleado" novalidate="">
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface" for="emp-verify-code">Código de verificación (6 dígitos)</label>
+<input autocomplete="one-time-code" class="w-full min-h-[48px] px-4 py-2 rounded-lg bg-surface-container-low text-on-surface text-center font-mono text-xl tracking-[0.4em] placeholder:tracking-normal placeholder:font-sans placeholder:text-sm focus:bg-surface-container" id="emp-verify-code" inputmode="numeric" maxlength="6" placeholder="000000" required="" type="text">
+</div>
+<div class="hidden rounded-lg p-3 bg-tertiary-fixed text-on-tertiary-fixed font-body-sm text-body-sm flex items-center gap-2" id="emp-verify-feedback">
+<span class="material-symbols-outlined text-[18px]" id="emp-verify-feedback-icon">check_circle</span>
+<span id="emp-verify-feedback-text"></span>
+</div>
+<button class="w-full min-h-[44px] px-space-lg rounded-lg bg-primary text-on-primary hover:bg-primary-container font-label-lg text-label-lg shadow-sm transition-colors inline-flex items-center justify-center gap-2 cursor-pointer" id="btn-verificar-empleado" type="submit">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span>Verificar correo del colaborador</span>
+</button>
+<div class="grid grid-cols-2 gap-2">
+<button class="min-h-[44px] px-3 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer" id="btn-reenviar-emp-code" type="button">
+<span class="material-symbols-outlined text-[18px]">refresh</span>
+<span>Reenviar código</span>
+</button>
+<button class="min-h-[44px] px-3 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface-variant font-label-md text-label-md inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer" id="btn-volver-reg-emp" type="button">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span>Nuevo registro</span>
+</button>
+</div>
+</form>
+</div>
+</div>
+</div>
+</div>
+<!-- Modal Realizar Corte de Caja -->
+<div aria-labelledby="corte-modal-title" aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center bg-on-surface/40 backdrop-blur-sm p-space-md" id="corte-caja-modal" role="dialog">
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/80 shadow-2xl max-w-xl w-full max-h-[92dvh] flex flex-col overflow-hidden asissta-animate-in">
+<div class="p-space-md md:p-space-lg border-b border-outline-variant flex items-center justify-between gap-space-md shrink-0">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">point_of_sale</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface" id="corte-modal-title">Realizar corte de caja</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Resumen del turno actual y cierre de ventas</p>
+</div>
+</div>
+<button aria-label="Cerrar modal de corte de caja" class="w-10 h-10 rounded-lg hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer" id="btn-close-corte-modal" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[22px]">close</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto p-space-md md:p-space-lg flex flex-col gap-space-md">
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="rounded-xl bg-surface-container-low p-3 flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Pedidos terminados</span>
+<span class="font-headline-sm text-headline-sm text-on-surface tabular-nums" id="corte-pedidos-term">0</span>
+</div>
+<div class="rounded-xl bg-primary-fixed/60 p-3 flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-on-primary-fixed-variant">Total esperado</span>
+<span class="font-headline-sm text-headline-sm text-primary tabular-nums" id="corte-total-sistema">$0.00</span>
+</div>
+<div class="rounded-xl bg-surface-container-low p-3 flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">En restaurante</span>
+<span class="font-title-md text-title-md text-on-surface tabular-nums" id="corte-total-rest">$0.00</span>
+</div>
+<div class="rounded-xl bg-surface-container-low p-3 flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">A domicilio</span>
+<span class="font-title-md text-title-md text-on-surface tabular-nums" id="corte-total-dom">$0.00</span>
+</div>
+</div>
+<div class="hidden rounded-lg bg-tertiary-fixed/70 text-on-tertiary-fixed p-3 font-body-sm text-body-sm flex items-start gap-2" id="corte-aviso-abiertos">
+<span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5">info</span>
+<span id="corte-aviso-texto"></span>
+</div>
+<form class="flex flex-col gap-space-md" id="form-corte-caja">
+<label class="flex items-start gap-2.5 p-3 rounded-lg bg-surface-container-low cursor-pointer select-none" for="corte-incluir-tomados">
+<input class="w-5 h-5 mt-0.5 rounded accent-primary cursor-pointer shrink-0" id="corte-incluir-tomados" type="checkbox">
+<span class="font-body-sm text-body-sm text-on-surface">
+Incluir también pedidos en estado <strong>Tomado</strong> (<span id="corte-tomados-detalle">0 pedidos · $0.00</span>) y marcarlos como terminados.
+</span>
+</label>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-lg text-label-lg text-on-surface" for="corte-efectivo">Efectivo contado en caja (opcional)</label>
+<div class="relative flex items-center">
+<span class="absolute left-3 font-label-lg text-label-lg text-on-surface-variant">$</span>
+<input class="min-h-[44px] w-full pl-8 pr-14 rounded-lg bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/60 focus:bg-surface-container-lowest focus:shadow-md transition-all font-body-md text-body-md tabular-nums" id="corte-efectivo" min="0" placeholder="0.00" step="0.01" type="number">
+<span class="absolute right-3 font-label-sm text-label-sm text-on-surface-variant">MXN</span>
+</div>
+<div class="hidden rounded-lg px-3 py-2 font-label-md text-label-md flex items-center justify-between" id="corte-diferencia-box">
+<span>Diferencia vs sistema:</span>
+<span class="tabular-nums font-bold" id="corte-diferencia-val">$0.00</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-lg text-label-lg text-on-surface" for="corte-notas">Notas del corte (opcional)</label>
+<textarea class="w-full p-space-md rounded-lg bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/60 focus:bg-surface-container-lowest focus:shadow-md transition-all font-body-md text-body-md resize-none" id="corte-notas" placeholder="Ej. Turno vespertino, retiro de caja, observaciones..." rows="2"></textarea>
+</div>
+<p class="hidden font-body-sm text-body-sm text-error" id="corte-error"></p>
+<div class="flex items-center justify-end gap-space-sm pt-1">
+<button class="min-h-[44px] px-space-md rounded-lg bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg transition-colors cursor-pointer" id="btn-cancel-corte-modal" type="button">Cancelar</button>
+<button class="min-h-[44px] px-space-lg rounded-lg bg-primary text-on-primary hover:bg-primary-container font-label-lg text-label-lg inline-flex items-center justify-center gap-2 shadow-sm transition-colors cursor-pointer" id="btn-realizar-corte" type="submit">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+<span>Realizar corte de caja</span>
+</button>
+</div>
+</form>
+</div>
+</div>
+</div>
+<!-- Modal Editar Producto (igual al modal de editar pedido) -->
+<div aria-labelledby="edit-prod-modal-title" aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center bg-on-surface/40 backdrop-blur-sm p-space-md" id="product-edit-modal" role="dialog">
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/80 shadow-2xl max-w-xl w-full max-h-[92dvh] flex flex-col overflow-hidden asissta-animate-in">
+<div class="p-space-md md:p-space-lg border-b border-outline-variant flex items-center justify-between gap-space-md shrink-0">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">edit</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface" id="edit-prod-modal-title">Editar producto</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Actualiza nombre, precio, categoría y descripción del platillo</p>
+</div>
+</div>
+<button aria-label="Cerrar modal de editar producto" class="w-10 h-10 rounded-lg hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer" id="btn-close-edit-prod-modal" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[22px]">close</span>
+</button>
+</div>
+<form class="flex-1 overflow-y-auto p-space-md md:p-space-lg flex flex-col gap-space-md" id="form-edit-producto">
+<div class="flex flex-col gap-1.5">
+<label class="font-label-lg text-label-lg text-on-surface" for="edit-prod-nombre">Nombre del producto</label>
+<input class="min-h-[44px] w-full px-space-md rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest transition-all" id="edit-prod-nombre" required="" type="text">
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div class="flex flex-col gap-1.5">
+<label class="font-label-lg text-label-lg text-on-surface" for="edit-prod-precio">Precio en $ MXN</label>
+<div class="relative flex items-center">
+<span class="absolute left-3 font-label-lg text-label-lg text-on-surface-variant">$</span>
+<input class="min-h-[44px] w-full pl-8 pr-14 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md tabular-nums focus:bg-surface-container-lowest transition-all" id="edit-prod-precio" min="1" required="" step="0.01" type="number">
+<span class="absolute right-3 font-label-sm text-label-sm text-on-surface-variant">MXN</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-lg text-label-lg text-on-surface" for="edit-prod-categoria">Categoría</label>
+<select class="min-h-[44px] w-full px-space-md rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest transition-all" id="edit-prod-categoria"></select>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-lg text-label-lg text-on-surface" for="edit-prod-descripcion">Descripción del producto</label>
+<textarea class="w-full p-space-md rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md resize-none focus:bg-surface-container-lowest transition-all" id="edit-prod-descripcion" placeholder="Ingredientes y detalle del platillo (opcional)..." rows="3"></textarea>
+</div>
+<p class="hidden font-body-sm text-body-sm text-error" id="edit-prod-error"></p>
+<div class="flex items-center justify-end gap-space-sm pt-space-xs">
+<button class="min-h-[44px] px-space-md rounded-lg bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg transition-colors cursor-pointer" id="btn-cancel-edit-prod-modal" type="button">Cancelar</button>
+<button class="min-h-[44px] px-space-lg rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg inline-flex items-center gap-1.5 shadow-sm transition-colors cursor-pointer" id="btn-save-edit-prod-modal" type="submit">
+<span class="material-symbols-outlined text-[20px]">save</span>
+<span>Guardar cambios</span>
+</button>
+</div>
+</form>
+</div>
+</div>
+<!-- Modal Editar Nombre del Perfil -->
+<div aria-labelledby="edit-nombre-modal-title" aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center bg-on-surface/40 backdrop-blur-sm p-space-md" id="edit-nombre-modal" role="dialog">
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/80 shadow-2xl max-w-md w-full max-h-[92dvh] flex flex-col overflow-hidden asissta-animate-in">
+<div class="p-space-md md:p-space-lg border-b border-outline-variant flex items-center justify-between gap-space-md shrink-0">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">edit</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface" id="edit-nombre-modal-title">Editar nombre</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Actualiza el nombre mostrado en tu cuenta</p>
+</div>
+</div>
+<button aria-label="Cerrar modal de editar nombre" class="w-10 h-10 rounded-lg hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer" id="btn-close-edit-nombre-modal" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[22px]">close</span>
+</button>
+</div>
+<form class="p-space-md md:p-space-lg flex flex-col gap-space-md" id="form-perfil-nombre">
+<div class="flex flex-col gap-1.5">
+<label class="font-label-lg text-label-lg text-on-surface" for="perfil-nombre">Nombre del perfil</label>
+<input class="min-h-[44px] w-full px-space-md rounded-lg bg-surface-container-low text-on-surface focus:outline-none focus:bg-surface-container-lowest focus:shadow-md transition-all font-body-md text-body-md" id="perfil-nombre" required="" type="text" value="{{ usuario.nombre if usuario else '' }}">
+</div>
+<p class="hidden font-body-sm text-body-sm text-error" id="perfil-nombre-error"></p>
+<div class="flex items-center justify-end gap-space-sm pt-space-xs">
+<button class="min-h-[44px] px-space-md rounded-lg bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg transition-colors cursor-pointer" id="btn-cancel-edit-nombre-modal" type="button">Cancelar</button>
+<button class="min-h-[44px] px-space-lg rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg inline-flex items-center gap-1.5 shadow-sm transition-colors cursor-pointer" type="submit">
+<span class="material-symbols-outlined text-[20px]">save</span>
+<span>Guardar nombre</span>
+</button>
+</div>
+</form>
+</div>
+</div>
+<!-- Modal Cambiar Contraseña -->
+<div aria-labelledby="edit-pass-modal-title" aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center bg-on-surface/40 backdrop-blur-sm p-space-md" id="edit-pass-modal" role="dialog">
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/80 shadow-2xl max-w-lg w-full max-h-[92dvh] flex flex-col overflow-hidden asissta-animate-in">
+<div class="p-space-md md:p-space-lg border-b border-outline-variant flex items-center justify-between gap-space-md shrink-0">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">lock_reset</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface" id="edit-pass-modal-title">Cambiar contraseña</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Ingresa tu contraseña actual y define la nueva</p>
+</div>
+</div>
+<button aria-label="Cerrar modal de cambiar contraseña" class="w-10 h-10 rounded-lg hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer" id="btn-close-edit-pass-modal" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[22px]">close</span>
+</button>
+</div>
+<form class="p-space-md md:p-space-lg flex flex-col gap-space-md" id="form-perfil-pass">
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="perfil-pass-actual">Contraseña actual</label>
+<input autocomplete="current-password" class="min-h-[44px] w-full px-space-md rounded-lg bg-surface-container-low text-on-surface focus:outline-none focus:bg-surface-container-lowest focus:shadow-md transition-all font-body-md text-body-md" id="perfil-pass-actual" placeholder="Ingresa tu contraseña actual" required="" type="password">
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="perfil-pass-nueva">Nueva contraseña</label>
+<input autocomplete="new-password" class="min-h-[44px] w-full px-space-md rounded-lg bg-surface-container-low text-on-surface focus:outline-none focus:bg-surface-container-lowest focus:shadow-md transition-all font-body-md text-body-md" id="perfil-pass-nueva" placeholder="Mínimo 6 caracteres" required="" type="password">
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="perfil-pass-confirm">Confirmar nueva contraseña</label>
+<input autocomplete="new-password" class="min-h-[44px] w-full px-space-md rounded-lg bg-surface-container-low text-on-surface focus:outline-none focus:bg-surface-container-lowest focus:shadow-md transition-all font-body-md text-body-md" id="perfil-pass-confirm" placeholder="Repite la nueva contraseña" required="" type="password">
+</div>
+</div>
+<p class="hidden font-body-sm text-body-sm text-error" id="perfil-pass-error"></p>
+<div class="flex items-center justify-end gap-space-sm pt-space-xs">
+<button class="min-h-[44px] px-space-md rounded-lg bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg transition-colors cursor-pointer" id="btn-cancel-edit-pass-modal" type="button">Cancelar</button>
+<button class="min-h-[44px] px-space-lg rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg inline-flex items-center gap-1.5 shadow-sm transition-colors cursor-pointer" type="submit">
+<span class="material-symbols-outlined text-[20px]">save</span>
+<span>Actualizar contraseña</span>
+</button>
+</div>
+</form>
+</div>
+</div>
+<!-- Modal de confirmación genérico -->
+<div aria-labelledby="confirm-modal-title" aria-modal="true" class="fixed inset-0 z-[60] hidden items-center justify-center bg-on-surface/40 backdrop-blur-sm p-space-md" id="confirm-modal" role="dialog">
+<div class="bg-surface-container-lowest rounded-xl shadow-xl max-w-md w-full p-space-lg flex flex-col gap-space-md">
+<div class="flex items-start gap-space-md">
+<div class="w-10 h-10 rounded-full bg-error-container text-on-error-container flex items-center justify-center shrink-0" id="confirm-modal-icon-box">
+<span class="material-symbols-outlined text-[22px]" id="confirm-modal-icon">delete_forever</span>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-title-md text-title-md text-on-surface" id="confirm-modal-title">Confirmar eliminación</h3>
+<p class="font-body-md text-body-md text-on-surface-variant" id="confirm-modal-desc">Esta acción no se puede deshacer.</p>
+</div>
+</div>
+<div class="flex items-center justify-end gap-space-sm pt-space-sm">
+<button class="min-h-[44px] px-space-md rounded-lg bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg transition-colors cursor-pointer" id="btn-cancel-confirm" type="button">Cancelar</button>
+<button class="min-h-[44px] px-space-md rounded-lg bg-error-container hover:bg-error text-on-error-container hover:text-on-error font-label-lg text-label-lg transition-colors cursor-pointer" id="btn-accept-confirm" type="button">Sí, eliminar</button>
+</div>
+</div>
+</div>
+<!-- Toast de confirmación -->
+<div aria-live="polite" class="fixed bottom-20 md:bottom-6 right-6 z-50 bg-inverse-surface text-inverse-on-surface px-space-lg py-3 rounded-xl shadow-xl items-center gap-space-sm font-label-lg text-label-lg hidden" id="toast-feedback" role="status">
+<span class="material-symbols-outlined text-inverse-primary text-[20px]">check_circle</span>
+<span id="toast-message">Acción completada</span>
+</div>
+</div>
+</main></div>
+<nav class="asissta-bottom-nav md:hidden fixed bottom-0 left-0 right-0 min-h-[64px] border-t border-outline-variant z-50 px-2 pt-1.5 pb-1.5 flex items-center justify-around gap-1"><a class="asissta-btn-gradient flex-1 flex flex-col items-center justify-center min-h-[48px] rounded-xl text-on-primary font-semibold text-[11px] gap-0.5 shadow-sm" href="/empleado"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">receipt_long</span><span>Pedidos</span></a><button aria-controls="gh-nav-drawer" aria-expanded="false" class="flex-1 flex flex-col items-center justify-center min-h-[48px] rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-medium text-[11px] gap-0.5 transition-colors cursor-pointer" id="btn-gh-nav-mobile" type="button"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">menu</span><span>Menú</span></button><button id="btn-logout-mobile" type="button" class="flex-1 flex flex-col items-center justify-center min-h-[48px] rounded-xl text-on-surface-variant hover:bg-error-container hover:text-on-error-container font-medium text-[11px] gap-0.5 transition-colors cursor-pointer"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">logout</span><span>Salir</span></button></nav>
+<script>
+  (function () {
+    let productos = [];
+    let categorias = [];
+    let empleados = [];
+    let editingProductId = null;
+    let pendingConfirmAction = null;
+    let perfilLogoDataUrl = '';
+    let perfilLogoPosX = 50;
+    let perfilLogoPosY = 50;
+    let perfilLogoZoom = 100;
+    let corteResumenActual = {
+      pedidos_terminados: 0,
+      total_ventas: 0,
+      total_restaurante: 0,
+      total_domicilio: 0,
+      pedidos_tomados: 0,
+      total_tomados: 0,
+      pedidos_pendientes: 0
+    };
+    let ventasActuales = [];
+
+    const headerOwnerLogo = document.getElementById('header-owner-logo');
+    const headerOwnerIcon = document.getElementById('header-owner-icon');
+    const headerOwnerName = document.getElementById('header-owner-name');
+    const perfilLogoStage = document.getElementById('perfil-logo-stage');
+    const perfilLogoPreview = document.getElementById('perfil-logo-preview');
+    const perfilLogoPlaceholder = document.getElementById('perfil-logo-placeholder');
+    const logoPositionControls = document.getElementById('logo-position-controls');
+    const logoPosXInput = document.getElementById('logo-pos-x');
+    const logoPosYInput = document.getElementById('logo-pos-y');
+    const logoZoomInput = document.getElementById('logo-zoom');
+    const logoPosXVal = document.getElementById('logo-pos-x-val');
+    const logoPosYVal = document.getElementById('logo-pos-y-val');
+    const logoZoomVal = document.getElementById('logo-zoom-val');
+    const perfilCardName = document.getElementById('perfil-card-name');
+    const perfilCardEmail = document.getElementById('perfil-card-email');
+    const perfilNombreInput = document.getElementById('perfil-nombre');
+
+    function aplicarEncuadreLogo() {
+      const posStr = `${perfilLogoPosX}% ${perfilLogoPosY}%`;
+      const scaleStr = `scale(${(perfilLogoZoom / 100).toFixed(2)})`;
+      if (perfilLogoPreview) {
+        perfilLogoPreview.style.objectPosition = posStr;
+        perfilLogoPreview.style.transformOrigin = posStr;
+        perfilLogoPreview.style.transform = scaleStr;
+      }
+      if (headerOwnerLogo) {
+        headerOwnerLogo.style.objectPosition = posStr;
+        headerOwnerLogo.style.transformOrigin = posStr;
+        headerOwnerLogo.style.transform = scaleStr;
+      }
+      if (logoPosXInput) logoPosXInput.value = String(perfilLogoPosX);
+      if (logoPosYInput) logoPosYInput.value = String(perfilLogoPosY);
+      if (logoZoomInput) logoZoomInput.value = String(perfilLogoZoom);
+      if (logoPosXVal) logoPosXVal.textContent = `${perfilLogoPosX}%`;
+      if (logoPosYVal) logoPosYVal.textContent = `${perfilLogoPosY}%`;
+      if (logoZoomVal) logoZoomVal.textContent = `${perfilLogoZoom}%`;
+    }
+
+    function aplicarPerfilUI(perfil) {
+      if (!perfil) return;
+      perfilLogoDataUrl = perfil.logo_url || '';
+      if (typeof perfil.logo_pos_x === 'number') perfilLogoPosX = Math.max(0, Math.min(100, Math.round(perfil.logo_pos_x)));
+      if (typeof perfil.logo_pos_y === 'number') perfilLogoPosY = Math.max(0, Math.min(100, Math.round(perfil.logo_pos_y)));
+      if (typeof perfil.logo_zoom === 'number') perfilLogoZoom = Math.max(100, Math.min(250, Math.round(perfil.logo_zoom)));
+
+      const nombre = perfil.nombre || 'Administrador';
+      if (headerOwnerName) headerOwnerName.textContent = nombre;
+      if (perfilCardName) perfilCardName.textContent = nombre;
+      if (perfilCardEmail && perfil.correo) perfilCardEmail.textContent = perfil.correo;
+      if (perfilNombreInput) perfilNombreInput.value = nombre;
+
+      const tieneLogo = Boolean(perfilLogoDataUrl);
+      if (headerOwnerLogo && headerOwnerIcon) {
+        headerOwnerLogo.src = perfilLogoDataUrl;
+        headerOwnerLogo.classList.toggle('hidden', !tieneLogo);
+        headerOwnerIcon.classList.toggle('hidden', tieneLogo);
+      }
+      if (perfilLogoPreview && perfilLogoPlaceholder) {
+        perfilLogoPreview.src = perfilLogoDataUrl;
+        perfilLogoPreview.classList.toggle('hidden', !tieneLogo);
+        perfilLogoPlaceholder.classList.toggle('hidden', tieneLogo);
+      }
+      if (logoPositionControls) {
+        logoPositionControls.classList.toggle('hidden', !tieneLogo);
+        logoPositionControls.classList.toggle('flex', tieneLogo);
+      }
+      if (perfilLogoStage) {
+        perfilLogoStage.classList.toggle('cursor-grab', tieneLogo);
+      }
+      document.querySelectorAll('.perfil-avatar-opt').forEach(btn => {
+        const selected = Boolean(perfilLogoDataUrl) && btn.dataset.avatarUrl === perfilLogoDataUrl;
+        btn.setAttribute('aria-checked', selected ? 'true' : 'false');
+        btn.classList.toggle('ring-2', selected);
+        btn.classList.toggle('ring-primary', selected);
+        btn.classList.toggle('border-primary', selected);
+        btn.classList.toggle('bg-primary-fixed/40', selected);
+      });
+      aplicarEncuadreLogo();
+    }
+
+    const gridProductos = document.getElementById('grid-productos');
+    const searchInput = document.getElementById('search-productos');
+    const countLabel = document.getElementById('count-productos-filtrados');
+    const prodCategoriaSelect = document.getElementById('prod-categoria');
+    const listaCategoriasEl = document.getElementById('lista-categorias');
+    const gridEmpleados = document.getElementById('grid-empleados');
+    const countEmpleadosLabel = document.getElementById('count-empleados-label');
+
+    const formProdTitle = document.getElementById('form-prod-title');
+    const formProdKicker = document.getElementById('form-prod-kicker');
+    const formProdIcon = document.getElementById('form-prod-icon');
+    const btnSubmitProdText = document.getElementById('btn-submit-prod-text');
+    const btnSubmitProdIcon = document.getElementById('btn-submit-prod-icon');
+    const btnCancelEditProd = document.getElementById('btn-cancel-edit-prod');
+
+    const confirmModal = document.getElementById('confirm-modal');
+    const confirmModalTitle = document.getElementById('confirm-modal-title');
+    const confirmModalDesc = document.getElementById('confirm-modal-desc');
+    const confirmModalIconBox = document.getElementById('confirm-modal-icon-box');
+    const confirmModalIcon = document.getElementById('confirm-modal-icon');
+    const btnAcceptConfirm = document.getElementById('btn-accept-confirm');
+
+    const toast = document.getElementById('toast-feedback');
+    const toastMsg = document.getElementById('toast-message');
+    const dateLabel = document.getElementById('current-date-label');
+
+    try {
+      const now = new Date();
+      dateLabel.textContent = 'Hoy, ' + now.toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' });
+    } catch (e) {}
+
+    // Menú lateral estilo GitHub (izquierda) y menú de cuenta (derecha)
+    const ghNavDrawer = document.getElementById('gh-nav-drawer');
+    const ghNavBackdrop = document.getElementById('gh-nav-backdrop');
+    const btnGhNavOpen = document.getElementById('btn-gh-nav-open');
+    const btnGhNavClose = document.getElementById('btn-gh-nav-close');
+    const btnGhUserMenu = document.getElementById('btn-gh-user-menu');
+    const ghUserDropdown = document.getElementById('gh-user-menu-dropdown');
+
+    function setGhNavOpen(open) {
+      if (!ghNavDrawer || !ghNavBackdrop) return;
+      ghNavDrawer.classList.toggle('-translate-x-full', !open);
+      ghNavDrawer.classList.toggle('translate-x-0', open);
+      ghNavDrawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+      ghNavBackdrop.classList.toggle('hidden', !open);
+      if (btnGhNavOpen) btnGhNavOpen.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open && btnGhNavClose) btnGhNavClose.focus();
+      if (!open && btnGhNavOpen) btnGhNavOpen.focus();
+    }
+
+    function setGhUserMenuOpen(open) {
+      if (!ghUserDropdown || !btnGhUserMenu) return;
+      ghUserDropdown.classList.toggle('hidden', !open);
+      ghUserDropdown.classList.toggle('flex', open);
+      btnGhUserMenu.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    if (btnGhNavOpen) btnGhNavOpen.addEventListener('click', () => {
+      setGhUserMenuOpen(false);
+      setGhNavOpen(true);
+    });
+    if (btnGhNavClose) btnGhNavClose.addEventListener('click', () => setGhNavOpen(false));
+    if (ghNavBackdrop) ghNavBackdrop.addEventListener('click', () => setGhNavOpen(false));
+
+    if (btnGhUserMenu) {
+      btnGhUserMenu.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = btnGhUserMenu.getAttribute('aria-expanded') === 'true';
+        setGhUserMenuOpen(!isOpen);
+      });
+    }
+
+    const btnUserMenuPerfil = document.getElementById('btn-user-menu-perfil');
+    if (btnUserMenuPerfil) {
+      btnUserMenuPerfil.addEventListener('click', () => {
+        setGhUserMenuOpen(false);
+        activarSeccionAdmin('perfil', true);
+      });
+    }
+    const btnUserMenuTema = document.getElementById('btn-user-menu-tema');
+    if (btnUserMenuTema) {
+      btnUserMenuTema.addEventListener('click', () => setGhUserMenuOpen(false));
+    }
+    const btnUserMenuA11y = document.getElementById('btn-user-menu-accesibilidad');
+    if (btnUserMenuA11y) {
+      btnUserMenuA11y.addEventListener('click', () => setGhUserMenuOpen(false));
+    }
+
+    document.addEventListener('click', (e) => {
+      if (ghUserDropdown && !ghUserDropdown.classList.contains('hidden')) {
+        if (!ghUserDropdown.contains(e.target) && btnGhUserMenu && !btnGhUserMenu.contains(e.target)) {
+          setGhUserMenuOpen(false);
+        }
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (ghNavDrawer && !ghNavDrawer.classList.contains('-translate-x-full')) setGhNavOpen(false);
+      if (ghUserDropdown && !ghUserDropdown.classList.contains('hidden')) setGhUserMenuOpen(false);
+    });
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str == null ? '' : String(str);
+      return div.innerHTML;
+    }
+
+    function showToast(msg) {
+      toastMsg.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2800);
+    }
+
+    function abrirConfirmacion(titulo, descripcion, onConfirm, opts = {}) {
+      confirmModalTitle.textContent = titulo;
+      confirmModalDesc.textContent = descripcion;
+      const isPrimary = opts.tone === 'primary';
+      confirmModalIcon.textContent = opts.icon || 'delete_forever';
+      confirmModalIconBox.className = isPrimary
+        ? 'w-10 h-10 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center shrink-0'
+        : 'w-10 h-10 rounded-full bg-error-container text-on-error-container flex items-center justify-center shrink-0';
+      btnAcceptConfirm.textContent = opts.confirmLabel || 'Sí, eliminar';
+      btnAcceptConfirm.className = isPrimary
+        ? 'min-h-[44px] px-space-md rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg transition-colors cursor-pointer'
+        : 'min-h-[44px] px-space-md rounded-lg bg-error-container hover:bg-error text-on-error-container hover:text-on-error font-label-lg text-label-lg transition-colors cursor-pointer';
+      pendingConfirmAction = onConfirm;
+      confirmModal.classList.remove('hidden');
+      confirmModal.classList.add('flex');
+    }
+
+    function cerrarConfirmacion() {
+      pendingConfirmAction = null;
+      confirmModal.classList.add('hidden');
+      confirmModal.classList.remove('flex');
+    }
+
+    document.getElementById('btn-cancel-confirm').addEventListener('click', cerrarConfirmacion);
+    document.getElementById('btn-accept-confirm').addEventListener('click', async () => {
+      const fn = pendingConfirmAction;
+      cerrarConfirmacion();
+      if (fn) await fn();
+    });
+
+    function actualizarMetricas() {
+      document.querySelectorAll('.metric-productos-val').forEach(el => { el.textContent = productos.length; });
+      document.querySelectorAll('.metric-categorias-val').forEach(el => { el.textContent = categorias.length; });
+      document.querySelectorAll('.metric-empleados-val').forEach(el => { el.textContent = empleados.length; });
+    }
+
+    function renderCategorias(selectedValue = null) {
+      const currentVal = selectedValue !== null ? selectedValue : prodCategoriaSelect.value;
+      const optionsHtml = ['<option value="">Sin categoría</option>']
+        .concat(categorias.map(c => `<option value="${escapeHtml(c.nombre)}">${escapeHtml(c.nombre)}</option>`));
+      if (currentVal && !categorias.some(c => c.nombre === currentVal)) {
+        optionsHtml.push(`<option value="${escapeHtml(currentVal)}">${escapeHtml(currentVal)}</option>`);
+      }
+      prodCategoriaSelect.innerHTML = optionsHtml.join('');
+      if (currentVal !== null) {
+        prodCategoriaSelect.value = currentVal;
+      }
+
+      if (categorias.length === 0) {
+        listaCategoriasEl.innerHTML = '<span class="font-body-sm text-body-sm text-on-surface-variant">No hay categorías registradas.</span>';
+        return;
+      }
+      listaCategoriasEl.innerHTML = categorias.map(c => `
+        <span class="inline-flex items-center gap-1.5 pl-3 pr-1.5 py-1.5 rounded-full bg-surface-container-low text-on-surface font-label-md text-label-md">
+          <span>${escapeHtml(c.nombre)}</span>
+          <button type="button" data-delete-cat="${c.id}" data-cat-name="${escapeHtml(c.nombre)}" aria-label="Eliminar categoría ${escapeHtml(c.nombre)}" class="w-7 h-7 rounded-full hover:bg-error-container hover:text-on-error-container inline-flex items-center justify-center transition-colors cursor-pointer">
+            <span class="material-symbols-outlined text-[16px]">close</span>
+          </button>
+        </span>
+      `).join('');
+    }
+
+    function resetFormProducto() {
+      editingProductId = null;
+      document.getElementById('form-producto').reset();
+      formProdKicker.textContent = 'Catálogo';
+      formProdTitle.textContent = 'Agregar nuevo producto al menú';
+      formProdIcon.textContent = 'add_circle';
+      btnSubmitProdText.textContent = 'Agregar al menú';
+      btnSubmitProdIcon.textContent = 'add';
+      btnCancelEditProd.classList.add('hidden');
+      if (categorias.length > 0) {
+        prodCategoriaSelect.value = categorias[0].nombre;
+      }
+    }
+
+    const productEditModal = document.getElementById('product-edit-modal');
+    const editProdModalTitle = document.getElementById('edit-prod-modal-title');
+    const editProdNombre = document.getElementById('edit-prod-nombre');
+    const editProdPrecio = document.getElementById('edit-prod-precio');
+    const editProdCategoria = document.getElementById('edit-prod-categoria');
+    const editProdDescripcion = document.getElementById('edit-prod-descripcion');
+    const editProdError = document.getElementById('edit-prod-error');
+    let modalEditingProductId = null;
+
+    function poblarCategoriasSelect(selectEl, selectedValue = '') {
+      if (!selectEl) return;
+      const optionsHtml = ['<option value="">Sin categoría</option>']
+        .concat(categorias.map(c => `<option value="${escapeHtml(c.nombre)}">${escapeHtml(c.nombre)}</option>`));
+      if (selectedValue && !categorias.some(c => c.nombre === selectedValue)) {
+        optionsHtml.push(`<option value="${escapeHtml(selectedValue)}">${escapeHtml(selectedValue)}</option>`);
+      }
+      selectEl.innerHTML = optionsHtml.join('');
+      selectEl.value = selectedValue || '';
+    }
+
+    function iniciarEdicionProducto(prod) {
+      modalEditingProductId = prod.id;
+      editProdModalTitle.textContent = 'Editar producto #' + prod.id;
+      editProdNombre.value = prod.nombre || '';
+      editProdPrecio.value = Number(prod.precio || 0).toFixed(2);
+      poblarCategoriasSelect(editProdCategoria, prod.categoria || '');
+      editProdDescripcion.value = prod.descripcion || '';
+      editProdError.classList.add('hidden');
+      productEditModal.classList.remove('hidden');
+      productEditModal.classList.add('flex');
+      editProdNombre.focus();
+    }
+
+    function cerrarModalEditarProducto() {
+      modalEditingProductId = null;
+      productEditModal.classList.add('hidden');
+      productEditModal.classList.remove('flex');
+    }
+
+    document.getElementById('btn-close-edit-prod-modal').addEventListener('click', cerrarModalEditarProducto);
+    document.getElementById('btn-cancel-edit-prod-modal').addEventListener('click', cerrarModalEditarProducto);
+    productEditModal.addEventListener('click', (e) => {
+      if (e.target === productEditModal) cerrarModalEditarProducto();
+    });
+
+    document.getElementById('form-edit-producto').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!modalEditingProductId) return;
+      editProdError.classList.add('hidden');
+      const nombre = editProdNombre.value.trim();
+      const precio = parseFloat(editProdPrecio.value);
+      const categoria = editProdCategoria.value.trim() || 'Otro';
+      const descripcion = editProdDescripcion.value.trim();
+
+      if (!nombre || isNaN(precio) || precio <= 0) {
+        editProdError.textContent = 'Ingresa un nombre válido y un precio mayor a 0.';
+        editProdError.classList.remove('hidden');
+        return;
+      }
+
+      const res = await fetch(`/api/productos/${modalEditingProductId}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nombre, precio, categoria, descripcion })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        editProdError.textContent = data.error || 'No se pudo actualizar el producto.';
+        editProdError.classList.remove('hidden');
+        return;
+      }
+      if (data.producto) {
+        const idx = productos.findIndex(p => p.id === data.producto.id);
+        if (idx >= 0) productos[idx] = data.producto;
+        renderProductos(searchInput.value);
+      }
+      cerrarModalEditarProducto();
+      showToast('Producto actualizado correctamente');
+    });
+
+    btnCancelEditProd.addEventListener('click', resetFormProducto);
+
+    function renderProductos(filtro = '') {
+      const term = filtro.trim().toLowerCase();
+      const filtrados = productos.filter(p =>
+        (p.nombre || '').toLowerCase().includes(term) ||
+        (p.categoria || '').toLowerCase().includes(term) ||
+        (p.descripcion || '').toLowerCase().includes(term)
+      );
+
+      countLabel.textContent = `Mostrando ${filtrados.length} producto${filtrados.length === 1 ? '' : 's'}`;
+
+      if (filtrados.length === 0) {
+        gridProductos.innerHTML = `
+          <div class="sm:col-span-2 bg-surface-container-lowest rounded-xl p-space-xl text-center text-on-surface-variant">
+            <span class="material-symbols-outlined text-[36px] mb-2">search_off</span>
+            <p class="font-body-md text-body-md">No se encontraron productos con ese criterio.</p>
+          </div>`;
+        return;
+      }
+
+      gridProductos.innerHTML = filtrados.map(p => `
+        <article class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between gap-space-sm hover:shadow-md transition-shadow">
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="font-title-md text-title-md text-on-surface">${escapeHtml(p.nombre)}</h3>
+              ${p.categoria ? `<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm whitespace-nowrap">${escapeHtml(p.categoria)}</span>` : ''}
+            </div>
+            <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">${escapeHtml(p.descripcion || 'Sin descripción registrada.')}</p>
+          </div>
+          <div class="flex flex-col gap-space-sm pt-2">
+            <span class="font-headline-sm text-headline-sm text-primary tabular-nums">$${Number(p.precio).toFixed(2)} <span class="font-label-sm text-label-sm text-on-surface-variant">MXN</span></span>
+            <div class="flex items-center gap-space-xs">
+              <button type="button" data-edit-prod="${p.id}" class="min-h-[40px] flex-1 px-3 rounded-lg bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-md text-label-md inline-flex items-center justify-center gap-1 transition-colors cursor-pointer">
+                <span class="material-symbols-outlined text-[16px]">edit</span>
+                <span>Editar</span>
+              </button>
+              <button type="button" data-delete-prod="${p.id}" class="min-h-[40px] px-3 rounded-lg bg-surface-container-low hover:bg-error-container text-on-surface-variant hover:text-on-error-container font-label-md text-label-md inline-flex items-center justify-center gap-1 transition-colors cursor-pointer">
+                <span class="material-symbols-outlined text-[16px]">delete</span>
+                <span>Eliminar</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderEmpleados() {
+      countEmpleadosLabel.textContent = `${empleados.length} colaborador${empleados.length === 1 ? '' : 'es'}`;
+      if (empleados.length === 0) {
+        gridEmpleados.innerHTML = `
+          <div class="col-span-full bg-surface-container-lowest rounded-xl p-space-xl text-center text-on-surface-variant">
+            <span class="material-symbols-outlined text-[36px] mb-2">group_off</span>
+            <p class="font-body-md text-body-md">No hay perfiles de colaboradores registrados actualmente.</p>
+          </div>`;
+        return;
+      }
+
+      gridEmpleados.innerHTML = empleados.map(emp => {
+        const verificado = emp.email_verificado !== false;
+        const badgeEstado = verificado
+          ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm w-fit mt-1"><span class="material-symbols-outlined text-[13px]">verified</span>Verificado</span>'
+          : '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm w-fit mt-1"><span class="material-symbols-outlined text-[13px]">schedule</span>Pendiente de verificación</span>';
+        const btnVerificar = !verificado
+          ? `<button type="button" data-verify-emp-email="${escapeHtml(emp.correo)}" class="min-h-[40px] w-full px-space-md rounded-lg bg-primary-fixed hover:bg-primary text-on-primary-fixed hover:text-on-primary font-label-md text-label-md inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"><span class="material-symbols-outlined text-[18px]">mark_email_read</span><span>Verificar correo</span></button>`
+          : '';
+        return `
+        <article class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between gap-space-md">
+          <div class="flex items-start gap-space-sm">
+            <div class="w-11 h-11 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]">badge</span>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <h3 class="font-title-md text-title-md text-on-surface truncate">${escapeHtml(emp.nombre)}</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant truncate">${escapeHtml(emp.correo)}</p>
+              ${emp.fecha_registro ? `<span class="font-label-sm text-label-sm text-outline mt-0.5">Registrado: ${escapeHtml(emp.fecha_registro)}</span>` : ''}
+              ${badgeEstado}
+            </div>
+          </div>
+          <div class="flex flex-col gap-2">
+            ${btnVerificar}
+            <button type="button" data-delete-emp="${emp.id}" data-emp-name="${escapeHtml(emp.nombre)}" class="min-h-[44px] w-full px-space-md rounded-lg bg-error-container/70 hover:bg-error text-on-error-container hover:text-on-error font-label-lg text-label-lg inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]">person_remove</span>
+              <span>Eliminar perfil</span>
+            </button>
+          </div>
+        </article>
+      `;
+      }).join('');
+    }
+
+    async function cargarCatalogos() {
+      try {
+        const [resProd, resCat, resFiltros, resEmp, resPerfil] = await Promise.all([
+          fetch('/api/productos'),
+          fetch('/api/categorias'),
+          fetch('/api/config/filtros'),
+          fetch('/api/usuarios/empleados'),
+          fetch('/api/perfil')
+        ]);
+        if (resProd.status === 401 || resCat.status === 401) {
+          window.location.href = '/login';
+          return;
+        }
+        if (resPerfil.ok) {
+          const dataPer = await resPerfil.json();
+          aplicarPerfilUI(dataPer.perfil);
+        }
+        if (resCat.ok) {
+          const dataC = await resCat.json();
+          categorias = dataC.categorias || [];
+          renderCategorias(editingProductId ? prodCategoriaSelect.value : (categorias[0] ? categorias[0].nombre : ''));
+        }
+        if (resProd.ok) {
+          const dataP = await resProd.json();
+          productos = dataP.productos || [];
+          renderProductos(searchInput.value);
+        }
+        if (resFiltros.ok) {
+          const dataF = await resFiltros.json();
+          const cfg = dataF.filtros || {};
+          document.querySelectorAll('.filtro-toggle').forEach(chk => {
+            const key = chk.dataset.filtroKey;
+            if (key in cfg) chk.checked = Boolean(cfg[key]);
+          });
+          syncFiltrosRestauranteCard();
+        }
+        if (resEmp.ok) {
+          const dataE = await resEmp.json();
+          empleados = dataE.empleados || [];
+          renderEmpleados();
+        }
+        actualizarMetricas();
+      } catch (e) {}
+    }
+
+    const adminSectionTitles = {
+      menu: 'Gestión del Menú',
+      filtros: 'Filtros de Pedidos',
+      empleados: 'Colaboradores',
+      corte: 'Corte de Caja',
+      ventas: 'Historial de Ventas',
+      notificaciones: 'Notificaciones',
+      perfil: 'Mi Perfil'
+    };
+    const adminHeaderSectionTitle = document.getElementById('admin-header-section-title');
+
+    // Navegación entre secciones del panel de Administrador
+    function activarSeccionAdmin(target, cerrarCajon = true) {
+      const validTabs = ['menu', 'filtros', 'empleados', 'corte', 'ventas', 'notificaciones', 'perfil'];
+      if (!validTabs.includes(target)) target = 'menu';
+      let labelText = adminSectionTitles[target] || 'Gestión del Menú';
+      if (adminHeaderSectionTitle) {
+        adminHeaderSectionTitle.textContent = labelText;
+      }
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        const isMatch = b.dataset.tab === target;
+        if (isMatch) labelText = (b.querySelector('span:last-child') || b).textContent.trim();
+        b.classList.toggle('bg-primary-fixed', isMatch);
+        b.classList.toggle('text-on-primary-fixed', isMatch);
+        b.classList.toggle('font-semibold', isMatch);
+        b.classList.toggle('text-on-surface-variant', !isMatch);
+        b.classList.toggle('hover:bg-surface-container-low', !isMatch);
+        b.classList.toggle('hover:text-on-surface', !isMatch);
+        if (isMatch) b.setAttribute('aria-current', 'page');
+        else b.removeAttribute('aria-current');
+      });
+
+      const secMenu = document.getElementById('section-menu');
+      const secFiltros = document.getElementById('section-filtros');
+      const secEmpleados = document.getElementById('section-empleados');
+      const secCorte = document.getElementById('section-corte');
+      const secVentas = document.getElementById('section-ventas');
+      const secNotif = document.getElementById('section-notificaciones');
+      const secPerfil = document.getElementById('section-perfil');
+
+      secMenu.classList.toggle('hidden', target !== 'menu');
+      secMenu.classList.toggle('flex', target === 'menu');
+
+      secFiltros.classList.toggle('hidden', target !== 'filtros');
+      secFiltros.classList.toggle('grid', target === 'filtros');
+
+      secEmpleados.classList.toggle('hidden', target !== 'empleados');
+      secEmpleados.classList.toggle('flex', target === 'empleados');
+
+      secCorte.classList.toggle('hidden', target !== 'corte');
+      secCorte.classList.toggle('flex', target === 'corte');
+
+      secVentas.classList.toggle('hidden', target !== 'ventas');
+      secVentas.classList.toggle('grid', target === 'ventas');
+
+      secNotif.classList.toggle('hidden', target !== 'notificaciones');
+      secNotif.classList.toggle('grid', target === 'notificaciones');
+
+      secPerfil.classList.toggle('hidden', target !== 'perfil');
+      secPerfil.classList.toggle('flex', target === 'perfil');
+
+      if (cerrarCajon) setGhNavOpen(false);
+      if (labelText && window.AsisstaPrefs && window.AsisstaPrefs.announce) {
+        window.AsisstaPrefs.announce('Sección activa: ' + labelText);
+      }
+
+      if (target === 'filtros') syncFiltrosRestauranteCard();
+      if (target === 'corte') cargarCorteCaja();
+      if (target === 'ventas') cargarVentas();
+      if (target === 'notificaciones') cargarConfigNotificaciones();
+    }
+
+    // ── Modales de Gestión del Menú (Agregar nuevo producto y Agregar categoría de alimento) ──
+    const addProdModal = document.getElementById('add-prod-modal');
+    const addCatModal = document.getElementById('add-cat-modal');
+
+    function abrirModalAddProd() {
+      if (!addProdModal) return;
+      resetFormProducto();
+      addProdModal.classList.remove('hidden');
+      addProdModal.classList.add('flex');
+      const nombreIn = document.getElementById('prod-nombre');
+      if (nombreIn) nombreIn.focus();
+    }
+
+    function cerrarModalAddProd() {
+      if (!addProdModal) return;
+      addProdModal.classList.add('hidden');
+      addProdModal.classList.remove('flex');
+    }
+
+    function abrirModalAddCat() {
+      if (!addCatModal) return;
+      addCatModal.classList.remove('hidden');
+      addCatModal.classList.add('flex');
+      const catIn = document.getElementById('cat-nombre');
+      if (catIn) catIn.focus();
+    }
+
+    function cerrarModalAddCat() {
+      if (!addCatModal) return;
+      addCatModal.classList.add('hidden');
+      addCatModal.classList.remove('flex');
+    }
+
+    const btnOpenAddProd = document.getElementById('btn-open-add-prod-modal');
+    if (btnOpenAddProd) btnOpenAddProd.addEventListener('click', abrirModalAddProd);
+    const btnCloseAddProd = document.getElementById('btn-close-add-prod-modal');
+    if (btnCloseAddProd) btnCloseAddProd.addEventListener('click', cerrarModalAddProd);
+    const btnCancelAddProd = document.getElementById('btn-cancel-add-prod-modal');
+    if (btnCancelAddProd) btnCancelAddProd.addEventListener('click', cerrarModalAddProd);
+    if (addProdModal) addProdModal.addEventListener('click', (e) => { if (e.target === addProdModal) cerrarModalAddProd(); });
+
+    const btnOpenAddCat = document.getElementById('btn-open-add-cat-modal');
+    if (btnOpenAddCat) btnOpenAddCat.addEventListener('click', abrirModalAddCat);
+    const btnCloseAddCat = document.getElementById('btn-close-add-cat-modal');
+    if (btnCloseAddCat) btnCloseAddCat.addEventListener('click', cerrarModalAddCat);
+    if (addCatModal) addCatModal.addEventListener('click', (e) => { if (e.target === addCatModal) cerrarModalAddCat(); });
+
+    // ── Filtros de Pedidos: mostrar subcategorías de Restaurante solo si Restaurante está activo ──
+    function syncFiltrosRestauranteCard() {
+      const restChk = document.querySelector('.filtro-toggle[data-filtro-key="restaurante"]');
+      const mainCard = document.getElementById('filtros-main-card');
+      const restCard = document.getElementById('filtros-restaurante-card');
+      if (!mainCard || !restCard) return;
+      const showRest = restChk ? Boolean(restChk.checked) : true;
+      restCard.classList.toggle('hidden', !showRest);
+      restCard.classList.toggle('flex', showRest);
+      mainCard.classList.toggle('lg:col-span-7', showRest);
+      mainCard.classList.toggle('lg:col-span-12', !showRest);
+    }
+    syncFiltrosRestauranteCard();
+
+    // ── Modales de Registrar Colaborador y Realizar Corte de Caja ──
+    const regEmpModal = document.getElementById('reg-emp-modal');
+    const corteCajaModal = document.getElementById('corte-caja-modal');
+
+    function abrirModalRegEmp(modoVerificacion = false) {
+      if (!regEmpModal) return;
+      if (!modoVerificacion && typeof volverARegistroEmpleado === 'function') {
+        volverARegistroEmpleado();
+      }
+      regEmpModal.classList.remove('hidden');
+      regEmpModal.classList.add('flex');
+      const focusTarget = modoVerificacion
+        ? document.getElementById('emp-verify-code')
+        : document.getElementById('emp-nombre');
+      if (focusTarget) focusTarget.focus();
+    }
+
+    function cerrarModalRegEmp() {
+      if (!regEmpModal) return;
+      regEmpModal.classList.add('hidden');
+      regEmpModal.classList.remove('flex');
+    }
+
+    function abrirModalCorte() {
+      if (!corteCajaModal) return;
+      cargarCorteCaja();
+      corteCajaModal.classList.remove('hidden');
+      corteCajaModal.classList.add('flex');
+    }
+
+    function cerrarModalCorte() {
+      if (!corteCajaModal) return;
+      corteCajaModal.classList.add('hidden');
+      corteCajaModal.classList.remove('flex');
+    }
+
+    const btnOpenRegEmpModal = document.getElementById('btn-open-reg-emp-modal');
+    if (btnOpenRegEmpModal) btnOpenRegEmpModal.addEventListener('click', () => abrirModalRegEmp(false));
+    const btnCloseRegEmpModal = document.getElementById('btn-close-reg-emp-modal');
+    if (btnCloseRegEmpModal) btnCloseRegEmpModal.addEventListener('click', cerrarModalRegEmp);
+    const btnCancelRegEmpModal = document.getElementById('btn-cancel-reg-emp-modal');
+    if (btnCancelRegEmpModal) btnCancelRegEmpModal.addEventListener('click', cerrarModalRegEmp);
+    if (regEmpModal) regEmpModal.addEventListener('click', (e) => { if (e.target === regEmpModal) cerrarModalRegEmp(); });
+
+    const btnOpenCorteModal = document.getElementById('btn-open-corte-modal');
+    if (btnOpenCorteModal) btnOpenCorteModal.addEventListener('click', abrirModalCorte);
+    const btnCloseCorteModal = document.getElementById('btn-close-corte-modal');
+    if (btnCloseCorteModal) btnCloseCorteModal.addEventListener('click', cerrarModalCorte);
+    const btnCancelCorteModal = document.getElementById('btn-cancel-corte-modal');
+    if (btnCancelCorteModal) btnCancelCorteModal.addEventListener('click', cerrarModalCorte);
+    if (corteCajaModal) corteCajaModal.addEventListener('click', (e) => { if (e.target === corteCajaModal) cerrarModalCorte(); });
+
+    // ── Sección G: Notificaciones sonoras de nuevos pedidos (6 sonidos, volumen y duración 1-10s) ──
+    let notifConfig = { sonido_activo: true, sonido_tipo: 'campana', volumen: 85, duracion_segundos: 5 };
+    const notifToggleEl = document.getElementById('notif-sonido-activo');
+    const notifEstadoDescEl = document.getElementById('notif-estado-desc');
+    const notifSonidosGrid = document.getElementById('notif-sonidos-grid');
+    const notifActualBadge = document.getElementById('notif-sonido-actual-badge');
+    const notifVolInput = document.getElementById('notif-volumen');
+    const notifVolVal = document.getElementById('notif-volumen-val');
+    const notifDurInput = document.getElementById('notif-duracion');
+    const notifDurNumInput = document.getElementById('notif-duracion-input');
+    let notifSaveTimer = null;
+
+    function renderNotificacionesUI() {
+      if (notifToggleEl) notifToggleEl.checked = Boolean(notifConfig.sonido_activo);
+      if (notifVolInput) notifVolInput.value = String(notifConfig.volumen);
+      if (notifVolVal) notifVolVal.textContent = `${notifConfig.volumen}%`;
+      if (notifDurInput) notifDurInput.value = String(notifConfig.duracion_segundos);
+      if (notifDurNumInput && document.activeElement !== notifDurNumInput) {
+        notifDurNumInput.value = String(notifConfig.duracion_segundos);
+      }
+      if (notifEstadoDescEl) {
+        notifEstadoDescEl.textContent = notifConfig.sonido_activo
+          ? `Activado — ${notifConfig.duracion_segundos} seg al ${notifConfig.volumen}% de volumen`
+          : 'Desactivado — los nuevos pedidos no reproducirán sonido';
+      }
+      const sounds = (window.AsisstaSound && window.AsisstaSound.SOUNDS) || [];
+      const currentObj = sounds.find(s => s.id === notifConfig.sonido_tipo) || sounds[0];
+      if (notifActualBadge && currentObj) {
+        notifActualBadge.textContent = currentObj.name;
+      }
+      if (!notifSonidosGrid) return;
+      notifSonidosGrid.innerHTML = sounds.map(s => {
+        const active = s.id === notifConfig.sonido_tipo;
+        return `
+          <div class="rounded-xl border p-3.5 flex flex-col justify-between gap-3 transition-all ${active ? 'border-primary bg-primary-fixed/40 ring-2 ring-primary/30' : 'border-outline-variant/80 bg-surface-container-low hover:bg-surface-container'}">
+            <button type="button" role="radio" aria-checked="${active ? 'true' : 'false'}" data-select-sound="${s.id}" class="w-full text-left flex items-start justify-between gap-2.5 cursor-pointer">
+              <div class="flex items-start gap-2.5 min-w-0">
+                <div class="w-9 h-9 rounded-xl ${active ? 'bg-primary text-on-primary' : 'bg-surface-container-lowest text-primary border border-outline-variant/70'} flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[19px]" aria-hidden="true">${s.icon}</span>
+                </div>
+                <div class="min-w-0">
+                  <span class="block font-label-lg text-label-lg text-on-surface">${s.name}</span>
+                  <span class="block font-body-sm text-body-sm text-on-surface-variant leading-snug">${s.desc}</span>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-[20px] text-primary shrink-0 ${active ? 'opacity-100' : 'opacity-0'}" aria-hidden="true">check_circle</span>
+            </button>
+            <button type="button" data-preview-sound="${s.id}" class="min-h-[38px] w-full px-3 rounded-lg bg-surface-container-lowest hover:bg-primary hover:text-on-primary border border-outline-variant/80 text-on-surface font-label-md text-label-md inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
+              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">volume_up</span>
+              <span>Probar sonido</span>
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function cargarConfigNotificaciones() {
+      try {
+        const res = await fetch('/api/config/notificaciones');
+        if (res.ok) {
+          const data = await res.json();
+          notifConfig = {
+            sonido_activo: Boolean(data.sonido_activo),
+            sonido_tipo: data.sonido_tipo || 'campana',
+            volumen: typeof data.volumen === 'number' ? data.volumen : 85,
+            duracion_segundos: typeof data.duracion_segundos === 'number' ? data.duracion_segundos : 5
+          };
+        }
+      } catch (e) {}
+      renderNotificacionesUI();
+    }
+
+    function guardarConfigNotificaciones(playPreview = false, debounced = false) {
+      renderNotificacionesUI();
+      if (playPreview && window.AsisstaSound) {
+        window.AsisstaSound.play(notifConfig.sonido_tipo, {
+          volume: notifConfig.volumen,
+          duration: notifConfig.duracion_segundos
+        });
+      }
+      const doSave = async () => {
+        try {
+          const res = await fetch('/api/config/notificaciones', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(notifConfig)
+          });
+          if (res.ok) {
+            showToast('Configuración de notificaciones guardada');
+          }
+        } catch (e) {}
+      };
+      clearTimeout(notifSaveTimer);
+      if (debounced) {
+        notifSaveTimer = setTimeout(doSave, 220);
+      } else {
+        doSave();
+      }
+    }
+
+    if (notifToggleEl) {
+      notifToggleEl.addEventListener('change', () => {
+        notifConfig.sonido_activo = notifToggleEl.checked;
+        if (!notifConfig.sonido_activo && window.AsisstaSound) window.AsisstaSound.stop();
+        guardarConfigNotificaciones(false, false);
+      });
+    }
+
+    if (notifVolInput) {
+      notifVolInput.addEventListener('input', () => {
+        notifConfig.volumen = Math.max(0, Math.min(100, parseInt(notifVolInput.value, 10) || 0));
+        guardarConfigNotificaciones(false, true);
+      });
+    }
+
+    const btnVolDown = document.getElementById('btn-vol-down');
+    if (btnVolDown) {
+      btnVolDown.addEventListener('click', () => {
+        notifConfig.volumen = Math.max(0, notifConfig.volumen - 10);
+        guardarConfigNotificaciones(true, false);
+      });
+    }
+
+    const btnVolUp = document.getElementById('btn-vol-up');
+    if (btnVolUp) {
+      btnVolUp.addEventListener('click', () => {
+        notifConfig.volumen = Math.min(100, notifConfig.volumen + 10);
+        guardarConfigNotificaciones(true, false);
+      });
+    }
+
+    if (notifDurInput) {
+      notifDurInput.addEventListener('input', () => {
+        notifConfig.duracion_segundos = Math.max(1, Math.min(120, parseInt(notifDurInput.value, 10) || 5));
+        if (notifDurNumInput) notifDurNumInput.value = String(notifConfig.duracion_segundos);
+        guardarConfigNotificaciones(false, true);
+      });
+    }
+
+    if (notifDurNumInput) {
+      notifDurNumInput.addEventListener('input', () => {
+        const raw = parseInt(notifDurNumInput.value, 10);
+        if (!isNaN(raw) && raw >= 1 && raw <= 120) {
+          notifConfig.duracion_segundos = raw;
+          if (notifDurInput) notifDurInput.value = String(raw);
+          guardarConfigNotificaciones(false, true);
+        }
+      });
+      notifDurNumInput.addEventListener('change', () => {
+        const raw = parseInt(notifDurNumInput.value, 10);
+        const clamped = isNaN(raw) ? 5 : Math.max(1, Math.min(120, raw));
+        notifConfig.duracion_segundos = clamped;
+        notifDurNumInput.value = String(clamped);
+        if (notifDurInput) notifDurInput.value = String(clamped);
+        guardarConfigNotificaciones(false, false);
+      });
+    }
+
+    const btnNotifProbar = document.getElementById('btn-notif-probar-actual');
+    if (btnNotifProbar) {
+      btnNotifProbar.addEventListener('click', () => {
+        if (window.AsisstaSound) {
+          window.AsisstaSound.play(notifConfig.sonido_tipo, {
+            volume: notifConfig.volumen,
+            duration: notifConfig.duracion_segundos
+          });
+        }
+      });
+    }
+
+    const btnNotifDetener = document.getElementById('btn-notif-detener');
+    if (btnNotifDetener) {
+      btnNotifDetener.addEventListener('click', () => {
+        if (window.AsisstaSound) window.AsisstaSound.stop();
+      });
+    }
+
+    if (notifSonidosGrid) {
+      notifSonidosGrid.addEventListener('click', (e) => {
+        const previewBtn = e.target.closest('[data-preview-sound]');
+        if (previewBtn) {
+          if (window.AsisstaSound) {
+            window.AsisstaSound.play(previewBtn.dataset.previewSound, {
+              volume: notifConfig.volumen,
+              duration: notifConfig.duracion_segundos
+            });
+          }
+          return;
+        }
+        const selectBtn = e.target.closest('[data-select-sound]');
+        if (selectBtn) {
+          notifConfig.sonido_tipo = selectBtn.dataset.selectSound;
+          guardarConfigNotificaciones(true, false);
+        }
+      });
+    }
+
+    cargarConfigNotificaciones();
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => activarSeccionAdmin(btn.dataset.tab, true));
+    });
+
+    const btnGhNavMobile = document.getElementById('btn-gh-nav-mobile');
+    if (btnGhNavMobile) {
+      btnGhNavMobile.addEventListener('click', () => {
+        setGhUserMenuOpen(false);
+        setGhNavOpen(true);
+      });
+    }
+
+    // Controles interactivos para centrar y encuadrar el logo
+    if (logoPosXInput) {
+      logoPosXInput.addEventListener('input', () => {
+        const val = parseInt(logoPosXInput.value, 10);
+        perfilLogoPosX = isNaN(val) ? 50 : val;
+        aplicarEncuadreLogo();
+      });
+    }
+    if (logoPosYInput) {
+      logoPosYInput.addEventListener('input', () => {
+        const val = parseInt(logoPosYInput.value, 10);
+        perfilLogoPosY = isNaN(val) ? 50 : val;
+        aplicarEncuadreLogo();
+      });
+    }
+    if (logoZoomInput) {
+      logoZoomInput.addEventListener('input', () => {
+        const val = parseInt(logoZoomInput.value, 10);
+        perfilLogoZoom = isNaN(val) ? 100 : val;
+        aplicarEncuadreLogo();
+      });
+    }
+    const btnCentrarLogo = document.getElementById('btn-centrar-logo');
+    if (btnCentrarLogo) {
+      btnCentrarLogo.addEventListener('click', () => {
+        perfilLogoPosX = 50;
+        perfilLogoPosY = 50;
+        perfilLogoZoom = 100;
+        aplicarEncuadreLogo();
+      });
+    }
+
+    // Arrastre directo con puntero/touch sobre la vista previa del logo
+    if (perfilLogoStage) {
+      let draggingLogo = false;
+      let startX = 0;
+      let startY = 0;
+      let origPosX = 50;
+      let origPosY = 50;
+
+      perfilLogoStage.addEventListener('pointerdown', (e) => {
+        if (!perfilLogoDataUrl) return;
+        draggingLogo = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        origPosX = perfilLogoPosX;
+        origPosY = perfilLogoPosY;
+        perfilLogoStage.classList.add('cursor-grabbing');
+        try { perfilLogoStage.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+
+      perfilLogoStage.addEventListener('pointermove', (e) => {
+        if (!draggingLogo) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        const sensitivity = 0.7;
+        perfilLogoPosX = Math.max(0, Math.min(100, Math.round(origPosX - dx * sensitivity)));
+        perfilLogoPosY = Math.max(0, Math.min(100, Math.round(origPosY - dy * sensitivity)));
+        aplicarEncuadreLogo();
+      });
+
+      function endDrag(e) {
+        if (!draggingLogo) return;
+        draggingLogo = false;
+        perfilLogoStage.classList.remove('cursor-grabbing');
+        try { perfilLogoStage.releasePointerCapture(e.pointerId); } catch (err) {}
+      }
+      perfilLogoStage.addEventListener('pointerup', endDrag);
+      perfilLogoStage.addEventListener('pointercancel', endDrag);
+    }
+
+    async function guardarFotoPerfil(mensajeExito = 'Foto de perfil guardada') {
+      const nombre = (perfilNombreInput && perfilNombreInput.value.trim()) || (perfilCardName && perfilCardName.textContent.trim()) || 'Administrador';
+      try {
+        const res = await fetch('/api/perfil', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            nombre,
+            logo_url: perfilLogoDataUrl,
+            logo_pos_x: perfilLogoPosX,
+            logo_pos_y: perfilLogoPosY,
+            logo_zoom: perfilLogoZoom
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showToast(data.error || 'No se pudo guardar la foto de perfil');
+          return;
+        }
+        if (data.perfil) aplicarPerfilUI(data.perfil);
+        showToast(mensajeExito);
+      } catch (err) {
+        showToast('Error de conexión al guardar la foto');
+      }
+    }
+
+    // Selección de cualquiera de los 6 avatares de perfil opcionales
+    document.querySelectorAll('.perfil-avatar-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const url = btn.dataset.avatarUrl;
+        if (!url) return;
+        perfilLogoDataUrl = url;
+        perfilLogoPosX = 50;
+        perfilLogoPosY = 50;
+        perfilLogoZoom = 100;
+        const fileInput = document.getElementById('perfil-logo-input');
+        if (fileInput) fileInput.value = '';
+        aplicarPerfilUI({
+          nombre: (perfilNombreInput && perfilNombreInput.value.trim()) || (perfilCardName && perfilCardName.textContent.trim()) || 'Administrador',
+          logo_url: perfilLogoDataUrl,
+          logo_pos_x: 50,
+          logo_pos_y: 50,
+          logo_zoom: 100
+        });
+        guardarFotoPerfil('Ícono de perfil actualizado');
+      });
+    });
+
+    // Subir logo de perfil (redimensionado a máx 512x512 en WebP/JPEG ligero y nítido)
+    document.getElementById('perfil-logo-input').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 512;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w >= h) { h = Math.round(h * maxDim / w); w = maxDim; }
+            else { w = Math.round(w * maxDim / h); h = maxDim; }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          let encoded = canvas.toDataURL('image/webp', 0.9);
+          if (!encoded.startsWith('data:image/webp')) {
+            encoded = canvas.toDataURL('image/jpeg', 0.9);
+          }
+          perfilLogoDataUrl = encoded;
+          perfilLogoPosX = 50;
+          perfilLogoPosY = 50;
+          perfilLogoZoom = 100;
+          aplicarPerfilUI({
+            nombre: (perfilNombreInput && perfilNombreInput.value.trim()) || (perfilCardName && perfilCardName.textContent.trim()) || 'Administrador',
+            logo_url: perfilLogoDataUrl,
+            logo_pos_x: perfilLogoPosX,
+            logo_pos_y: perfilLogoPosY,
+            logo_zoom: perfilLogoZoom
+          });
+          guardarFotoPerfil('Foto de perfil guardada');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    const btnGuardarFotoPerfil = document.getElementById('btn-guardar-foto-perfil');
+    if (btnGuardarFotoPerfil) {
+      btnGuardarFotoPerfil.addEventListener('click', () => {
+        guardarFotoPerfil('Encuadre y foto guardados');
+      });
+    }
+
+    document.getElementById('btn-quitar-logo').addEventListener('click', () => {
+      perfilLogoDataUrl = '';
+      perfilLogoPosX = 50;
+      perfilLogoPosY = 50;
+      perfilLogoZoom = 100;
+      document.getElementById('perfil-logo-input').value = '';
+      aplicarPerfilUI({
+        nombre: (perfilNombreInput && perfilNombreInput.value.trim()) || (perfilCardName && perfilCardName.textContent.trim()) || 'Administrador',
+        logo_url: '',
+        logo_pos_x: 50,
+        logo_pos_y: 50,
+        logo_zoom: 100
+      });
+      guardarFotoPerfil('Foto de perfil quitada');
+    });
+
+    // Modal Editar Nombre
+    const editNombreModal = document.getElementById('edit-nombre-modal');
+    const perfilNombreErrorEl = document.getElementById('perfil-nombre-error');
+    const btnOpenEditNombreModal = document.getElementById('btn-open-edit-nombre-modal');
+    const btnCloseEditNombreModal = document.getElementById('btn-close-edit-nombre-modal');
+    const btnCancelEditNombreModal = document.getElementById('btn-cancel-edit-nombre-modal');
+
+    function abrirModalEditNombre() {
+      if (!editNombreModal) return;
+      if (perfilNombreErrorEl) perfilNombreErrorEl.classList.add('hidden');
+      if (perfilNombreInput && perfilCardName) {
+        perfilNombreInput.value = perfilCardName.textContent.trim();
+      }
+      editNombreModal.classList.remove('hidden');
+      editNombreModal.classList.add('flex');
+      setTimeout(() => { if (perfilNombreInput) perfilNombreInput.focus(); }, 40);
+    }
+
+    function cerrarModalEditNombre() {
+      if (!editNombreModal) return;
+      editNombreModal.classList.add('hidden');
+      editNombreModal.classList.remove('flex');
+    }
+
+    if (btnOpenEditNombreModal) btnOpenEditNombreModal.addEventListener('click', abrirModalEditNombre);
+    if (btnCloseEditNombreModal) btnCloseEditNombreModal.addEventListener('click', cerrarModalEditNombre);
+    if (btnCancelEditNombreModal) btnCancelEditNombreModal.addEventListener('click', cerrarModalEditNombre);
+    if (editNombreModal) {
+      editNombreModal.addEventListener('click', (e) => {
+        if (e.target === editNombreModal) cerrarModalEditNombre();
+      });
+    }
+
+    const formPerfilNombre = document.getElementById('form-perfil-nombre');
+    if (formPerfilNombre) {
+      formPerfilNombre.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (perfilNombreErrorEl) perfilNombreErrorEl.classList.add('hidden');
+        const nombre = perfilNombreInput ? perfilNombreInput.value.trim() : '';
+        if (!nombre) {
+          if (perfilNombreErrorEl) {
+            perfilNombreErrorEl.textContent = 'El nombre es obligatorio.';
+            perfilNombreErrorEl.classList.remove('hidden');
+          }
+          return;
+        }
+        const res = await fetch('/api/perfil', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            nombre,
+            logo_url: perfilLogoDataUrl,
+            logo_pos_x: perfilLogoPosX,
+            logo_pos_y: perfilLogoPosY,
+            logo_zoom: perfilLogoZoom
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          if (perfilNombreErrorEl) {
+            perfilNombreErrorEl.textContent = data.error || 'No se pudo actualizar el nombre.';
+            perfilNombreErrorEl.classList.remove('hidden');
+          }
+          return;
+        }
+        aplicarPerfilUI(data.perfil);
+        cerrarModalEditNombre();
+        showToast('Nombre actualizado correctamente');
+      });
+    }
+
+    // Modal Cambiar Contraseña
+    const editPassModal = document.getElementById('edit-pass-modal');
+    const perfilPassErrorEl = document.getElementById('perfil-pass-error');
+    const btnOpenEditPassModal = document.getElementById('btn-open-edit-pass-modal');
+    const btnCloseEditPassModal = document.getElementById('btn-close-edit-pass-modal');
+    const btnCancelEditPassModal = document.getElementById('btn-cancel-edit-pass-modal');
+
+    function abrirModalEditPass() {
+      if (!editPassModal) return;
+      if (perfilPassErrorEl) perfilPassErrorEl.classList.add('hidden');
+      const passActualEl = document.getElementById('perfil-pass-actual');
+      const passNuevaEl = document.getElementById('perfil-pass-nueva');
+      const passConfirmEl = document.getElementById('perfil-pass-confirm');
+      if (passActualEl) passActualEl.value = '';
+      if (passNuevaEl) passNuevaEl.value = '';
+      if (passConfirmEl) passConfirmEl.value = '';
+      editPassModal.classList.remove('hidden');
+      editPassModal.classList.add('flex');
+      setTimeout(() => { if (passActualEl) passActualEl.focus(); }, 40);
+    }
+
+    function cerrarModalEditPass() {
+      if (!editPassModal) return;
+      editPassModal.classList.add('hidden');
+      editPassModal.classList.remove('flex');
+    }
+
+    if (btnOpenEditPassModal) btnOpenEditPassModal.addEventListener('click', abrirModalEditPass);
+    if (btnCloseEditPassModal) btnCloseEditPassModal.addEventListener('click', cerrarModalEditPass);
+    if (btnCancelEditPassModal) btnCancelEditPassModal.addEventListener('click', cerrarModalEditPass);
+    if (editPassModal) {
+      editPassModal.addEventListener('click', (e) => {
+        if (e.target === editPassModal) cerrarModalEditPass();
+      });
+    }
+
+    const formPerfilPass = document.getElementById('form-perfil-pass');
+    if (formPerfilPass) {
+      formPerfilPass.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (perfilPassErrorEl) perfilPassErrorEl.classList.add('hidden');
+        const nombre = (perfilNombreInput && perfilNombreInput.value.trim()) || (perfilCardName && perfilCardName.textContent.trim()) || 'Administrador';
+        const passActual = document.getElementById('perfil-pass-actual').value;
+        const passNueva = document.getElementById('perfil-pass-nueva').value;
+        const passConfirm = document.getElementById('perfil-pass-confirm').value;
+
+        if (!passActual) {
+          perfilPassErrorEl.textContent = 'Ingresa tu contraseña actual para cambiarla.';
+          perfilPassErrorEl.classList.remove('hidden');
+          return;
+        }
+        if (passNueva.length < 6) {
+          perfilPassErrorEl.textContent = 'La nueva contraseña debe tener al menos 6 caracteres.';
+          perfilPassErrorEl.classList.remove('hidden');
+          return;
+        }
+        if (passNueva !== passConfirm) {
+          perfilPassErrorEl.textContent = 'La confirmación de la nueva contraseña no coincide.';
+          perfilPassErrorEl.classList.remove('hidden');
+          return;
+        }
+
+        const res = await fetch('/api/perfil', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            nombre,
+            logo_url: perfilLogoDataUrl,
+            logo_pos_x: perfilLogoPosX,
+            logo_pos_y: perfilLogoPosY,
+            logo_zoom: perfilLogoZoom,
+            password_actual: passActual,
+            password_nueva: passNueva
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          perfilPassErrorEl.textContent = data.error || 'No se pudo actualizar la contraseña.';
+          perfilPassErrorEl.classList.remove('hidden');
+          return;
+        }
+
+        aplicarPerfilUI(data.perfil);
+        cerrarModalEditPass();
+        showToast('Contraseña actualizada correctamente');
+      });
+    }
+
+    // ============================================================
+    //  Corte de Caja (Exclusivo Dueño)
+    // ============================================================
+    const cortePedidosTermEl = document.getElementById('corte-pedidos-term');
+    const corteTotalSistemaEl = document.getElementById('corte-total-sistema');
+    const corteTotalRestEl = document.getElementById('corte-total-rest');
+    const corteTotalDomEl = document.getElementById('corte-total-dom');
+    const corteAvisoAbiertos = document.getElementById('corte-aviso-abiertos');
+    const corteAvisoTexto = document.getElementById('corte-aviso-texto');
+    const corteIncluirTomadosChk = document.getElementById('corte-incluir-tomados');
+    const corteTomadosDetalleEl = document.getElementById('corte-tomados-detalle');
+    const corteEfectivoInput = document.getElementById('corte-efectivo');
+    const corteDiferenciaBox = document.getElementById('corte-diferencia-box');
+    const corteDiferenciaVal = document.getElementById('corte-diferencia-val');
+    const corteNotasInput = document.getElementById('corte-notas');
+    const corteErrorEl = document.getElementById('corte-error');
+    const corteHistorialCountEl = document.getElementById('corte-historial-count');
+    const listaCortesEl = document.getElementById('lista-cortes');
+
+    function montoEsperadoCorte() {
+      const base = Number(corteResumenActual.total_ventas || 0);
+      const extra = corteIncluirTomadosChk && corteIncluirTomadosChk.checked
+        ? Number(corteResumenActual.total_tomados || 0)
+        : 0;
+      return Math.round((base + extra) * 100) / 100;
+    }
+
+    function pedidosIncluidosCorte() {
+      const base = Number(corteResumenActual.pedidos_terminados || 0);
+      const extra = corteIncluirTomadosChk && corteIncluirTomadosChk.checked
+        ? Number(corteResumenActual.pedidos_tomados || 0)
+        : 0;
+      return base + extra;
+    }
+
+    function actualizarVistaDiferenciaCorte() {
+      const esperado = montoEsperadoCorte();
+      if (corteTotalSistemaEl) corteTotalSistemaEl.textContent = `$${esperado.toFixed(2)}`;
+      if (cortePedidosTermEl) cortePedidosTermEl.textContent = String(pedidosIncluidosCorte());
+
+      const raw = corteEfectivoInput ? corteEfectivoInput.value.trim() : '';
+      if (!raw || isNaN(parseFloat(raw))) {
+        corteDiferenciaBox.classList.add('hidden');
+        corteDiferenciaBox.classList.remove('flex');
+        return;
+      }
+      const contado = parseFloat(raw);
+      const diff = Math.round((contado - esperado) * 100) / 100;
+      corteDiferenciaBox.classList.remove('hidden');
+      corteDiferenciaBox.classList.add('flex');
+      if (Math.abs(diff) < 0.005) {
+        corteDiferenciaBox.className = 'rounded-lg px-3 py-2 font-label-md text-label-md flex items-center justify-between bg-tertiary-fixed text-on-tertiary-fixed';
+        corteDiferenciaVal.textContent = 'Cuadrado ($0.00)';
+      } else if (diff > 0) {
+        corteDiferenciaBox.className = 'rounded-lg px-3 py-2 font-label-md text-label-md flex items-center justify-between bg-primary-fixed text-on-primary-fixed';
+        corteDiferenciaVal.textContent = `Sobrante +$${diff.toFixed(2)}`;
+      } else {
+        corteDiferenciaBox.className = 'rounded-lg px-3 py-2 font-label-md text-label-md flex items-center justify-between bg-error-container text-on-error-container';
+        corteDiferenciaVal.textContent = `Faltante -$${Math.abs(diff).toFixed(2)}`;
+      }
+    }
+
+    if (corteEfectivoInput) corteEfectivoInput.addEventListener('input', actualizarVistaDiferenciaCorte);
+    if (corteIncluirTomadosChk) corteIncluirTomadosChk.addEventListener('change', actualizarVistaDiferenciaCorte);
+
+    function renderCortesHistorial(cortes) {
+      corteHistorialCountEl.textContent = `${cortes.length} corte${cortes.length === 1 ? '' : 's'} registrado${cortes.length === 1 ? '' : 's'}`;
+      if (!cortes.length) {
+        listaCortesEl.innerHTML = `
+          <div class="bg-surface-container-lowest rounded-xl p-space-xl text-center text-on-surface-variant">
+            <span class="material-symbols-outlined text-[36px] mb-2">point_of_sale</span>
+            <p class="font-body-md text-body-md">Aún no se han realizado cortes de caja.</p>
+          </div>`;
+        return;
+      }
+      listaCortesEl.innerHTML = cortes.map(c => {
+        const tieneEfectivo = c.efectivo_contado !== null && c.efectivo_contado !== undefined;
+        const diff = Number(c.diferencia || 0);
+        let diffBadge = '<span class="px-2.5 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">Sin arqueo</span>';
+        if (tieneEfectivo) {
+          if (Math.abs(diff) < 0.005) {
+            diffBadge = '<span class="px-2.5 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm">Cuadrado $0.00</span>';
+          } else if (diff > 0) {
+            diffBadge = `<span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm">Sobrante +$${diff.toFixed(2)}</span>`;
+          } else {
+            diffBadge = `<span class="px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm">Faltante -$${Math.abs(diff).toFixed(2)}</span>`;
+          }
+        }
+        return `
+          <article class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-primary-fixed text-on-primary-fixed font-label-md text-label-md">Corte #${c.id}</span>
+                <span class="font-body-sm text-body-sm text-on-surface-variant">${escapeHtml(c.fecha)}</span>
+              </div>
+              ${diffBadge}
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+              <div class="rounded-lg bg-surface-container-low px-3 py-2">
+                <span class="block font-label-sm text-label-sm text-on-surface-variant">Total sistema</span>
+                <span class="font-title-md text-title-md text-primary tabular-nums">$${Number(c.total_ventas).toFixed(2)}</span>
+              </div>
+              <div class="rounded-lg bg-surface-container-low px-3 py-2">
+                <span class="block font-label-sm text-label-sm text-on-surface-variant">Pedidos</span>
+                <span class="font-title-md text-title-md text-on-surface tabular-nums">${c.total_pedidos}</span>
+              </div>
+              <div class="rounded-lg bg-surface-container-low px-3 py-2">
+                <span class="block font-label-sm text-label-sm text-on-surface-variant">Restaurante</span>
+                <span class="font-label-lg text-label-lg text-on-surface tabular-nums">$${Number(c.total_restaurante).toFixed(2)}</span>
+              </div>
+              <div class="rounded-lg bg-surface-container-low px-3 py-2">
+                <span class="block font-label-sm text-label-sm text-on-surface-variant">Domicilio</span>
+                <span class="font-label-lg text-label-lg text-on-surface tabular-nums">$${Number(c.total_domicilio).toFixed(2)}</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-on-surface-variant font-body-sm text-body-sm pt-1 border-t border-outline-variant/40">
+              <span>Realizado por: <strong class="text-on-surface">${escapeHtml(c.usuario_nombre)}</strong></span>
+              ${tieneEfectivo ? `<span>Efectivo contado: <strong class="text-on-surface tabular-nums">$${Number(c.efectivo_contado).toFixed(2)}</strong></span>` : ''}
+            </div>
+            ${c.notas ? `<p class="font-body-sm text-body-sm text-on-surface-variant bg-surface-container-low rounded-lg px-3 py-2">${escapeHtml(c.notas)}</p>` : ''}
+          </article>
+        `;
+      }).join('');
+    }
+
+    async function cargarCorteCaja() {
+      try {
+        const res = await fetch('/api/corte-caja/resumen');
+        if (!res.ok) return;
+        const data = await res.json();
+        corteResumenActual = data.resumen || corteResumenActual;
+        corteTotalRestEl.textContent = `$${Number(corteResumenActual.total_restaurante || 0).toFixed(2)}`;
+        corteTotalDomEl.textContent = `$${Number(corteResumenActual.total_domicilio || 0).toFixed(2)}`;
+        corteTomadosDetalleEl.textContent = `${corteResumenActual.pedidos_tomados || 0} pedidos · $${Number(corteResumenActual.total_tomados || 0).toFixed(2)}`;
+
+        const avisos = [];
+        if (corteResumenActual.pedidos_pendientes > 0) {
+          avisos.push(`${corteResumenActual.pedidos_pendientes} pedido(s) pendiente(s)`);
+        }
+        if (corteResumenActual.pedidos_tomados > 0) {
+          avisos.push(`${corteResumenActual.pedidos_tomados} pedido(s) en estado Tomado`);
+        }
+        if (avisos.length) {
+          corteAvisoTexto.textContent = `Actualmente hay ${avisos.join(' y ')} sin cerrar en el turno.`;
+          corteAvisoAbiertos.classList.remove('hidden');
+          corteAvisoAbiertos.classList.add('flex');
+        } else {
+          corteAvisoAbiertos.classList.add('hidden');
+          corteAvisoAbiertos.classList.remove('flex');
+        }
+
+        actualizarVistaDiferenciaCorte();
+        renderCortesHistorial(data.cortes || []);
+      } catch (e) {}
+    }
+
+    const btnRefrescarCorte = document.getElementById('btn-refrescar-corte');
+    if (btnRefrescarCorte) btnRefrescarCorte.addEventListener('click', cargarCorteCaja);
+
+    const formCorteCaja = document.getElementById('form-corte-caja');
+    if (formCorteCaja) {
+      formCorteCaja.addEventListener('submit', (e) => {
+        e.preventDefault();
+        corteErrorEl.classList.add('hidden');
+        const cant = pedidosIncluidosCorte();
+        const esperado = montoEsperadoCorte();
+        if (cant <= 0) {
+          corteErrorEl.textContent = 'No hay pedidos terminados disponibles para cerrar el corte.';
+          corteErrorEl.classList.remove('hidden');
+          return;
+        }
+        const efectivoRaw = corteEfectivoInput.value.trim();
+        const notas = corteNotasInput.value.trim();
+        const incluirTomados = corteIncluirTomadosChk.checked;
+
+        abrirConfirmacion(
+          'Confirmar corte de caja',
+          `Se cerrarán ${cant} pedido(s) por un total de $${esperado.toFixed(2)} MXN. Los pedidos seguirán visibles en el Historial de Ventas.`,
+          async () => {
+            const payload = {
+              incluir_tomados: incluirTomados,
+              notas: notas
+            };
+            if (efectivoRaw !== '') {
+              payload.efectivo_contado = parseFloat(efectivoRaw);
+            }
+            const res = await fetch('/api/corte-caja', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            if (!res.ok) {
+              corteErrorEl.textContent = data.error || 'No se pudo realizar el corte de caja.';
+              corteErrorEl.classList.remove('hidden');
+              return;
+            }
+            corteEfectivoInput.value = '';
+            corteNotasInput.value = '';
+            corteIncluirTomadosChk.checked = false;
+            cerrarModalCorte();
+            showToast(`Corte de caja #${data.corte.id} realizado correctamente`);
+            await cargarCorteCaja();
+          },
+          { confirmLabel: 'Sí, realizar corte', icon: 'point_of_sale', tone: 'primary' }
+        );
+      });
+    }
+
+    // ============================================================
+    //  Historial de Ventas (Exclusivo Dueño)
+    // ============================================================
+    const ventasDesdeInput = document.getElementById('ventas-desde');
+    const ventasHastaInput = document.getElementById('ventas-hasta');
+    const ventasTipoSelect = document.getElementById('ventas-tipo');
+    const ventasEstadoSelect = document.getElementById('ventas-estado');
+    const ventasKpiTotal = document.getElementById('ventas-kpi-total');
+    const ventasKpiPedidos = document.getElementById('ventas-kpi-pedidos');
+    const ventasKpiTicket = document.getElementById('ventas-kpi-ticket');
+    const ventasKpiDesglose = document.getElementById('ventas-kpi-desglose');
+    const ventasTopEl = document.getElementById('ventas-top-productos');
+    const ventasCountLabel = document.getElementById('ventas-count-label');
+    const listaVentasEl = document.getElementById('lista-ventas');
+
+    function etiquetaModalidadVenta(v) {
+      if (v.type === 'DOMICILIO') return 'Domicilio';
+      if (v.restaurant_mode === 'PARA_LLEVAR') return 'Restaurante · Para llevar';
+      return 'Restaurante · Comer aquí';
+    }
+
+    function badgeEstadoVenta(est) {
+      if (est === 'CANCELADO') return 'bg-error-container text-on-error-container';
+      if (est === 'TERMINADO') return 'bg-tertiary-fixed text-on-tertiary-fixed';
+      if (est === 'TOMADO') return 'bg-primary-fixed text-on-primary-fixed';
+      return 'bg-secondary-container text-on-secondary-container';
+    }
+
+    function renderVentas(data) {
+      const resumen = data.resumen || {};
+      ventasActuales = data.ventas || [];
+
+      ventasKpiTotal.textContent = `$${Number(resumen.total_vendido || 0).toFixed(2)}`;
+      ventasKpiPedidos.textContent = String(resumen.total_pedidos || 0);
+      ventasKpiTicket.textContent = `$${Number(resumen.ticket_promedio || 0).toFixed(2)}`;
+      ventasKpiDesglose.textContent = `$${Number(resumen.total_restaurante || 0).toFixed(0)} / $${Number(resumen.total_domicilio || 0).toFixed(0)}`;
+      ventasCountLabel.textContent = `${ventasActuales.length} venta${ventasActuales.length === 1 ? '' : 's'}`;
+
+      const top = resumen.top_productos || [];
+      if (!top.length) {
+        ventasTopEl.innerHTML = '<p class="font-body-sm text-body-sm text-on-surface-variant">Sin productos vendidos en este filtro.</p>';
+      } else {
+        ventasTopEl.innerHTML = top.map((p, idx) => `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-surface-container-low">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-6 h-6 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm flex items-center justify-center shrink-0">${idx + 1}</span>
+              <div class="min-w-0">
+                <p class="font-label-lg text-label-lg text-on-surface truncate">${escapeHtml(p.nombre)}</p>
+                <p class="font-body-sm text-body-sm text-on-surface-variant">${p.cantidad} unidad${p.cantidad === 1 ? '' : 'es'}</p>
+              </div>
+            </div>
+            <span class="font-label-lg text-label-lg text-primary tabular-nums shrink-0">$${Number(p.ingresos).toFixed(2)}</span>
+          </div>
+        `).join('');
+      }
+
+      if (!ventasActuales.length) {
+        listaVentasEl.innerHTML = `
+          <div class="bg-surface-container-lowest rounded-xl p-space-xl text-center text-on-surface-variant">
+            <span class="material-symbols-outlined text-[36px] mb-2">receipt_long</span>
+            <p class="font-body-md text-body-md">No se encontraron ventas con los filtros seleccionados.</p>
+          </div>`;
+        return;
+      }
+
+      listaVentasEl.innerHTML = ventasActuales.map(v => {
+        const itemsText = (v.items || []).map(i => `${i.qty}x ${i.name}`).join(', ') || 'Sin productos detallados';
+        const corteTag = v.corte_id
+          ? `<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm">Corte #${v.corte_id}</span>`
+          : '<span class="px-2 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">Sin corte</span>';
+        return `
+          <article class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-title-md text-title-md text-on-surface">#${escapeHtml(v.id)}</span>
+                <span class="font-body-sm text-body-sm text-on-surface-variant">${escapeHtml(v.fecha)}</span>
+                <span class="px-2.5 py-0.5 rounded-full font-label-sm text-label-sm ${badgeEstadoVenta(v.status)}">${escapeHtml(v.status)}</span>
+                ${corteTag}
+              </div>
+              <span class="font-headline-sm text-headline-sm text-primary tabular-nums">$${Number(v.total).toFixed(2)}</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 font-body-sm text-body-sm text-on-surface-variant">
+              <span><strong class="text-on-surface">${escapeHtml(v.customer)}</strong> · ${escapeHtml(v.phone)}</span>
+              <span class="font-label-sm text-label-sm text-on-surface">${escapeHtml(etiquetaModalidadVenta(v))}</span>
+            </div>
+            <p class="font-body-sm text-body-sm text-on-surface-variant bg-surface-container-low rounded-lg px-3 py-2">${escapeHtml(itemsText)}</p>
+          </article>
+        `;
+      }).join('');
+    }
+
+    async function cargarVentas() {
+      const params = new URLSearchParams();
+      if (ventasDesdeInput && ventasDesdeInput.value) params.set('desde', ventasDesdeInput.value);
+      if (ventasHastaInput && ventasHastaInput.value) params.set('hasta', ventasHastaInput.value);
+      if (ventasTipoSelect && ventasTipoSelect.value) params.set('tipo', ventasTipoSelect.value);
+      if (ventasEstadoSelect && ventasEstadoSelect.value) params.set('estado', ventasEstadoSelect.value);
+
+      try {
+        const res = await fetch('/api/ventas?' + params.toString());
+        if (!res.ok) return;
+        const data = await res.json();
+        renderVentas(data);
+      } catch (e) {}
+    }
+
+    const btnFiltrarVentas = document.getElementById('btn-filtrar-ventas');
+    if (btnFiltrarVentas) btnFiltrarVentas.addEventListener('click', cargarVentas);
+
+    const btnLimpiarVentas = document.getElementById('btn-limpiar-ventas');
+    if (btnLimpiarVentas) {
+      btnLimpiarVentas.addEventListener('click', () => {
+        if (ventasDesdeInput) ventasDesdeInput.value = '';
+        if (ventasHastaInput) ventasHastaInput.value = '';
+        if (ventasTipoSelect) ventasTipoSelect.value = 'TODOS';
+        if (ventasEstadoSelect) ventasEstadoSelect.value = 'TODOS';
+        cargarVentas();
+      });
+    }
+
+    // Guardar toggles de filtros -> PostgreSQL
+    document.querySelectorAll('.filtro-toggle').forEach(chk => {
+      chk.addEventListener('change', async () => {
+        syncFiltrosRestauranteCard();
+        const payload = {};
+        document.querySelectorAll('.filtro-toggle').forEach(c => {
+          payload[c.dataset.filtroKey] = c.checked;
+        });
+        try {
+          const res = await fetch('/api/config/filtros', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ filtros: payload })
+          });
+          showToast(res.ok ? 'Filtros del panel actualizados' : 'No se pudieron guardar los filtros');
+        } catch (e) {
+          showToast('Error de conexión al guardar filtros');
+        }
+      });
+    });
+
+    // Submit agregar o modificar producto -> PostgreSQL
+    document.getElementById('form-producto').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const nombre = document.getElementById('prod-nombre').value.trim();
+      const precio = parseFloat(document.getElementById('prod-precio').value);
+      const categoria = prodCategoriaSelect.value;
+      const descripcion = document.getElementById('prod-descripcion').value.trim();
+
+      if (!nombre || isNaN(precio) || precio <= 0) return;
+
+      const isEdit = editingProductId !== null;
+      const url = isEdit ? `/api/productos/${editingProductId}` : '/api/productos';
+      const method = isEdit ? 'PUT' : 'POST';
+
+      const res = await fetch(url, {
+        method,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nombre, precio, categoria, descripcion })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        showToast(data.error || 'Error al guardar el producto');
+        return;
+      }
+
+      if (isEdit) {
+        const idx = productos.findIndex(p => p.id === data.producto.id);
+        if (idx >= 0) productos[idx] = data.producto;
+        showToast(`"${data.producto.nombre}" actualizado`);
+      } else {
+        productos.unshift(data.producto);
+        showToast(`"${data.producto.nombre}" agregado al menú`);
+      }
+
+      resetFormProducto();
+      actualizarMetricas();
+      renderProductos(searchInput.value);
+      cerrarModalAddProd();
+    });
+
+    // Editar / Eliminar producto desde tarjetas
+    gridProductos.addEventListener('click', (e) => {
+      const editBtn = e.target.closest('[data-edit-prod]');
+      if (editBtn) {
+        const id = parseInt(editBtn.dataset.editProd, 10);
+        const prod = productos.find(p => p.id === id);
+        if (prod) iniciarEdicionProducto(prod);
+        return;
+      }
+
+      const delBtn = e.target.closest('[data-delete-prod]');
+      if (delBtn) {
+        const id = parseInt(delBtn.dataset.deleteProd, 10);
+        const prod = productos.find(p => p.id === id);
+        if (!prod) return;
+        abrirConfirmacion(
+          `Eliminar "${prod.nombre}"`,
+          'Este producto se eliminará permanentemente del menú. ¿Deseas continuar?',
+          async () => {
+            const res = await fetch(`/api/productos/${id}`, { method: 'DELETE' });
+            const data = await res.json();
+            if (!res.ok) {
+              showToast(data.error || 'No se pudo eliminar el producto');
+              return;
+            }
+            if (editingProductId === id) resetFormProducto();
+            productos = productos.filter(p => p.id !== id);
+            actualizarMetricas();
+            renderProductos(searchInput.value);
+            showToast(`"${prod.nombre}" eliminado del menú`);
+          }
+        );
+      }
+    });
+
+    // Agregar categoría -> PostgreSQL
+    document.getElementById('form-categoria').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const input = document.getElementById('cat-nombre');
+      const nombre = input.value.trim();
+      if (!nombre) return;
+
+      const res = await fetch('/api/categorias', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nombre })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        showToast(data.error || 'No se pudo agregar la categoría');
+        return;
+      }
+
+      categorias.push(data.categoria);
+      categorias.sort((a, b) => a.nombre.localeCompare(b.nombre));
+      input.value = '';
+      renderCategorias(data.categoria.nombre);
+      actualizarMetricas();
+      showToast(`Categoría "${data.categoria.nombre}" agregada`);
+    });
+
+    // Eliminar categoría -> PostgreSQL
+    listaCategoriasEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-delete-cat]');
+      if (!btn) return;
+      const id = parseInt(btn.dataset.deleteCat, 10);
+      const nombre = btn.dataset.catName;
+      abrirConfirmacion(
+        `Quitar categoría "${nombre}"`,
+        'Esta categoría dejará de aparecer en el selector de alimentos. ¿Deseas quitarla?',
+        async () => {
+          const res = await fetch(`/api/categorias/${id}`, { method: 'DELETE' });
+          const data = await res.json();
+          if (!res.ok) {
+            showToast(data.error || 'No se pudo eliminar la categoría');
+            return;
+          }
+          categorias = categorias.filter(c => c.id !== id);
+          renderCategorias();
+          actualizarMetricas();
+          showToast(`Categoría "${nombre}" eliminada`);
+        }
+      );
+    });
+
+    // ============================================================
+    //  Registro y verificación de nuevos empleados (Solo Dueño)
+    // ============================================================
+    const formNuevoEmp = document.getElementById('form-nuevo-empleado');
+    const empNombreInput = document.getElementById('emp-nombre');
+    const empCorreoInput = document.getElementById('emp-correo');
+    const empPasswordInput = document.getElementById('emp-password');
+    const empConfirmInput = document.getElementById('emp-confirm-password');
+    const empTogglePassBtn = document.getElementById('emp-toggle-password');
+    const empBar1 = document.getElementById('emp-strength-bar1');
+    const empBar2 = document.getElementById('emp-strength-bar2');
+    const empBar3 = document.getElementById('emp-strength-bar3');
+    const empStrengthLabel = document.getElementById('emp-strength-label');
+    const empStrengthHint = document.getElementById('emp-strength-hint');
+    const empMatchIcon = document.getElementById('emp-match-icon');
+    const empMatchMsg = document.getElementById('emp-match-message');
+    const empRegFeedback = document.getElementById('emp-reg-feedback');
+    const empRegFeedbackIcon = document.getElementById('emp-reg-feedback-icon');
+    const empRegFeedbackText = document.getElementById('emp-reg-feedback-text');
+    const btnRegistrarEmp = document.getElementById('btn-registrar-empleado');
+
+    const empVerifySection = document.getElementById('emp-verify-section');
+    const empVerifyEmailDisplay = document.getElementById('emp-verify-email-display');
+    const empVerifyDevBanner = document.getElementById('emp-verify-dev-banner');
+    const empVerifyDevCode = document.getElementById('emp-verify-dev-code');
+    const formVerificarEmp = document.getElementById('form-verificar-empleado');
+    const empVerifyCodeInput = document.getElementById('emp-verify-code');
+    const empVerifyFeedback = document.getElementById('emp-verify-feedback');
+    const empVerifyFeedbackIcon = document.getElementById('emp-verify-feedback-icon');
+    const empVerifyFeedbackText = document.getElementById('emp-verify-feedback-text');
+    const btnVerificarEmp = document.getElementById('btn-verificar-empleado');
+    const btnReenviarEmpCode = document.getElementById('btn-reenviar-emp-code');
+    const btnVolverRegEmp = document.getElementById('btn-volver-reg-emp');
+    let pendingEmpVerifyEmail = '';
+
+    function showEmpBox(box, iconEl, textEl, msg, isError) {
+      textEl.textContent = msg;
+      iconEl.textContent = isError ? 'error' : 'check_circle';
+      box.className = isError
+        ? 'rounded-lg p-3 bg-error-container text-on-error-container font-body-sm text-body-sm flex items-center gap-2'
+        : 'rounded-lg p-3 bg-tertiary-fixed text-on-tertiary-fixed font-body-sm text-body-sm flex items-center gap-2';
+    }
+
+    function updateEmpStrength() {
+      const val = empPasswordInput.value;
+      const len = val.length;
+      empStrengthHint.textContent = `${len}/8+ caracteres`;
+      empBar1.className = 'h-full rounded-full transition-colors duration-300 bg-surface-container-high';
+      empBar2.className = 'h-full rounded-full transition-colors duration-300 bg-surface-container-high';
+      empBar3.className = 'h-full rounded-full transition-colors duration-300 bg-surface-container-high';
+      if (len === 0) {
+        empStrengthLabel.textContent = 'Nivel de seguridad';
+        empStrengthLabel.className = 'font-body-sm text-body-sm text-on-surface-variant';
+        return;
+      }
+      let score = 0;
+      if (val.length >= 8) score++;
+      if (/[A-Z]/.test(val) && /[a-z]/.test(val)) score++;
+      if (/[0-9]/.test(val) || /[^A-Za-z0-9]/.test(val)) score++;
+      if (score <= 1) {
+        empBar1.classList.replace('bg-surface-container-high', 'bg-error');
+        empStrengthLabel.textContent = 'Seguridad: Débil';
+        empStrengthLabel.className = 'font-body-sm text-body-sm text-error';
+      } else if (score === 2) {
+        empBar1.classList.replace('bg-surface-container-high', 'bg-primary');
+        empBar2.classList.replace('bg-surface-container-high', 'bg-primary');
+        empStrengthLabel.textContent = 'Seguridad: Media';
+        empStrengthLabel.className = 'font-body-sm text-body-sm text-primary';
+      } else {
+        empBar1.classList.replace('bg-surface-container-high', 'bg-tertiary');
+        empBar2.classList.replace('bg-surface-container-high', 'bg-tertiary');
+        empBar3.classList.replace('bg-surface-container-high', 'bg-tertiary');
+        empStrengthLabel.textContent = 'Seguridad: Fuerte';
+        empStrengthLabel.className = 'font-body-sm text-body-sm text-tertiary';
+      }
+    }
+
+    function checkEmpMatch() {
+      const p1 = empPasswordInput.value;
+      const p2 = empConfirmInput.value;
+      if (!p2.length) {
+        empMatchIcon.classList.add('hidden');
+        empMatchMsg.classList.add('hidden');
+        return;
+      }
+      if (p1 === p2) {
+        empMatchIcon.textContent = 'check_circle';
+        empMatchIcon.className = 'material-symbols-outlined absolute right-3 text-[20px] text-tertiary';
+        empMatchMsg.classList.add('hidden');
+      } else {
+        empMatchIcon.textContent = 'error';
+        empMatchIcon.className = 'material-symbols-outlined absolute right-3 text-[20px] text-error';
+        empMatchMsg.classList.remove('hidden');
+      }
+    }
+
+    function abrirVerificacionEmpleado(correo, devCode) {
+      pendingEmpVerifyEmail = correo;
+      empVerifyEmailDisplay.textContent = correo;
+      empVerifyCodeInput.value = '';
+      empVerifyFeedback.classList.add('hidden');
+      if (devCode) {
+        empVerifyDevCode.textContent = devCode;
+        empVerifyDevBanner.classList.remove('hidden');
+      } else {
+        empVerifyDevBanner.classList.add('hidden');
+      }
+      formNuevoEmp.classList.add('hidden');
+      empVerifySection.classList.remove('hidden');
+      empVerifySection.classList.add('flex');
+      empVerifyCodeInput.focus();
+    }
+
+    function volverARegistroEmpleado() {
+      pendingEmpVerifyEmail = '';
+      formNuevoEmp.reset();
+      updateEmpStrength();
+      checkEmpMatch();
+      empRegFeedback.classList.add('hidden');
+      empVerifySection.classList.add('hidden');
+      empVerifySection.classList.remove('flex');
+      formNuevoEmp.classList.remove('hidden');
+    }
+
+    if (empTogglePassBtn) {
+      empTogglePassBtn.addEventListener('click', () => {
+        const isPass = empPasswordInput.type === 'password';
+        empPasswordInput.type = isPass ? 'text' : 'password';
+        empConfirmInput.type = isPass ? 'text' : 'password';
+        empTogglePassBtn.querySelector('span').textContent = isPass ? 'visibility_off' : 'visibility';
+      });
+    }
+    if (empPasswordInput) {
+      empPasswordInput.addEventListener('input', () => {
+        updateEmpStrength();
+        checkEmpMatch();
+      });
+    }
+    if (empConfirmInput) empConfirmInput.addEventListener('input', checkEmpMatch);
+    if (btnVolverRegEmp) btnVolverRegEmp.addEventListener('click', volverARegistroEmpleado);
+
+    if (formNuevoEmp) {
+      formNuevoEmp.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        empRegFeedback.classList.add('hidden');
+        const nombre = empNombreInput.value.trim();
+        const correo = empCorreoInput.value.trim();
+        const password = empPasswordInput.value;
+        const confirm = empConfirmInput.value;
+
+        if (!nombre || !correo) {
+          showEmpBox(empRegFeedback, empRegFeedbackIcon, empRegFeedbackText, 'Completa el nombre completo y correo electrónico.', true);
+          return;
+        }
+        if (password.length < 6) {
+          showEmpBox(empRegFeedback, empRegFeedbackIcon, empRegFeedbackText, 'La contraseña debe tener al menos 6 caracteres.', true);
+          empPasswordInput.focus();
+          return;
+        }
+        if (password !== confirm) {
+          checkEmpMatch();
+          showEmpBox(empRegFeedback, empRegFeedbackIcon, empRegFeedbackText, 'Las contraseñas no coinciden.', true);
+          empConfirmInput.focus();
+          return;
+        }
+
+        btnRegistrarEmp.disabled = true;
+        btnRegistrarEmp.classList.add('opacity-75');
+        try {
+          const res = await fetch('/api/usuarios/empleados', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ nombre, correo, password })
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            showEmpBox(empRegFeedback, empRegFeedbackIcon, empRegFeedbackText, data.error || 'No se pudo registrar al colaborador.', true);
+            return;
+          }
+          if (data.empleado) {
+            empleados.unshift(data.empleado);
+            renderEmpleados();
+            actualizarMetricas();
+          }
+          showToast('Colaborador registrado. Verifica su correo para activar la cuenta.');
+          abrirVerificacionEmpleado(data.correo || correo, data.dev_mode ? data.dev_code : '');
+        } catch (err) {
+          showEmpBox(empRegFeedback, empRegFeedbackIcon, empRegFeedbackText, 'Error de conexión con el servidor.', true);
+        } finally {
+          btnRegistrarEmp.disabled = false;
+          btnRegistrarEmp.classList.remove('opacity-75');
+        }
+      });
+    }
+
+    if (formVerificarEmp) {
+      formVerificarEmp.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const codigo = empVerifyCodeInput.value.trim();
+        if (!pendingEmpVerifyEmail || codigo.length < 6) {
+          showEmpBox(empVerifyFeedback, empVerifyFeedbackIcon, empVerifyFeedbackText, 'Ingresa el código de 6 dígitos.', true);
+          empVerifyCodeInput.focus();
+          return;
+        }
+        btnVerificarEmp.disabled = true;
+        btnVerificarEmp.classList.add('opacity-75');
+        try {
+          const res = await fetch('/api/usuarios/empleados/verificar', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ correo: pendingEmpVerifyEmail, codigo })
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            showEmpBox(empVerifyFeedback, empVerifyFeedbackIcon, empVerifyFeedbackText, data.error || 'Código incorrecto.', true);
+            return;
+          }
+          if (data.empleado) {
+            const idx = empleados.findIndex(emp => emp.id === data.empleado.id);
+            if (idx >= 0) empleados[idx] = data.empleado;
+            else empleados.unshift(data.empleado);
+            renderEmpleados();
+            actualizarMetricas();
+          }
+          showToast('Correo del colaborador verificado correctamente');
+          volverARegistroEmpleado();
+          cerrarModalRegEmp();
+        } catch (err) {
+          showEmpBox(empVerifyFeedback, empVerifyFeedbackIcon, empVerifyFeedbackText, 'Error de conexión con el servidor.', true);
+        } finally {
+          btnVerificarEmp.disabled = false;
+          btnVerificarEmp.classList.remove('opacity-75');
+        }
+      });
+    }
+
+    if (btnReenviarEmpCode) {
+      btnReenviarEmpCode.addEventListener('click', async () => {
+        if (!pendingEmpVerifyEmail) return;
+        btnReenviarEmpCode.disabled = true;
+        btnReenviarEmpCode.classList.add('opacity-70');
+        try {
+          const res = await fetch('/api/usuarios/empleados/reenviar-codigo', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ correo: pendingEmpVerifyEmail })
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            showEmpBox(empVerifyFeedback, empVerifyFeedbackIcon, empVerifyFeedbackText, data.error || 'No se pudo reenviar el código.', true);
+            return;
+          }
+          if (data.dev_mode && data.dev_code) {
+            empVerifyDevCode.textContent = data.dev_code;
+            empVerifyDevBanner.classList.remove('hidden');
+          }
+          showEmpBox(empVerifyFeedback, empVerifyFeedbackIcon, empVerifyFeedbackText, 'Nuevo código enviado al correo del colaborador.', false);
+        } catch (err) {
+          showEmpBox(empVerifyFeedback, empVerifyFeedbackIcon, empVerifyFeedbackText, 'Error de conexión al reenviar código.', true);
+        } finally {
+          btnReenviarEmpCode.disabled = false;
+          btnReenviarEmpCode.classList.remove('opacity-70');
+        }
+      });
+    }
+
+    // Verificar o eliminar perfil de empleado -> PostgreSQL
+    gridEmpleados.addEventListener('click', async (e) => {
+      const verifyBtn = e.target.closest('[data-verify-emp-email]');
+      if (verifyBtn) {
+        const correo = verifyBtn.dataset.verifyEmpEmail;
+        abrirVerificacionEmpleado(correo, '');
+        abrirModalRegEmp(true);
+        return;
+      }
+
+      const btn = e.target.closest('[data-delete-emp]');
+      if (!btn) return;
+      const id = parseInt(btn.dataset.deleteEmp, 10);
+      const nombre = btn.dataset.empName;
+      abrirConfirmacion(
+        `Eliminar perfil de ${nombre}`,
+        'Este colaborador perderá el acceso al sistema de forma permanente. ¿Deseas eliminar su perfil?',
+        async () => {
+          const res = await fetch(`/api/usuarios/empleados/${id}`, { method: 'DELETE' });
+          const data = await res.json();
+          if (!res.ok) {
+            showToast(data.error || 'No se pudo eliminar el perfil');
+            return;
+          }
+          empleados = empleados.filter(emp => emp.id !== id);
+          renderEmpleados();
+          actualizarMetricas();
+          showToast(`Perfil de "${nombre}" eliminado`);
+        }
+      );
+    });
+
+    searchInput.addEventListener('input', (e) => renderProductos(e.target.value));
+
+    async function cerrarSesion() {
+      showToast('Cerrando sesión de Administrador...');
+      await fetch('/api/auth/logout', { method: 'POST' });
+      window.location.href = '/login';
+    }
+    document.getElementById('btn-logout').addEventListener('click', cerrarSesion);
+    const btnLogoutDropdown = document.getElementById('btn-logout-dropdown');
+    if (btnLogoutDropdown) btnLogoutDropdown.addEventListener('click', cerrarSesion);
+    const btnLogoutMobile = document.getElementById('btn-logout-mobile');
+    if (btnLogoutMobile) btnLogoutMobile.addEventListener('click', cerrarSesion);
+
+    cargarCatalogos();
+    try {
+      const qs = new URLSearchParams(window.location.search);
+      const tabParam = qs.get('tab');
+      if (tabParam) activarSeccionAdmin(tabParam, false);
+    } catch (e) {}
+  })();
+</script>
+</body></html>

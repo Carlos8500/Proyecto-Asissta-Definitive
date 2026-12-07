@@ -1,0 +1,17 @@
+# Ignorar unicamente archivos internos del entorno virtual (Windows/Linux/macOS)
+# sin ocultar el codigo fuente ni templates/static dentro de asistente-voz/
+Include/
+include/
+Lib/
+lib/
+lib64/
+Scripts/
+bin/
+share/
+etc/
+pyvenv.cfg
+__pycache__/
+*.py[cod]
+audio_calls/
+.env
+.env.*

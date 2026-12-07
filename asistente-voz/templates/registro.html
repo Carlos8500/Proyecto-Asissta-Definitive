@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Asissta — Crear cuenta</title>
+  <link href="/static/favicon.ico" rel="icon" type="image/x-icon">
+  <link href="/static/favicon.ico" rel="shortcut icon">
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <link href="/static/asissta-ui.css" rel="stylesheet">
+  <script src="/static/asissta-prefs.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "rgb(var(--c-primary) / <alpha-value>)",
+            "primary-container": "rgb(var(--c-primary-container) / <alpha-value>)",
+            "on-primary": "rgb(var(--c-on-primary) / <alpha-value>)",
+            "on-primary-container": "rgb(var(--c-on-primary) / <alpha-value>)",
+            "primary-fixed": "rgb(var(--c-primary-fixed) / <alpha-value>)",
+            "primary-fixed-dim": "rgb(var(--c-primary-fixed-dim) / <alpha-value>)",
+            "on-primary-fixed": "rgb(var(--c-on-primary-fixed) / <alpha-value>)",
+            "on-primary-fixed-variant": "rgb(var(--c-on-primary-fixed-variant) / <alpha-value>)",
+            "secondary": "rgb(var(--c-secondary) / <alpha-value>)",
+            "secondary-container": "rgb(var(--c-secondary-container) / <alpha-value>)",
+            "on-secondary": "#ffffff",
+            "on-secondary-container": "rgb(var(--c-on-secondary-container) / <alpha-value>)",
+            "tertiary": "rgb(var(--c-tertiary) / <alpha-value>)",
+            "tertiary-container": "rgb(var(--c-tertiary-container) / <alpha-value>)",
+            "tertiary-fixed": "rgb(var(--c-tertiary-fixed) / <alpha-value>)",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-fixed": "rgb(var(--c-on-tertiary-fixed) / <alpha-value>)",
+            "on-tertiary-fixed-variant": "rgb(var(--c-on-tertiary-fixed-variant) / <alpha-value>)",
+            "background": "rgb(var(--c-surface) / <alpha-value>)",
+            "surface": "rgb(var(--c-surface) / <alpha-value>)",
+            "surface-container-lowest": "rgb(var(--c-surface-lowest) / <alpha-value>)",
+            "surface-container-low": "rgb(var(--c-surface-low) / <alpha-value>)",
+            "surface-container": "rgb(var(--c-surface-mid) / <alpha-value>)",
+            "surface-container-high": "rgb(var(--c-surface-high) / <alpha-value>)",
+            "on-surface": "rgb(var(--c-on-surface) / <alpha-value>)",
+            "on-surface-variant": "rgb(var(--c-on-surface-variant) / <alpha-value>)",
+            "outline": "rgb(var(--c-outline) / <alpha-value>)",
+            "outline-variant": "rgb(var(--c-outline-variant) / <alpha-value>)",
+            "error": "rgb(var(--c-error) / <alpha-value>)",
+            "on-error": "#ffffff",
+            "error-container": "rgb(var(--c-error-container) / <alpha-value>)",
+            "on-error-container": "rgb(var(--c-on-error-container) / <alpha-value>)"
+          },
+          borderRadius: { "DEFAULT": "0.375rem", "lg": "0.625rem", "xl": "1rem", "2xl": "1.25rem", "full": "9999px" },
+          spacing: { "space-xs": "0.25rem", "space-sm": "0.5rem", "space-md": "1rem", "space-lg": "1.5rem", "space-xl": "2rem" },
+          fontFamily: {
+            "headline-md": ["Plus Jakarta Sans", "Inter", "sans-serif"],
+            "headline-lg": ["Plus Jakarta Sans", "Inter", "sans-serif"],
+            "headline-sm": ["Plus Jakarta Sans", "Inter", "sans-serif"],
+            "title-md": ["Inter", "sans-serif"],
+            "body-md": ["Inter", "sans-serif"],
+            "body-sm": ["Inter", "sans-serif"],
+            "label-lg": ["Inter", "sans-serif"],
+            "label-md": ["Inter", "sans-serif"],
+            "label-sm": ["Inter", "sans-serif"]
+          },
+          fontSize: {
+            "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "headline-md": ["24px", { lineHeight: "32px", letterSpacing: "-0.015em", fontWeight: "700" }],
+            "headline-sm": ["20px", { lineHeight: "28px", letterSpacing: "-0.01em", fontWeight: "700" }],
+            "title-md": ["16px", { lineHeight: "24px", fontWeight: "600" }],
+            "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+            "body-sm": ["12px", { lineHeight: "17px", fontWeight: "400" }],
+            "label-lg": ["14px", { lineHeight: "20px", fontWeight: "600" }],
+            "label-md": ["12px", { lineHeight: "16px", fontWeight: "500" }],
+            "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.02em", fontWeight: "600" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="asissta-auth-bg font-body-md text-body-md text-on-surface min-h-[100dvh] flex items-center justify-center p-4 sm:p-6 lg:p-8">
+  <main class="w-full max-w-md md:max-w-lg lg:max-w-5xl bg-surface-container-lowest rounded-2xl shadow-[0_18px_50px_rgba(15,23,42,0.09)] border border-outline-variant/80 overflow-hidden grid grid-cols-1 lg:grid-cols-12 asissta-animate-in">
+    <!-- Panel izquierdo de marca en desktop -->
+    <section class="hidden lg:flex lg:col-span-5 asissta-hero-panel text-white p-10 flex-col justify-between">
+      <div class="relative z-10 flex flex-col gap-6">
+        <div class="inline-flex items-center gap-3 bg-white/12 backdrop-blur-md border border-white/20 rounded-2xl px-4 py-2.5 w-fit">
+          <div class="w-9 h-9 rounded-xl bg-white flex items-center justify-center p-1 shadow-sm">
+            <img alt="Logo Asissta" class="w-full h-full object-contain" src="/static/logo-asissta.png">
+          </div>
+          <span class="font-headline-sm text-headline-sm tracking-tight text-white">Asissta</span>
+        </div>
+        <div class="flex flex-col gap-3 mt-2">
+          <h2 class="font-headline-lg text-[30px] leading-[38px] font-bold tracking-tight text-white">
+            Configura tu equipo en menos de un minuto.
+          </h2>
+          <p class="text-[14px] leading-relaxed text-sky-100/90">
+            Crea perfiles diferenciados para Administrador y Colaboradores con verificación de correo y acceso seguro desde computadora, tablet o celular.
+          </p>
+        </div>
+      </div>
+
+      <div class="relative z-10 flex flex-col gap-3.5 mt-8">
+        <div class="flex items-start gap-3 rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 p-3.5">
+          <span class="material-symbols-outlined text-emerald-300 text-[22px] shrink-0 mt-0.5">storefront</span>
+          <div>
+            <p class="text-[13px] font-semibold text-white">Panel de Administrador completo</p>
+            <p class="text-[12px] text-sky-100/80">Menú, categorías, filtros, colaboradores, corte de caja e historial de ventas.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3 rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 p-3.5">
+          <span class="material-symbols-outlined text-cyan-300 text-[22px] shrink-0 mt-0.5">badge</span>
+          <div>
+            <p class="text-[13px] font-semibold text-white">Panel de Pedidos para Colaborador</p>
+            <p class="text-[12px] text-sky-100/80">Atención inmediata de comandas telefónicas y captura manual filtrada por categoría.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulario de registro -->
+    <section class="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-center">
+      <div class="flex flex-col w-full max-w-md mx-auto">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-11 h-11 rounded-xl bg-surface-container-low border border-outline-variant/80 flex items-center justify-center p-1.5 shadow-sm shrink-0">
+            <img alt="Logo Asissta" class="w-full h-full object-contain" src="/static/logo-asissta.png">
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-label-sm text-label-sm uppercase tracking-wider text-primary">Asissta</span>
+            <h1 class="font-headline-md text-headline-md text-on-surface truncate">Crear cuenta</h1>
+          </div>
+        </div>
+        <p class="font-body-md text-body-md text-on-surface-variant mb-5">
+          Configura tu acceso para gestionar pedidos telefónicos y menú en tiempo real.
+        </p>
+
+        <form class="flex flex-col gap-3.5" id="registerForm" novalidate="">
+          <div class="flex flex-col gap-1">
+            <label class="font-label-md text-label-md text-on-surface" for="fullName">Nombre completo</label>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px] pointer-events-none">person</span>
+              <input autocomplete="name" class="asissta-input w-full min-h-[46px] pl-11 pr-4 py-2 rounded-xl bg-surface-container-low text-on-surface placeholder:text-outline font-body-md text-body-md" id="fullName" name="fullName" placeholder="Ej. Sofía Ramírez" required="" type="text">
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label class="font-label-md text-label-md text-on-surface" for="email">Correo electrónico</label>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px] pointer-events-none">mail</span>
+              <input autocomplete="email" class="asissta-input w-full min-h-[46px] pl-11 pr-4 py-2 rounded-xl bg-surface-container-low text-on-surface placeholder:text-outline font-body-md text-body-md" id="email" name="email" placeholder="correo@restaurante.mx" required="" type="email">
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label class="font-label-md text-label-md text-on-surface" for="password">Contraseña</label>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px] pointer-events-none">lock</span>
+              <input autocomplete="new-password" class="asissta-input w-full min-h-[46px] pl-11 pr-12 py-2 rounded-xl bg-surface-container-low text-on-surface placeholder:text-outline font-body-md text-body-md" id="password" name="password" placeholder="Mínimo 6 caracteres" required="" type="password">
+              <button aria-label="Mostrar contraseña" class="absolute right-0.5 min-h-[44px] min-w-[44px] flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer" id="togglePassword" type="button">
+                <span class="material-symbols-outlined text-[20px]">visibility</span>
+              </button>
+            </div>
+            <div class="flex flex-col gap-1 mt-1">
+              <div class="grid grid-cols-3 gap-1.5 h-1.5 w-full">
+                <div class="h-full rounded-full bg-surface-container-high transition-colors duration-300" id="strengthBar1"></div>
+                <div class="h-full rounded-full bg-surface-container-high transition-colors duration-300" id="strengthBar2"></div>
+                <div class="h-full rounded-full bg-surface-container-high transition-colors duration-300" id="strengthBar3"></div>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="font-body-sm text-body-sm text-on-surface-variant" id="strengthLabel">Nivel de seguridad</span>
+                <span class="font-label-sm text-label-sm text-on-surface-variant" id="strengthHint">0/8+ caracteres</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label class="font-label-md text-label-md text-on-surface" for="confirmPassword">Confirmar contraseña</label>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px] pointer-events-none">lock_reset</span>
+              <input autocomplete="new-password" class="asissta-input w-full min-h-[46px] pl-11 pr-12 py-2 rounded-xl bg-surface-container-low text-on-surface placeholder:text-outline font-body-md text-body-md" id="confirmPassword" name="confirmPassword" placeholder="Repite tu contraseña" required="" type="password">
+              <span class="material-symbols-outlined absolute right-3.5 text-[20px] hidden" id="matchIcon">check_circle</span>
+            </div>
+            <span class="font-body-sm text-body-sm text-error hidden" id="matchMessage">Las contraseñas no coinciden.</span>
+          </div>
+
+          <div class="flex flex-col gap-2 mt-1">
+            <span class="font-label-md text-label-md text-on-surface">Tipo de rol</span>
+            <input id="selectedRole" name="role" type="hidden" value="COLABORADOR">
+            <div aria-label="Tipo de rol" class="grid grid-cols-1 sm:grid-cols-2 gap-3" role="radiogroup">
+              <button aria-checked="true" class="role-card text-left p-3.5 rounded-xl bg-primary-fixed border-2 border-primary text-on-primary-fixed shadow-sm transition-all min-h-[86px] flex flex-col justify-between cursor-pointer" data-role="COLABORADOR" role="radio" type="button">
+                <div class="flex items-center justify-between w-full mb-1">
+                  <span class="role-icon material-symbols-outlined text-[20px] text-primary" style="font-variation-settings: 'FILL' 1;">badge</span>
+                  <span class="role-check material-symbols-outlined text-[18px] text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                </div>
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <span class="font-label-lg text-label-lg">Colaborador</span>
+                  <span class="role-subtitle font-body-sm text-body-sm text-on-primary-fixed-variant leading-snug">Gestión de pedidos y consulta de menú</span>
+                </div>
+              </button>
+              <button aria-checked="false" class="role-card text-left p-3.5 rounded-xl bg-surface-container-low border-2 border-transparent text-on-surface hover:bg-surface-container transition-all min-h-[86px] flex flex-col justify-between cursor-pointer" data-role="ADMINISTRADOR" role="radio" type="button">
+                <div class="flex items-center justify-between w-full mb-1">
+                  <span class="role-icon material-symbols-outlined text-[20px] text-on-surface-variant">storefront</span>
+                  <span class="role-check material-symbols-outlined text-[18px] text-on-surface-variant opacity-0">check_circle</span>
+                </div>
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <span class="font-label-lg text-label-lg">Administrador</span>
+                  <span class="role-subtitle font-body-sm text-body-sm text-on-surface-variant leading-snug">Administración total del restaurante</span>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <div class="hidden rounded-xl p-3 bg-tertiary-fixed text-on-tertiary-fixed font-body-sm text-body-sm flex items-center gap-2" id="formFeedback">
+            <span class="material-symbols-outlined text-[18px]" id="feedbackIcon">check_circle</span>
+            <span id="feedbackText">Cuenta creada correctamente. Redirigiendo...</span>
+          </div>
+
+          <button class="asissta-btn-gradient w-full min-h-[48px] mt-1 px-5 py-3 rounded-xl text-on-primary font-label-lg text-label-lg shadow-sm flex items-center justify-center gap-2 cursor-pointer" id="submitBtn" type="submit">
+            <span>Crear cuenta</span>
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </button>
+        </form>
+
+        <!-- Paso 2: Verificación de correo -->
+        <div class="hidden flex-col gap-4 asissta-animate-in" id="verifySection">
+          <div class="rounded-xl bg-surface-container-low border border-outline-variant p-4 flex items-start gap-3">
+            <span class="material-symbols-outlined text-primary text-[24px] shrink-0" style="font-variation-settings: 'FILL' 1;">mark_email_read</span>
+            <div class="flex flex-col gap-1 min-w-0">
+              <h2 class="font-title-md text-title-md text-on-surface">Verifica tu correo electrónico</h2>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">
+                Enviamos un código de 6 dígitos a <strong class="text-on-surface break-all" id="verifyEmailDisplay"></strong>. Ingrésalo para activar tu cuenta.
+              </p>
+            </div>
+          </div>
+          <div class="hidden rounded-xl p-3 bg-primary-fixed text-on-primary-fixed font-body-sm text-body-sm flex items-start gap-2" id="verifyDevBanner">
+            <span class="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5">info</span>
+            <div>
+              <span class="font-semibold">Modo local (SMTP sin configurar):</span> tu código de verificación es <strong class="font-mono text-base tracking-widest" id="verifyDevCode"></strong>
+            </div>
+          </div>
+          <form class="flex flex-col gap-4" id="verifyForm" novalidate="">
+            <div class="flex flex-col gap-1.5">
+              <label class="font-label-md text-label-md text-on-surface" for="verifyCode">Código de verificación (6 dígitos)</label>
+              <input autocomplete="one-time-code" class="asissta-input w-full min-h-[52px] px-4 py-2.5 rounded-xl bg-surface-container-low text-on-surface text-center font-mono text-xl tracking-[0.4em] placeholder:tracking-normal placeholder:font-sans placeholder:text-sm placeholder:text-outline" id="verifyCode" inputmode="numeric" maxlength="6" placeholder="000000" required="" type="text">
+            </div>
+            <div class="hidden rounded-xl p-3 bg-tertiary-fixed text-on-tertiary-fixed font-body-sm text-body-sm flex items-center gap-2" id="verifyFeedback">
+              <span class="material-symbols-outlined text-[18px]" id="verifyFeedbackIcon">check_circle</span>
+              <span id="verifyFeedbackText"></span>
+            </div>
+            <button class="asissta-btn-gradient w-full min-h-[48px] px-5 py-3 rounded-xl text-on-primary font-label-lg text-label-lg shadow-sm flex items-center justify-center gap-2 cursor-pointer" id="verifySubmitBtn" type="submit">
+              <span class="material-symbols-outlined text-[18px]">verified</span>
+              <span>Verificar correo</span>
+            </button>
+            <button class="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-surface-container-low border border-outline-variant text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors flex items-center justify-center gap-2 cursor-pointer" id="resendCodeBtn" type="button">
+              <span class="material-symbols-outlined text-[18px]">refresh</span>
+              <span>Reenviar código</span>
+            </button>
+          </form>
+        </div>
+
+        <div class="mt-5 pt-4 border-t border-outline-variant/60 flex items-center justify-center">
+          <a class="min-h-[44px] px-3 flex items-center justify-center font-label-lg text-label-lg text-primary hover:text-primary-container transition-colors" href="/login">
+            Ya tengo cuenta, iniciar sesión
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const fullNameInput = document.getElementById('fullName');
+      const emailInput = document.getElementById('email');
+      const passwordInput = document.getElementById('password');
+      const confirmInput = document.getElementById('confirmPassword');
+      const toggleBtn = document.getElementById('togglePassword');
+      const bar1 = document.getElementById('strengthBar1');
+      const bar2 = document.getElementById('strengthBar2');
+      const bar3 = document.getElementById('strengthBar3');
+      const strengthLabel = document.getElementById('strengthLabel');
+      const strengthHint = document.getElementById('strengthHint');
+      const matchIcon = document.getElementById('matchIcon');
+      const matchMessage = document.getElementById('matchMessage');
+      const roleCards = document.querySelectorAll('.role-card');
+      const selectedRoleInput = document.getElementById('selectedRole');
+      const form = document.getElementById('registerForm');
+      const feedback = document.getElementById('formFeedback');
+      const feedbackIcon = document.getElementById('feedbackIcon');
+      const feedbackText = document.getElementById('feedbackText');
+      const submitBtn = document.getElementById('submitBtn');
+
+      function showFeedback(msg, isError) {
+        feedbackText.textContent = msg;
+        feedbackIcon.textContent = isError ? 'error' : 'check_circle';
+        feedback.className = isError
+          ? 'rounded-xl p-3 bg-error-container text-on-error-container font-body-sm text-body-sm flex items-center gap-2'
+          : 'rounded-xl p-3 bg-tertiary-fixed text-on-tertiary-fixed font-body-sm text-body-sm flex items-center gap-2';
+      }
+
+      toggleBtn.addEventListener('click', function () {
+        const isPassword = passwordInput.type === 'password';
+        passwordInput.type = isPassword ? 'text' : 'password';
+        confirmInput.type = isPassword ? 'text' : 'password';
+        toggleBtn.querySelector('span').textContent = isPassword ? 'visibility_off' : 'visibility';
+      });
+
+      function evaluateStrength(val) {
+        let score = 0;
+        if (val.length >= 8) score++;
+        if (/[A-Z]/.test(val) && /[a-z]/.test(val)) score++;
+        if (/[0-9]/.test(val) || /[^A-Za-z0-9]/.test(val)) score++;
+        return score;
+      }
+
+      function updateStrengthUI() {
+        const val = passwordInput.value;
+        const len = val.length;
+        strengthHint.textContent = len + '/8+ caracteres';
+
+        bar1.className = 'h-full rounded-full transition-colors duration-300 bg-surface-container-high';
+        bar2.className = 'h-full rounded-full transition-colors duration-300 bg-surface-container-high';
+        bar3.className = 'h-full rounded-full transition-colors duration-300 bg-surface-container-high';
+
+        if (len === 0) {
+          strengthLabel.textContent = 'Nivel de seguridad';
+          strengthLabel.className = 'font-body-sm text-body-sm text-on-surface-variant';
+          return;
+        }
+
+        const score = evaluateStrength(val);
+        if (score <= 1) {
+          bar1.classList.replace('bg-surface-container-high', 'bg-error');
+          strengthLabel.textContent = 'Seguridad: Débil';
+          strengthLabel.className = 'font-body-sm text-body-sm text-error';
+        } else if (score === 2) {
+          bar1.classList.replace('bg-surface-container-high', 'bg-primary');
+          bar2.classList.replace('bg-surface-container-high', 'bg-primary');
+          strengthLabel.textContent = 'Seguridad: Media';
+          strengthLabel.className = 'font-body-sm text-body-sm text-primary';
+        } else {
+          bar1.classList.replace('bg-surface-container-high', 'bg-tertiary');
+          bar2.classList.replace('bg-surface-container-high', 'bg-tertiary');
+          bar3.classList.replace('bg-surface-container-high', 'bg-tertiary');
+          strengthLabel.textContent = 'Seguridad: Fuerte';
+          strengthLabel.className = 'font-body-sm text-body-sm text-tertiary';
+        }
+      }
+
+      function checkMatch() {
+        const p1 = passwordInput.value;
+        const p2 = confirmInput.value;
+        if (p2.length === 0) {
+          matchIcon.classList.add('hidden');
+          matchMessage.classList.add('hidden');
+          return;
+        }
+        if (p1 === p2) {
+          matchIcon.textContent = 'check_circle';
+          matchIcon.className = 'material-symbols-outlined absolute right-3.5 text-[20px] text-tertiary';
+          matchMessage.classList.add('hidden');
+        } else {
+          matchIcon.textContent = 'error';
+          matchIcon.className = 'material-symbols-outlined absolute right-3.5 text-[20px] text-error';
+          matchMessage.classList.remove('hidden');
+        }
+      }
+
+      passwordInput.addEventListener('input', function () {
+        updateStrengthUI();
+        checkMatch();
+      });
+      confirmInput.addEventListener('input', checkMatch);
+
+      roleCards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          const role = card.getAttribute('data-role');
+          selectedRoleInput.value = role;
+
+          roleCards.forEach(function (c) {
+            const isSelected = c === card;
+            c.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+            const icon = c.querySelector('.role-icon');
+            const check = c.querySelector('.role-check');
+            const subtitle = c.querySelector('.role-subtitle');
+
+            if (isSelected) {
+              c.className = 'role-card text-left p-3.5 rounded-xl bg-primary-fixed border-2 border-primary text-on-primary-fixed shadow-sm transition-all min-h-[86px] flex flex-col justify-between cursor-pointer';
+              if (icon) {
+                icon.classList.remove('text-on-surface-variant');
+                icon.classList.add('text-primary');
+                icon.style.fontVariationSettings = "'FILL' 1";
+              }
+              if (check) {
+                check.classList.remove('opacity-0', 'text-on-surface-variant');
+                check.classList.add('text-primary');
+                check.style.fontVariationSettings = "'FILL' 1";
+              }
+              if (subtitle) {
+                subtitle.className = 'role-subtitle font-body-sm text-body-sm text-on-primary-fixed-variant leading-snug';
+              }
+            } else {
+              c.className = 'role-card text-left p-3.5 rounded-xl bg-surface-container-low border-2 border-transparent text-on-surface hover:bg-surface-container transition-all min-h-[86px] flex flex-col justify-between cursor-pointer';
+              if (icon) {
+                icon.classList.remove('text-primary');
+                icon.classList.add('text-on-surface-variant');
+                icon.style.fontVariationSettings = "'FILL' 0";
+              }
+              if (check) {
+                check.classList.add('opacity-0', 'text-on-surface-variant');
+                check.classList.remove('text-primary');
+                check.style.fontVariationSettings = "'FILL' 0";
+              }
+              if (subtitle) {
+                subtitle.className = 'role-subtitle font-body-sm text-body-sm text-on-surface-variant leading-snug';
+              }
+            }
+          });
+        });
+      });
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const nombre = fullNameInput.value.trim();
+        const correo = emailInput.value.trim();
+        const password = passwordInput.value;
+        const confirm = confirmInput.value;
+        const rol = selectedRoleInput.value;
+
+        if (!nombre || !correo) {
+          showFeedback('Por favor ingresa tu nombre completo y correo electrónico.', true);
+          return;
+        }
+        if (password.length < 6) {
+          showFeedback('La contraseña debe tener al menos 6 caracteres.', true);
+          passwordInput.focus();
+          return;
+        }
+        if (password !== confirm) {
+          checkMatch();
+          confirmInput.focus();
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.classList.add('opacity-80');
+
+        try {
+          const res = await fetch('/api/auth/register', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              nombre: nombre,
+              correo: correo,
+              password: password,
+              rol: rol
+            })
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            showFeedback(data.error || 'No se pudo crear la cuenta.', true);
+            submitBtn.disabled = false;
+            submitBtn.classList.remove('opacity-80');
+            return;
+          }
+          if (data.requires_verification) {
+            openVerificationStep(data.correo || correo, data.dev_mode ? data.dev_code : '');
+            return;
+          }
+          showFeedback('Cuenta creada correctamente. Redirigiendo...', false);
+          setTimeout(function () {
+            window.location.href = data.redirect || '/empleado';
+          }, 600);
+        } catch (err) {
+          showFeedback('Error de conexión con el servidor.', true);
+          submitBtn.disabled = false;
+          submitBtn.classList.remove('opacity-80');
+        }
+      });
+
+      const verifySection = document.getElementById('verifySection');
+      const verifyEmailDisplay = document.getElementById('verifyEmailDisplay');
+      const verifyDevBanner = document.getElementById('verifyDevBanner');
+      const verifyDevCode = document.getElementById('verifyDevCode');
+      const verifyForm = document.getElementById('verifyForm');
+      const verifyCodeInput = document.getElementById('verifyCode');
+      const verifyFeedback = document.getElementById('verifyFeedback');
+      const verifyFeedbackIcon = document.getElementById('verifyFeedbackIcon');
+      const verifyFeedbackText = document.getElementById('verifyFeedbackText');
+      const verifySubmitBtn = document.getElementById('verifySubmitBtn');
+      const resendCodeBtn = document.getElementById('resendCodeBtn');
+      let pendingVerifyEmail = '';
+
+      function showVerifyFeedback(msg, isError) {
+        verifyFeedbackText.textContent = msg;
+        verifyFeedbackIcon.textContent = isError ? 'error' : 'check_circle';
+        verifyFeedback.className = isError
+          ? 'rounded-xl p-3 bg-error-container text-on-error-container font-body-sm text-body-sm flex items-center gap-2'
+          : 'rounded-xl p-3 bg-tertiary-fixed text-on-tertiary-fixed font-body-sm text-body-sm flex items-center gap-2';
+      }
+
+      function openVerificationStep(emailTarget, devCode) {
+        pendingVerifyEmail = emailTarget;
+        verifyEmailDisplay.textContent = emailTarget;
+        if (devCode) {
+          verifyDevCode.textContent = devCode;
+          verifyDevBanner.classList.remove('hidden');
+        } else {
+          verifyDevBanner.classList.add('hidden');
+        }
+        form.classList.add('hidden');
+        verifySection.classList.remove('hidden');
+        verifySection.classList.add('flex');
+        verifyCodeInput.focus();
+      }
+
+      verifyForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const codigo = verifyCodeInput.value.trim();
+        if (codigo.length < 6) {
+          showVerifyFeedback('Ingresa el código de 6 dígitos.', true);
+          verifyCodeInput.focus();
+          return;
+        }
+        verifySubmitBtn.disabled = true;
+        verifySubmitBtn.classList.add('opacity-80');
+        try {
+          const res = await fetch('/api/auth/verify-email', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ correo: pendingVerifyEmail, codigo: codigo })
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            showVerifyFeedback(data.error || 'Código incorrecto.', true);
+            verifySubmitBtn.disabled = false;
+            verifySubmitBtn.classList.remove('opacity-80');
+            return;
+          }
+          showVerifyFeedback('Correo verificado correctamente. Entrando al sistema...', false);
+          setTimeout(function () {
+            window.location.href = data.redirect || '/empleado';
+          }, 600);
+        } catch (err) {
+          showVerifyFeedback('Error de conexión con el servidor.', true);
+          verifySubmitBtn.disabled = false;
+          verifySubmitBtn.classList.remove('opacity-80');
+        }
+      });
+
+      resendCodeBtn.addEventListener('click', async function () {
+        if (!pendingVerifyEmail) return;
+        resendCodeBtn.disabled = true;
+        resendCodeBtn.classList.add('opacity-70');
+        try {
+          const res = await fetch('/api/auth/resend-code', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ correo: pendingVerifyEmail })
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            showVerifyFeedback(data.error || 'No se pudo reenviar el código.', true);
+            return;
+          }
+          if (data.dev_mode && data.dev_code) {
+            verifyDevCode.textContent = data.dev_code;
+            verifyDevBanner.classList.remove('hidden');
+          }
+          showVerifyFeedback('Te enviamos un nuevo código de verificación.', false);
+        } catch (err) {
+          showVerifyFeedback('Error de conexión al reenviar código.', true);
+        } finally {
+          resendCodeBtn.disabled = false;
+          resendCodeBtn.classList.remove('opacity-70');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1186 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><title>Asissta — Pedidos</title><link href="/static/favicon.ico" rel="icon" type="image/x-icon"><link href="/static/favicon.ico" rel="shortcut icon"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="/static/asissta-ui.css" rel="stylesheet"><script src="/static/asissta-prefs.js"></script><script src="/static/asissta-sound.js"></script><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"on-primary-container":"rgb(var(--c-on-primary) / <alpha-value>)","on-surface-variant":"rgb(var(--c-on-surface-variant) / <alpha-value>)","secondary":"rgb(var(--c-secondary) / <alpha-value>)","on-secondary-container":"rgb(var(--c-on-secondary-container) / <alpha-value>)","secondary-container":"rgb(var(--c-secondary-container) / <alpha-value>)","tertiary-fixed-dim":"#67e8f9","background":"rgb(var(--c-surface) / <alpha-value>)","on-error-container":"rgb(var(--c-on-error-container) / <alpha-value>)","on-primary":"rgb(var(--c-on-primary) / <alpha-value>)","outline-variant":"rgb(var(--c-outline-variant) / <alpha-value>)","surface":"rgb(var(--c-surface) / <alpha-value>)","surface-tint":"rgb(var(--c-primary) / <alpha-value>)","on-primary-fixed":"rgb(var(--c-on-primary-fixed) / <alpha-value>)","tertiary":"rgb(var(--c-tertiary) / <alpha-value>)","on-secondary-fixed-variant":"rgb(var(--c-on-secondary-container) / <alpha-value>)","surface-bright":"rgb(var(--c-surface) / <alpha-value>)","surface-container-low":"rgb(var(--c-surface-low) / <alpha-value>)","surface-container-high":"rgb(var(--c-surface-high) / <alpha-value>)","on-secondary":"#ffffff","tertiary-container":"rgb(var(--c-tertiary-container) / <alpha-value>)","tertiary-fixed":"rgb(var(--c-tertiary-fixed) / <alpha-value>)","on-tertiary":"#ffffff","primary-fixed":"rgb(var(--c-primary-fixed) / <alpha-value>)","on-error":"#ffffff","inverse-primary":"rgb(var(--c-inverse-primary) / <alpha-value>)","inverse-on-surface":"rgb(var(--c-inverse-on-surface) / <alpha-value>)","inverse-surface":"rgb(var(--c-inverse-surface) / <alpha-value>)","error-container":"rgb(var(--c-error-container) / <alpha-value>)","secondary-fixed":"rgb(var(--c-secondary-container) / <alpha-value>)","error":"rgb(var(--c-error) / <alpha-value>)","primary-fixed-dim":"rgb(var(--c-primary-fixed-dim) / <alpha-value>)","primary-container":"rgb(var(--c-primary-container) / <alpha-value>)","on-tertiary-fixed-variant":"rgb(var(--c-on-tertiary-fixed-variant) / <alpha-value>)","surface-container-lowest":"rgb(var(--c-surface-lowest) / <alpha-value>)","on-surface":"rgb(var(--c-on-surface) / <alpha-value>)","on-secondary-fixed":"rgb(var(--c-on-surface) / <alpha-value>)","primary":"rgb(var(--c-primary) / <alpha-value>)","on-primary-fixed-variant":"rgb(var(--c-on-primary-fixed-variant) / <alpha-value>)","on-tertiary-container":"#ffffff","outline":"rgb(var(--c-outline) / <alpha-value>)","surface-container":"rgb(var(--c-surface-mid) / <alpha-value>)","on-tertiary-fixed":"rgb(var(--c-on-tertiary-fixed) / <alpha-value>)","on-background":"rgb(var(--c-on-surface) / <alpha-value>)","surface-variant":"rgb(var(--c-surface-high) / <alpha-value>)","secondary-fixed-dim":"rgb(var(--c-outline-variant) / <alpha-value>)","surface-container-highest":"rgb(var(--c-surface-high) / <alpha-value>)","surface-dim":"rgb(var(--c-surface-high) / <alpha-value>)"},"borderRadius":{"DEFAULT":"0.375rem","lg":"0.625rem","xl":"1rem","2xl":"1.25rem","full":"9999px"},"spacing":{"space-sm":"0.5rem","space-lg":"1.5rem","margin":"1.5rem","space-xs":"0.25rem","space-md":"1rem","gutter":"1rem","space-xl":"2rem"},"fontFamily":{"headline-md":["Plus Jakarta Sans","Inter","sans-serif"],"headline-lg":["Plus Jakarta Sans","Inter","sans-serif"],"body-md":["Inter","sans-serif"],"headline-lg-mobile":["Plus Jakarta Sans","Inter","sans-serif"],"title-md":["Inter","sans-serif"],"body-sm":["Inter","sans-serif"],"body-lg":["Inter","sans-serif"],"label-sm":["Inter","sans-serif"],"label-md":["Inter","sans-serif"],"headline-sm":["Plus Jakarta Sans","Inter","sans-serif"],"label-lg":["Inter","sans-serif"]},"fontSize":{"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"700"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"headline-lg-mobile":["26px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"700"}],"title-md":["16px",{"lineHeight":"24px","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"17px","fontWeight":"400"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.02em","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","fontWeight":"500"}],"headline-sm":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"700"}],"label-lg":["14px",{"lineHeight":"20px","fontWeight":"600"}]}}}}</script></head><body class="bg-surface font-body-md text-body-md text-on-surface" data-auth="true"><div class="fixed inset-0 z-[55] hidden bg-black/50 backdrop-blur-[1px] transition-opacity" id="gh-nav-backdrop"></div><aside aria-hidden="true" aria-label="Menú principal" class="fixed inset-y-0 left-0 z-[60] w-72 bg-surface-container-lowest border-r border-outline-variant shadow-2xl flex flex-col pt-4 pb-5 -translate-x-full transition-transform duration-200 ease-out" id="gh-nav-drawer"><div class="px-4 pb-4 mb-3 border-b border-outline-variant/70 flex items-center justify-between gap-3"><a class="flex items-center gap-2.5 min-w-0" href="/empleado"><div class="w-9 h-9 rounded-xl bg-surface-container-low border border-outline-variant/70 flex items-center justify-center p-1 shrink-0"><img alt="Logo Asissta" class="w-full h-full object-contain" src="/static/logo-asissta.png"></div><div class="flex flex-col min-w-0"><span class="font-headline-sm text-headline-sm text-on-surface leading-tight">Asissta</span><span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">Operación</span></div></a><button aria-label="Cerrar menú de navegación" class="w-9 h-9 rounded-lg hover:bg-surface-container-low text-on-surface-variant hover:text-on-surface inline-flex items-center justify-center transition-colors cursor-pointer" id="btn-gh-nav-close" type="button"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">close</span></button></div><nav aria-label="Navegación principal" class="flex-1 overflow-y-auto px-3 flex flex-col gap-1"><a aria-current="page" class="asissta-btn-gradient flex items-center min-h-[44px] px-3.5 rounded-xl text-on-primary font-semibold shadow-sm" href="/empleado"><span aria-hidden="true" class="material-symbols-outlined mr-3 text-[20px]">receipt_long</span><span>Pedidos</span></a><button id="btn-nav-menu" type="button" class="flex items-center w-full min-h-[44px] px-3.5 rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label-lg text-label-lg transition-colors cursor-pointer"><span aria-hidden="true" class="material-symbols-outlined mr-3 text-[20px]">restaurant_menu</span><span>Ver Menú</span></button>{% if usuario and usuario.rol == 'ADMINISTRADOR' %}<a class="flex items-center min-h-[44px] px-3.5 rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label-lg text-label-lg transition-colors" href="/dueno?tab=menu"><span aria-hidden="true" class="material-symbols-outlined mr-3 text-[20px]">menu_book</span><span>Gestión del Menú</span></a><a class="flex items-center min-h-[44px] px-3.5 rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label-lg text-label-lg transition-colors" href="/dueno?tab=filtros"><span aria-hidden="true" class="material-symbols-outlined mr-3 text-[20px]">tune</span><span>Filtros de Pedidos</span></a><a class="flex items-center min-h-[44px] px-3.5 rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label-lg text-label-lg transition-colors" href="/dueno?tab=empleados"><span aria-hidden="true" class="material-symbols-outlined mr-3 text-[20px]">badge</span><span>Colaboradores</span></a><a class="flex items-center min-h-[44px] px-3.5 rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label-lg text-label-lg transition-colors" href="/dueno?tab=corte"><span aria-hidden="true" class="material-symbols-outlined mr-3 text-[20px]">point_of_sale</span><span>Corte de Caja</span></a><a class="flex items-center min-h-[44px] px-3.5 rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label-lg text-label-lg transition-colors" href="/dueno?tab=ventas"><span aria-hidden="true" class="material-symbols-outlined mr-3 text-[20px]">receipt_long</span><span>Historial de Ventas</span></a><a class="flex items-center min-h-[44px] px-3.5 rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label-lg text-label-lg transition-colors" href="/dueno?tab=notificaciones"><span aria-hidden="true" class="material-symbols-outlined mr-3 text-[20px]">notifications_active</span><span>Notificaciones</span></a><a class="flex items-center min-h-[44px] px-3.5 rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label-lg text-label-lg transition-colors" href="/dueno?tab=perfil"><span aria-hidden="true" class="material-symbols-outlined mr-3 text-[20px]">account_circle</span><span>Mi Perfil</span></a>{% endif %}</nav><div class="px-3 pt-4 mt-auto border-t border-outline-variant/70"><button class="w-full flex items-center min-h-[44px] px-3.5 rounded-xl text-on-surface-variant hover:bg-error-container hover:text-on-error-container font-label-lg text-label-lg transition-colors cursor-pointer" id="btn-logout" type="button"><span aria-hidden="true" class="material-symbols-outlined mr-3 text-[20px]">logout</span><span>Cerrar sesión</span></button></div></aside><div><header class="asissta-header-glass fixed top-0 left-0 right-0 h-16 border-b border-outline-variant/80 z-40 px-3 sm:px-5 flex items-center justify-between gap-3"><div class="flex items-center gap-2.5 min-w-0"><button aria-controls="gh-nav-drawer" aria-expanded="false" aria-label="Abrir menú de navegación" class="w-10 h-10 rounded-xl bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/80 text-on-surface inline-flex items-center justify-center transition-colors cursor-pointer shrink-0" id="btn-gh-nav-open" type="button"><span aria-hidden="true" class="material-symbols-outlined text-[22px]">menu</span></button><a class="flex items-center gap-2.5 min-w-0" href="/empleado" title="Ir a Pedidos"><div class="w-9 h-9 rounded-xl bg-surface-container-low border border-outline-variant/70 flex items-center justify-center p-1 shrink-0"><img alt="Logo Asissta" class="w-full h-full object-contain" src="/static/logo-asissta.png"></div><span class="font-title-md text-title-md font-bold text-on-surface truncate">Pedidos</span></a></div><div class="flex items-center gap-2 shrink-0"><div class="hidden sm:flex min-h-[40px] px-3 rounded-xl bg-surface-container-low border border-outline-variant/70 text-on-surface-variant items-center justify-center gap-1.5"><span aria-hidden="true" class="material-symbols-outlined text-[18px] text-primary">calendar_today</span><span class="font-label-md text-label-md whitespace-nowrap" id="current-date-label">Hoy</span></div><div class="relative" id="gh-user-menu-wrap"><button aria-controls="gh-user-menu-dropdown" aria-expanded="false" aria-haspopup="menu" aria-label="Menú de cuenta" class="w-10 h-10 rounded-full bg-primary-fixed text-on-primary-fixed border border-outline-variant/80 hover:ring-2 hover:ring-primary/40 flex items-center justify-center overflow-hidden transition-all cursor-pointer shrink-0" id="btn-gh-user-menu" type="button"><img alt="Logo del restaurante" class="w-full h-full object-cover hidden" id="emp-header-logo" src=""><span class="material-symbols-outlined text-[20px] text-primary" id="emp-header-icon">badge</span></button><div aria-labelledby="btn-gh-user-menu" class="hidden absolute right-0 top-full mt-2 w-60 rounded-2xl bg-surface-container-lowest border border-outline-variant shadow-2xl p-2 z-50 flex-col gap-1" id="gh-user-menu-dropdown" role="menu"><div class="px-3 py-2 border-b border-outline-variant/70 mb-1"><p class="font-label-lg text-label-lg text-on-surface truncate">{{ usuario.nombre if usuario else 'Colaborador' }}</p><p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">{{ 'Administrador' if usuario and usuario.rol == 'ADMINISTRADOR' else 'Colaborador' }}</p></div>{% if usuario and usuario.rol == 'ADMINISTRADOR' %}<a class="w-full min-h-[40px] px-3 rounded-xl hover:bg-surface-container-low text-on-surface font-label-md text-label-md flex items-center gap-2.5 text-left transition-colors" href="/dueno?tab=perfil" role="menuitem"><span aria-hidden="true" class="material-symbols-outlined text-[18px] text-primary">account_circle</span><span>Mi Perfil</span></a>{% endif %}<button class="w-full min-h-[40px] px-3 rounded-xl hover:bg-surface-container-low text-on-surface font-label-md text-label-md flex items-center gap-2.5 text-left transition-colors cursor-pointer" id="btn-user-menu-tema" role="menuitem" type="button"><span aria-hidden="true" class="material-symbols-outlined text-[18px] text-primary">palette</span><span>Tema</span></button><button class="w-full min-h-[40px] px-3 rounded-xl hover:bg-surface-container-low text-on-surface font-label-md text-label-md flex items-center gap-2.5 text-left transition-colors cursor-pointer" id="btn-user-menu-accesibilidad" role="menuitem" type="button"><span aria-hidden="true" class="material-symbols-outlined text-[18px] text-primary">accessibility_new</span><span>Accesibilidad</span></button><div class="my-1 border-t border-outline-variant/70"></div><button class="w-full min-h-[40px] px-3 rounded-xl hover:bg-error-container text-on-surface-variant hover:text-on-error-container font-label-md text-label-md flex items-center gap-2.5 text-left transition-colors cursor-pointer" id="btn-logout-dropdown" role="menuitem" type="button"><span aria-hidden="true" class="material-symbols-outlined text-[18px]">logout</span><span>Cerrar sesión</span></button></div></div></div></header><main class="w-full max-w-[1440px] mx-auto pt-20 pb-24 md:pb-8 px-4 md:px-6 lg:px-8 bg-surface"><div class="flex flex-col w-full gap-5">
+<!-- Encabezado compacto de Pedidos -->
+<section class="asissta-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate">Bienvenido, {{ usuario.nombre if usuario else 'Colaborador' }}</h2>
+<span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm uppercase tracking-wider shrink-0">{{ 'Administrador' if usuario and usuario.rol == 'ADMINISTRADOR' else 'Colaborador' }}</span>
+</div>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80 font-label-sm text-label-sm w-fit">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+Asistente de voz activo · En tiempo real
+</span>
+</section>
+<!-- Encabezado de Pedidos -->
+<div class="flex items-center justify-between gap-3 flex-wrap">
+<div class="inline-flex items-center gap-2">
+<div class="w-9 h-9 rounded-xl bg-primary-fixed text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Pedidos</h3>
+<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200 font-label-sm text-label-sm tabular-nums" id="badge-pendientes-count">0</span>
+</div>
+<button class="asissta-btn-gradient min-h-[46px] px-5 rounded-xl text-on-primary font-label-lg text-label-lg inline-flex items-center gap-1.5 shadow-sm cursor-pointer" id="btn-nuevo-pedido" type="button">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span>Nuevo pedido</span>
+</button>
+</div>
+<!-- SECCIÓN: PEDIDOS -->
+<section class="flex flex-col gap-4" id="section-pedidos">
+<!-- Barra de filtros -->
+<div class="asissta-card rounded-2xl p-3 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3" id="filters-bar">
+<div class="flex items-center gap-2 flex-wrap" id="main-order-filters">
+<button class="order-filter-btn min-h-[42px] px-3.5 rounded-full font-label-md sm:font-label-lg text-[13px] sm:text-[14px] shrink-0 transition-all bg-primary text-on-primary shadow-sm cursor-pointer" data-order-filter="todos" type="button">Todos (<span id="count-todos">0</span>)</button>
+<button class="order-filter-btn min-h-[42px] px-3.5 rounded-full hover:bg-surface-container-high font-label-md sm:font-label-lg text-[13px] sm:text-[14px] shrink-0 transition-all bg-surface-container-low text-on-surface-variant cursor-pointer" data-order-filter="pendiente" type="button">Pendientes (<span id="count-pendientes">0</span>)</button>
+<button class="order-filter-btn min-h-[42px] px-3.5 rounded-full hover:bg-surface-container-high font-label-md sm:font-label-lg text-[13px] sm:text-[14px] shrink-0 transition-all bg-surface-container-low text-on-surface-variant cursor-pointer" data-order-filter="tomado" type="button">Tomados (<span id="count-tomados">0</span>)</button>
+<button class="order-filter-btn min-h-[42px] px-3.5 rounded-full hover:bg-surface-container-high font-label-md sm:font-label-lg text-[13px] sm:text-[14px] shrink-0 transition-all bg-surface-container-low text-on-surface-variant cursor-pointer" data-order-filter="terminado" type="button">Terminados (<span id="count-terminados">0</span>)</button>
+<button class="order-filter-btn min-h-[42px] px-3.5 rounded-full hover:bg-surface-container-high font-label-md sm:font-label-lg text-[13px] sm:text-[14px] shrink-0 transition-all bg-surface-container-low text-on-surface-variant cursor-pointer" data-order-filter="cancelado" type="button">Cancelados (<span id="count-cancelados">0</span>)</button>
+<div class="relative inline-block" id="restaurante-dropdown-wrap">
+<button class="order-filter-btn min-h-[42px] px-3.5 rounded-full hover:bg-surface-container-high font-label-md sm:font-label-lg text-[13px] sm:text-[14px] shrink-0 transition-all bg-surface-container-low text-on-surface-variant inline-flex items-center gap-1 cursor-pointer" data-order-filter="restaurante" type="button"><span id="restaurante-btn-label">Restaurante</span><span class="material-symbols-outlined text-[18px] transition-transform" id="restaurante-chevron">expand_more</span></button>
+<!-- Subcategorías desplegables en columna bajo el botón Restaurante -->
+<div class="hidden flex-col gap-1 absolute left-0 right-0 w-full top-full mt-2 z-30 bg-surface-container-lowest rounded-xl shadow-lg border border-outline-variant p-1" id="restaurante-subfilters">
+<button class="restaurant-sub-btn w-full min-h-[40px] px-2.5 rounded-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high font-label-md text-[12px] text-left inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer" data-restaurant-sub="PARA_LLEVAR" type="button"><span class="material-symbols-outlined text-[16px] shrink-0">shopping_bag</span><span>Para llevar</span></button>
+<button class="restaurant-sub-btn w-full min-h-[40px] px-2.5 rounded-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high font-label-md text-[12px] text-left inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer" data-restaurant-sub="COMER_AQUI" type="button"><span class="material-symbols-outlined text-[16px] shrink-0">restaurant</span><span>Comer aquí</span></button>
+</div>
+</div>
+<button class="order-filter-btn min-h-[42px] px-3.5 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high font-label-md sm:font-label-lg text-[13px] sm:text-[14px] shrink-0 transition-all cursor-pointer" data-order-filter="domicilio" type="button">Domicilio</button>
+</div>
+</div>
+<!-- Grid responsive de tarjetas de pedidos -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-space-md" id="orders-grid"></div>
+</section>
+</div>
+<!-- Modal Agregar / Modificar Pedido -->
+<div aria-labelledby="order-modal-title" aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center bg-on-surface/40 backdrop-blur-sm p-space-md" id="order-form-modal" role="dialog">
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/80 shadow-2xl max-w-xl w-full max-h-[92dvh] flex flex-col overflow-hidden asissta-animate-in">
+<div class="p-space-md md:p-space-lg border-b border-outline-variant flex items-center justify-between gap-space-md shrink-0">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]" id="order-modal-icon">add_shopping_cart</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface" id="order-modal-title">Nuevo pedido</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Captura o modifica los datos y platillos del pedido</p>
+</div>
+</div>
+<button class="w-10 h-10 rounded-lg hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer" id="btn-close-order-modal" type="button">
+<span class="material-symbols-outlined text-[22px]">close</span>
+</button>
+</div>
+<form class="flex-1 overflow-y-auto p-space-md md:p-space-lg flex flex-col gap-space-md" id="order-form">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface" for="ord-customer">Nombre del cliente</label>
+<input class="min-h-[44px] w-full px-space-md rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container" id="ord-customer" placeholder="Ej. Juan Pérez" required="" type="text">
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface" for="ord-phone">Teléfono (opcional)</label>
+<input class="min-h-[44px] w-full px-space-md rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container" id="ord-phone" placeholder="Ej. +52 55 1234 5678" type="text">
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-sm">
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface" for="ord-type">Tipo de entrega</label>
+<select class="min-h-[44px] w-full px-space-sm rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none" id="ord-type">
+<option value="RESTAURANTE">Restaurante</option>
+<option value="DOMICILIO">Domicilio</option>
+</select>
+</div>
+<div class="flex flex-col gap-1" id="ord-mode-wrap">
+<label class="font-label-md text-label-md text-on-surface" for="ord-mode">En restaurante</label>
+<select class="min-h-[44px] w-full px-space-sm rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none" id="ord-mode">
+<option value="COMER_AQUI">Comer aquí</option>
+<option value="PARA_LLEVAR">Para llevar</option>
+</select>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface" for="ord-status">Estado</label>
+<select class="min-h-[44px] w-full px-space-sm rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none" id="ord-status">
+<option value="PENDIENTE">PENDIENTE</option>
+<option value="TOMADO">TOMADO</option>
+<option value="TERMINADO">TERMINADO</option>
+<option value="CANCELADO">CANCELADO</option>
+</select>
+</div>
+</div>
+<div class="hidden flex-col gap-space-sm p-space-sm rounded-lg bg-surface-container-low" id="ord-delivery-fields">
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface" for="ord-address">Dirección de entrega</label>
+<input class="min-h-[44px] w-full px-space-md rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none" id="ord-address" placeholder="Calle, número y colonia" type="text">
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface" for="ord-references">Referencias (opcional)</label>
+<input class="min-h-[44px] w-full px-space-md rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none" id="ord-references" placeholder="Color de casa, entre calles..." type="text">
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
+<input class="min-h-[44px] w-full px-space-md rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none" id="ord-city" placeholder="Ciudad (opcional)" type="text">
+<input class="min-h-[44px] w-full px-space-md rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none" id="ord-zip" placeholder="Código postal (opcional)" type="text">
+</div>
+</div>
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between gap-2 flex-wrap">
+<span class="font-label-lg text-label-lg text-on-surface">Productos del pedido</span>
+<button class="min-h-[36px] px-3 rounded-lg bg-secondary-container text-on-secondary-container hover:bg-surface-container-high font-label-md text-label-md inline-flex items-center gap-1 transition-colors cursor-pointer" id="btn-add-order-item" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Agregar producto</span>
+</button>
+</div>
+<div class="flex flex-col gap-1.5 rounded-lg bg-surface-container-low/70 p-2.5" id="ord-cat-filter-wrap">
+<div class="flex items-center gap-1.5 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[15px] text-primary">category</span>
+<span>Filtrar productos por categoría:</span>
+</div>
+<div class="flex items-center gap-1.5 flex-wrap" id="ord-cat-filter-pills"></div>
+</div>
+<div class="flex flex-col gap-space-xs" id="order-items-container"></div>
+<div class="flex items-center justify-between pt-space-sm border-t border-outline-variant/50">
+<span class="font-label-lg text-label-lg text-on-surface-variant">Total estimado</span>
+<span class="font-headline-sm text-headline-sm text-primary tabular-nums" id="ord-total-preview">$0.00 MXN</span>
+</div>
+</div>
+<p class="hidden font-body-sm text-body-sm text-error" id="ord-form-error"></p>
+<div class="flex items-center justify-end gap-space-sm pt-space-xs">
+<button class="min-h-[44px] px-space-md rounded-lg bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg transition-colors cursor-pointer" id="btn-cancel-order-modal" type="button">Cancelar</button>
+<button class="min-h-[44px] px-space-lg rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg inline-flex items-center gap-1.5 shadow-sm transition-colors cursor-pointer" id="btn-save-order" type="submit">
+<span class="material-symbols-outlined text-[20px]">save</span>
+<span id="btn-save-order-text">Crear pedido</span>
+</button>
+</div>
+</form>
+</div>
+</div>
+<!-- Modal de confirmación para eliminar pedido -->
+<div aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center bg-on-surface/40 backdrop-blur-sm p-space-md" id="delete-modal" role="dialog">
+<div class="bg-surface-container-lowest rounded-xl shadow-xl max-w-md w-full p-space-lg flex flex-col gap-space-md">
+<div class="flex items-start gap-space-md">
+<div class="w-10 h-10 rounded-full bg-error-container text-on-error-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">delete_forever</span>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-title-md text-title-md text-on-surface">Eliminar pedido <span id="modal-order-id">#</span></h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Esta acción no se puede deshacer. ¿Estás seguro de que deseas eliminar este pedido de la lista?</p>
+</div>
+</div>
+<div class="flex items-center justify-end gap-space-sm pt-space-sm">
+<button class="min-h-[44px] px-space-md rounded-lg bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg transition-colors" id="btn-cancel-delete" type="button">Cancelar</button>
+<button class="min-h-[44px] px-space-md rounded-lg bg-error-container hover:bg-error text-on-error-container hover:text-on-error font-label-lg text-label-lg transition-colors" id="btn-confirm-delete" type="button">Sí, eliminar</button>
+</div>
+</div>
+</div>
+<!-- Modal Carta y Menú (Solo lectura) -->
+<div id="menu-readonly-modal" role="dialog" aria-modal="true" aria-label="Carta y Menú (Solo lectura)" class="fixed inset-0 z-50 hidden items-center justify-center bg-on-surface/40 backdrop-blur-sm p-space-md"><div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/80 shadow-2xl max-w-2xl w-full max-h-[90dvh] flex flex-col overflow-hidden asissta-animate-in"><div class="p-space-md md:p-space-lg border-b border-outline-variant flex items-center justify-between gap-space-md shrink-0"><div class="flex items-center gap-space-sm"><div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[22px]">restaurant_menu</span></div><div><div class="flex items-center gap-2"><h3 class="font-title-md text-title-md text-on-surface">Carta y Menú</h3><span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">Solo lectura</span></div><p class="font-body-sm text-body-sm text-on-surface-variant">Consulta de platillos, ingredientes y precios en tiempo real</p></div></div><button id="btn-close-menu-modal" type="button" class="w-10 h-10 rounded-lg hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[22px]">close</span></button></div><div id="menu-readonly-content" class="flex-1 overflow-y-auto p-space-md md:p-space-lg flex flex-col gap-space-lg"></div><div class="p-space-md border-t border-outline-variant flex items-center justify-between gap-space-md bg-surface-container-low shrink-0"><span class="font-body-sm text-body-sm text-on-surface-variant">Modo solo lectura: cambios de carta reservados para el rol de Administrador.</span><button id="btn-close-menu-footer" type="button" class="min-h-[44px] px-space-lg rounded-lg bg-surface-container-lowest hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg transition-colors">Cerrar</button></div></div></div>
+<!-- Notificación visual de nuevo pedido entrante -->
+<div aria-live="polite" class="fixed bottom-20 md:bottom-6 right-4 sm:right-6 z-50 hidden items-center gap-3 px-4 py-3 rounded-2xl bg-inverse-surface text-inverse-on-surface shadow-2xl border border-primary/30 max-w-sm asissta-animate-in" id="new-order-toast" role="status">
+<div class="w-10 h-10 rounded-xl bg-primary text-on-primary flex items-center justify-center shrink-0">
+<span aria-hidden="true" class="material-symbols-outlined text-[22px]">notifications_active</span>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<span class="font-label-lg text-label-lg leading-tight" id="new-order-toast-title">Nuevo pedido recibido</span>
+<span class="font-body-sm text-body-sm opacity-90 truncate" id="new-order-toast-desc">Revisa la lista de pedidos</span>
+</div>
+<button aria-label="Silenciar y cerrar notificación" class="w-8 h-8 rounded-lg hover:bg-white/15 inline-flex items-center justify-center shrink-0 cursor-pointer" id="btn-close-new-order-toast" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</main></div>
+<nav class="asissta-bottom-nav md:hidden fixed bottom-0 left-0 right-0 min-h-[64px] border-t border-outline-variant z-50 px-2 pt-1.5 pb-1.5 flex items-center justify-around gap-1"><a aria-current="page" class="asissta-btn-gradient flex-1 flex flex-col items-center justify-center min-h-[48px] rounded-xl text-on-primary font-semibold text-[11px] gap-0.5 shadow-sm" href="/empleado"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">receipt_long</span><span>Pedidos</span></a><button id="btn-nav-menu-mobile" type="button" class="flex-1 flex flex-col items-center justify-center min-h-[48px] rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-medium text-[11px] gap-0.5 transition-colors cursor-pointer"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">restaurant_menu</span><span>Ver Menú</span></button>{% if usuario and usuario.rol == 'ADMINISTRADOR' %}<a class="flex-1 flex flex-col items-center justify-center min-h-[48px] rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-medium text-[11px] gap-0.5 transition-colors" href="/dueno"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">analytics</span><span>Admin</span></a>{% endif %}<button id="btn-logout-mobile" type="button" class="flex-1 flex flex-col items-center justify-center min-h-[48px] rounded-xl text-on-surface-variant hover:bg-error-container hover:text-on-error-container font-medium text-[11px] gap-0.5 transition-colors cursor-pointer"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">logout</span><span>Salir</span></button></nav>
+<script>
+  (function () {
+    let orders = [];
+    let menuProductos = [];
+    let menuCategorias = [];
+    let activeOrderItemCategory = 'TODAS';
+    let editingOrderId = null;
+    let filtrosConfig = {
+      todos: true,
+      pendiente: true,
+      tomado: true,
+      terminado: true,
+      cancelado: true,
+      restaurante: true,
+      domicilio: true,
+      restaurante_para_llevar: true,
+      restaurante_comer_aqui: true
+    };
+
+    let currentOrderFilter = 'todos';
+    let currentRestaurantSub = null; // null | 'PARA_LLEVAR' | 'COMER_AQUI'
+    let restauranteDropdownOpen = false;
+    let orderToDelete = null;
+    const expandedDeliveries = new Set();
+    let ordersInitialized = false;
+    const knownOrderIds = new Set();
+    const localCreatedOrderIds = new Set();
+    let notifConfig = { sonido_activo: true, sonido_tipo: 'campana', volumen: 85, duracion_segundos: 5 };
+    let newOrderToastTimer = null;
+
+    const ordersGrid = document.getElementById('orders-grid');
+    const pendingBadge = document.getElementById('badge-pendientes-count');
+    const restauranteSubfiltersEl = document.getElementById('restaurante-subfilters');
+    const restauranteChevronEl = document.getElementById('restaurante-chevron');
+    const deleteModal = document.getElementById('delete-modal');
+    const modalOrderId = document.getElementById('modal-order-id');
+    const menuModal = document.getElementById('menu-readonly-modal');
+    const menuContent = document.getElementById('menu-readonly-content');
+    const dateLabel = document.getElementById('current-date-label');
+
+    try {
+      const now = new Date();
+      dateLabel.textContent = 'Hoy, ' + now.toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' });
+    } catch (e) {}
+
+    // Menú lateral estilo GitHub (izquierda) y menú de cuenta (derecha)
+    const ghNavDrawer = document.getElementById('gh-nav-drawer');
+    const ghNavBackdrop = document.getElementById('gh-nav-backdrop');
+    const btnGhNavOpen = document.getElementById('btn-gh-nav-open');
+    const btnGhNavClose = document.getElementById('btn-gh-nav-close');
+    const btnGhUserMenu = document.getElementById('btn-gh-user-menu');
+    const ghUserDropdown = document.getElementById('gh-user-menu-dropdown');
+
+    function setGhNavOpen(open) {
+      if (!ghNavDrawer || !ghNavBackdrop) return;
+      ghNavDrawer.classList.toggle('-translate-x-full', !open);
+      ghNavDrawer.classList.toggle('translate-x-0', open);
+      ghNavDrawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+      ghNavBackdrop.classList.toggle('hidden', !open);
+      if (btnGhNavOpen) btnGhNavOpen.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open && btnGhNavClose) btnGhNavClose.focus();
+      if (!open && btnGhNavOpen) btnGhNavOpen.focus();
+    }
+
+    function setGhUserMenuOpen(open) {
+      if (!ghUserDropdown || !btnGhUserMenu) return;
+      ghUserDropdown.classList.toggle('hidden', !open);
+      ghUserDropdown.classList.toggle('flex', open);
+      btnGhUserMenu.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    if (btnGhNavOpen) btnGhNavOpen.addEventListener('click', () => {
+      setGhUserMenuOpen(false);
+      setGhNavOpen(true);
+    });
+    if (btnGhNavClose) btnGhNavClose.addEventListener('click', () => setGhNavOpen(false));
+    if (ghNavBackdrop) ghNavBackdrop.addEventListener('click', () => setGhNavOpen(false));
+
+    if (btnGhUserMenu) {
+      btnGhUserMenu.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = btnGhUserMenu.getAttribute('aria-expanded') === 'true';
+        setGhUserMenuOpen(!isOpen);
+      });
+    }
+
+    const btnUserMenuTema = document.getElementById('btn-user-menu-tema');
+    if (btnUserMenuTema) btnUserMenuTema.addEventListener('click', () => setGhUserMenuOpen(false));
+    const btnUserMenuA11y = document.getElementById('btn-user-menu-accesibilidad');
+    if (btnUserMenuA11y) btnUserMenuA11y.addEventListener('click', () => setGhUserMenuOpen(false));
+
+    document.addEventListener('click', (e) => {
+      if (ghUserDropdown && !ghUserDropdown.classList.contains('hidden')) {
+        if (!ghUserDropdown.contains(e.target) && btnGhUserMenu && !btnGhUserMenu.contains(e.target)) {
+          setGhUserMenuOpen(false);
+        }
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (ghNavDrawer && !ghNavDrawer.classList.contains('-translate-x-full')) setGhNavOpen(false);
+      if (ghUserDropdown && !ghUserDropdown.classList.contains('hidden')) setGhUserMenuOpen(false);
+    });
+
+    function formatMXN(amount) {
+      return '$' + Number(amount || 0).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' MXN';
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str == null ? '' : String(str);
+      return div.innerHTML;
+    }
+
+    function aplicarEstilosFiltros() {
+      const ordenFiltros = ['todos', 'pendiente', 'tomado', 'terminado', 'cancelado', 'restaurante', 'domicilio'];
+      const visibles = [];
+
+      ordenFiltros.forEach(key => {
+        const btn = document.querySelector(`.order-filter-btn[data-order-filter="${key}"]`);
+        if (!btn) return;
+        const activo = filtrosConfig[key] !== false;
+        btn.classList.toggle('hidden', !activo);
+        if (activo) visibles.push(key);
+      });
+
+      if (visibles.length > 0 && !visibles.includes(currentOrderFilter)) {
+        currentOrderFilter = visibles[0];
+        currentRestaurantSub = null;
+        restauranteDropdownOpen = false;
+      }
+
+      document.querySelectorAll('.order-filter-btn').forEach(b => {
+        const isCurrent = b.dataset.orderFilter === currentOrderFilter;
+        b.classList.toggle('bg-primary', isCurrent);
+        b.classList.toggle('text-on-primary', isCurrent);
+        b.classList.toggle('bg-surface-container-low', !isCurrent);
+        b.classList.toggle('text-on-surface-variant', !isCurrent);
+      });
+
+      const showParaLlevar = filtrosConfig.restaurante_para_llevar !== false;
+      const showComerAqui = filtrosConfig.restaurante_comer_aqui !== false;
+      const hasAnySub = showParaLlevar || showComerAqui;
+
+      const btnPL = document.querySelector('[data-restaurant-sub="PARA_LLEVAR"]');
+      const btnCA = document.querySelector('[data-restaurant-sub="COMER_AQUI"]');
+      if (btnPL) btnPL.classList.toggle('hidden', !showParaLlevar);
+      if (btnCA) btnCA.classList.toggle('hidden', !showComerAqui);
+
+      if (currentRestaurantSub === 'PARA_LLEVAR' && !showParaLlevar) currentRestaurantSub = null;
+      if (currentRestaurantSub === 'COMER_AQUI' && !showComerAqui) currentRestaurantSub = null;
+
+      if (restauranteChevronEl) {
+        restauranteChevronEl.classList.toggle('hidden', !hasAnySub);
+        restauranteChevronEl.classList.toggle('rotate-180', restauranteDropdownOpen && hasAnySub && currentOrderFilter === 'restaurante');
+      }
+
+      const restLabelEl = document.getElementById('restaurante-btn-label');
+      if (restLabelEl) {
+        if (currentOrderFilter === 'restaurante' && currentRestaurantSub === 'PARA_LLEVAR') {
+          restLabelEl.textContent = 'Restaurante · Para llevar';
+        } else if (currentOrderFilter === 'restaurante' && currentRestaurantSub === 'COMER_AQUI') {
+          restLabelEl.textContent = 'Restaurante · Comer aquí';
+        } else {
+          restLabelEl.textContent = 'Restaurante';
+        }
+      }
+
+      const mostrarSub = restauranteDropdownOpen && hasAnySub && currentOrderFilter === 'restaurante' && filtrosConfig.restaurante !== false;
+      if (restauranteSubfiltersEl) {
+        restauranteSubfiltersEl.classList.toggle('hidden', !mostrarSub);
+        restauranteSubfiltersEl.classList.toggle('flex', mostrarSub);
+      }
+
+      document.querySelectorAll('.restaurant-sub-btn').forEach(b => {
+        const isCurrentSub = b.dataset.restaurantSub === currentRestaurantSub;
+        b.classList.toggle('bg-primary', isCurrentSub);
+        b.classList.toggle('text-on-primary', isCurrentSub);
+        b.classList.toggle('bg-surface-container-low', !isCurrentSub);
+        b.classList.toggle('text-on-surface-variant', !isCurrentSub);
+      });
+    }
+
+    function renderOrders() {
+      const pendingCount = orders.filter(o => o.status === 'PENDIENTE').length;
+      const takenCount = orders.filter(o => o.status === 'TOMADO').length;
+      const finishedCount = orders.filter(o => o.status === 'TERMINADO').length;
+      const cancelledCount = orders.filter(o => o.status === 'CANCELADO').length;
+      pendingBadge.textContent = pendingCount;
+      const countTodosEl = document.getElementById('count-todos');
+      const countPendEl = document.getElementById('count-pendientes');
+      const countTomEl = document.getElementById('count-tomados');
+      const countTermEl = document.getElementById('count-terminados');
+      const countCancEl = document.getElementById('count-cancelados');
+      if (countTodosEl) countTodosEl.textContent = orders.length;
+      if (countPendEl) countPendEl.textContent = pendingCount;
+      if (countTomEl) countTomEl.textContent = takenCount;
+      if (countTermEl) countTermEl.textContent = finishedCount;
+      if (countCancEl) countCancEl.textContent = cancelledCount;
+
+      const filtered = orders.filter(o => {
+        if (currentOrderFilter === 'todos') return true;
+        if (currentOrderFilter === 'pendiente') return o.status === 'PENDIENTE';
+        if (currentOrderFilter === 'tomado') return o.status === 'TOMADO';
+        if (currentOrderFilter === 'terminado') return o.status === 'TERMINADO';
+        if (currentOrderFilter === 'cancelado') return o.status === 'CANCELADO';
+        if (currentOrderFilter === 'restaurante') {
+          if (o.type !== 'RESTAURANTE') return false;
+          if (currentRestaurantSub) return o.restaurant_mode === currentRestaurantSub;
+          return true;
+        }
+        if (currentOrderFilter === 'domicilio') return o.type === 'DOMICILIO';
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        ordersGrid.innerHTML = '<div class="col-span-full bg-surface-container-lowest rounded-xl p-space-xl text-center text-on-surface-variant font-body-md text-body-md">No hay pedidos registrados para este filtro. Cuando el asistente de voz tome un pedido por llamada, aparecerá aquí automáticamente.</div>';
+        return;
+      }
+
+      ordersGrid.innerHTML = filtered.map(order => {
+        const statusUpper = (order.status || 'PENDIENTE').toUpperCase();
+        const isPending = statusUpper === 'PENDIENTE';
+        const isTaken = statusUpper === 'TOMADO';
+        const isFinished = statusUpper === 'TERMINADO';
+        const isCancelled = statusUpper === 'CANCELADO';
+        const isDelivery = order.type === 'DOMICILIO';
+        const isExpanded = expandedDeliveries.has(order.id);
+
+        let statusBadge = '';
+        let statusBarClass = 'bg-primary-fixed/50 text-on-primary-fixed';
+        let cardAccentClass = 'border-t-4 border-t-primary';
+        if (isPending) {
+          statusBadge = '<span role="status" aria-label="Estado actual: PENDIENTE" class="asissta-status-badge inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-200/80 font-label-sm text-label-sm uppercase"><span class="w-2 h-2 rounded-full bg-amber-500" aria-hidden="true"></span>PENDIENTE</span>';
+          statusBarClass = 'bg-amber-50/90 text-amber-900 border border-amber-200/60';
+          cardAccentClass = 'border-t-4 border-t-amber-500';
+        } else if (isFinished) {
+          statusBadge = '<span role="status" aria-label="Estado actual: TERMINADO" class="asissta-status-badge inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200/80 font-label-sm text-label-sm uppercase"><span class="w-2 h-2 rounded-full bg-emerald-600" aria-hidden="true"></span>TERMINADO</span>';
+          statusBarClass = 'bg-emerald-50/90 text-emerald-900 border border-emerald-200/60';
+          cardAccentClass = 'border-t-4 border-t-emerald-500';
+        } else if (isCancelled) {
+          statusBadge = '<span role="status" aria-label="Estado actual: CANCELADO" class="asissta-status-badge inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container text-on-error-container border border-error/20 font-label-sm text-label-sm uppercase"><span class="w-2 h-2 rounded-full bg-error" aria-hidden="true"></span>CANCELADO</span>';
+          statusBarClass = 'bg-error-container/50 text-on-error-container border border-error/20';
+          cardAccentClass = 'border-t-4 border-t-error opacity-85';
+        } else {
+          statusBadge = `<span role="status" aria-label="Estado actual: ${escapeHtml(statusUpper)}" class="asissta-status-badge inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant border border-primary/20 font-label-sm text-label-sm uppercase"><span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>${escapeHtml(statusUpper)}</span>`;
+          statusBarClass = 'bg-primary-fixed/50 text-on-primary-fixed border border-primary/15';
+          cardAccentClass = 'border-t-4 border-t-primary';
+        }
+
+        const modifiedBadge = order.modified_at
+          ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm" title="Pedido modificado o actualizado"><span class="material-symbols-outlined text-[13px]">sync</span>Actualizado ${escapeHtml(order.modified_at)}</span>`
+          : '';
+
+        const typeBadge = isDelivery
+          ? '<span class="px-space-sm py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm uppercase">DOMICILIO</span>'
+          : '<span class="px-space-sm py-1 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm uppercase">RESTAURANTE</span>';
+
+        let subModeChip = '';
+        if (!isDelivery && order.restaurant_mode) {
+          const modeLabel = order.restaurant_mode === 'PARA_LLEVAR' ? 'Para llevar' : 'Comer aquí';
+          const modeIcon = order.restaurant_mode === 'PARA_LLEVAR' ? 'shopping_bag' : 'restaurant';
+          subModeChip = `
+            <div class="inline-flex items-center gap-1.5 px-space-sm py-1 rounded-lg bg-secondary-container text-on-secondary-container font-label-md text-label-md w-fit">
+              <span class="material-symbols-outlined text-[16px]">${modeIcon}</span>
+              <span>${modeLabel}</span>
+            </div>
+          `;
+        }
+
+        const itemsHtml = (order.items && order.items.length > 0)
+          ? order.items.map(item => `
+            <div class="flex items-center justify-between gap-space-sm py-1 font-body-sm text-body-sm">
+              <span class="text-on-surface truncate">${item.qty}x ${escapeHtml(item.name)}</span>
+              <span class="text-on-surface-variant tabular-nums shrink-0">${formatMXN(item.price)}</span>
+            </div>
+          `).join('')
+          : '<div class="py-1 font-body-sm text-body-sm text-on-surface-variant">Sin desglose de platillos</div>';
+
+        let contextBlock = subModeChip;
+        if (isDelivery && order.delivery) {
+          contextBlock = `
+            <div class="bg-surface-container-low rounded-lg p-space-sm flex flex-col gap-1">
+              <button type="button" data-toggle-delivery="${escapeHtml(order.id)}" class="min-h-[44px] w-full flex items-center justify-between text-left font-label-md text-label-md text-on-surface">
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[18px] text-primary">location_on</span>
+                  <span class="truncate">${escapeHtml(order.delivery.address)}</span>
+                </span>
+                <span class="material-symbols-outlined text-[20px] text-on-surface-variant transition-transform ${isExpanded ? 'rotate-180' : ''}">expand_more</span>
+              </button>
+              <div class="${isExpanded ? 'flex' : 'hidden'} flex-col gap-1 pt-1 text-on-surface-variant font-body-sm text-body-sm">
+                <p><strong class="text-on-surface">Referencias:</strong> ${escapeHtml(order.delivery.references)}</p>
+                <p><strong class="text-on-surface">Ciudad:</strong> ${escapeHtml(order.delivery.city)} &middot; <strong class="text-on-surface">CP:</strong> ${escapeHtml(order.delivery.zip)}</p>
+              </div>
+            </div>
+          `;
+        }
+
+        let primaryAction = '';
+        if (isPending) {
+          primaryAction = `
+            <button type="button" data-set-status="TOMADO" data-order-id="${escapeHtml(order.id)}" aria-label="Marcar pedido #${escapeHtml(order.id)} como tomado" class="min-h-[44px] flex-1 px-space-sm rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+              <span>Tomado</span>
+            </button>
+            <button type="button" data-set-status="TERMINADO" data-order-id="${escapeHtml(order.id)}" aria-label="Marcar pedido #${escapeHtml(order.id)} como terminado" class="min-h-[44px] px-space-sm rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-label-lg text-label-lg inline-flex items-center justify-center gap-1 transition-colors cursor-pointer">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">task_alt</span>
+              <span>Terminado</span>
+            </button>
+          `;
+        } else if (isTaken) {
+          primaryAction = `
+            <button type="button" data-set-status="TERMINADO" data-order-id="${escapeHtml(order.id)}" aria-label="Marcar pedido #${escapeHtml(order.id)} como terminado" class="min-h-[44px] flex-1 px-space-md rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-label-lg text-label-lg inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">task_alt</span>
+              <span>Marcar como terminado</span>
+            </button>
+          `;
+        } else if (isCancelled) {
+          primaryAction = `
+            <div role="status" aria-label="Pedido #${escapeHtml(order.id)} cancelado" class="min-h-[44px] flex-1 px-space-md rounded-lg bg-error-container text-on-error-container font-label-lg text-label-lg inline-flex items-center justify-center gap-1.5">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">cancel</span>
+              <span>Pedido cancelado</span>
+            </div>
+          `;
+        } else {
+          primaryAction = `
+            <div role="status" aria-label="Pedido #${escapeHtml(order.id)} terminado" class="min-h-[44px] flex-1 px-space-md rounded-lg bg-emerald-100 text-emerald-800 font-label-lg text-label-lg inline-flex items-center justify-center gap-1.5">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified</span>
+              <span>Pedido terminado</span>
+            </div>
+          `;
+        }
+
+        return `
+          <article class="asissta-card asissta-card-hover rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4 ${cardAccentClass}">
+            <div class="flex flex-col gap-space-sm">
+              <div class="flex items-center justify-between gap-space-sm flex-wrap">
+                <div class="flex items-center gap-space-sm flex-wrap">
+                  <span class="font-title-md text-title-md text-on-surface">#${escapeHtml(order.id)}</span>
+                  <span class="font-body-sm text-body-sm text-on-surface-variant tabular-nums">${escapeHtml(order.time)}</span>
+                  ${modifiedBadge}
+                </div>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  ${typeBadge}
+                  ${statusBadge}
+                </div>
+              </div>
+
+              <div class="asissta-status-bar flex items-center justify-between gap-space-sm px-space-sm py-1.5 rounded-lg ${statusBarClass} font-label-md text-label-md">
+                <label for="order-status-${escapeHtml(order.id)}" class="font-label-md text-label-md cursor-pointer">Estado del pedido</label>
+                <select id="order-status-${escapeHtml(order.id)}" aria-label="Estado del pedido #${escapeHtml(order.id)} de ${escapeHtml(order.customer)}, actual: ${escapeHtml(statusUpper)}" data-status-select="${escapeHtml(order.id)}" class="asissta-status-select min-h-[44px] px-2.5 py-1 rounded-lg bg-surface-container-lowest text-on-surface font-label-md text-label-md font-semibold uppercase border border-outline-variant/80 cursor-pointer">
+                  <option value="PENDIENTE" ${isPending ? 'selected' : ''}>PENDIENTE</option>
+                  <option value="TOMADO" ${isTaken ? 'selected' : ''}>TOMADO</option>
+                  <option value="TERMINADO" ${isFinished ? 'selected' : ''}>TERMINADO</option>
+                  <option value="CANCELADO" ${isCancelled ? 'selected' : ''}>CANCELADO</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col">
+                <span class="font-label-lg text-label-lg text-on-surface">${escapeHtml(order.customer)}</span>
+                <span class="inline-flex items-center gap-1 font-body-sm text-body-sm text-on-surface-variant">
+                  <span class="material-symbols-outlined text-[16px]">call</span>
+                  <span class="tabular-nums">${escapeHtml(order.phone)}</span>
+                </span>
+              </div>
+
+              ${contextBlock}
+
+              <div class="bg-surface-container-low rounded-lg p-space-sm flex flex-col">
+                ${itemsHtml}
+                <div class="flex items-center justify-between pt-space-sm mt-1">
+                  <span class="font-label-md text-label-md text-on-surface-variant">Total</span>
+                  <span class="font-title-md text-title-md text-on-surface tabular-nums">${formatMXN(order.total)}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-space-sm pt-1 flex-wrap">
+              ${primaryAction}
+              <button type="button" data-edit-order="${escapeHtml(order.id)}" class="min-h-[44px] px-space-md rounded-lg bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg inline-flex items-center gap-1 transition-colors cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]">edit</span>
+                <span>Editar</span>
+              </button>
+              <button type="button" data-delete-order="${escapeHtml(order.id)}" class="min-h-[44px] px-space-md rounded-lg bg-surface-container-low hover:bg-error-container text-on-surface-variant hover:text-on-error-container font-label-lg text-label-lg transition-colors cursor-pointer">
+                Eliminar
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function aplicarLogoHeader(logoData) {
+      const img = document.getElementById('emp-header-logo');
+      const icon = document.getElementById('emp-header-icon');
+      if (!img || !icon || !logoData) return;
+      const url = logoData.logo_url || '';
+      const tieneLogo = Boolean(url);
+      if (tieneLogo) {
+        if (img.getAttribute('src') !== url) img.src = url;
+        const posX = typeof logoData.logo_pos_x === 'number' ? logoData.logo_pos_x : 50;
+        const posY = typeof logoData.logo_pos_y === 'number' ? logoData.logo_pos_y : 50;
+        const zoom = typeof logoData.logo_zoom === 'number' ? logoData.logo_zoom : 100;
+        const posStr = `${posX}% ${posY}%`;
+        img.style.objectPosition = posStr;
+        img.style.transformOrigin = posStr;
+        img.style.transform = `scale(${(zoom / 100).toFixed(2)})`;
+      } else {
+        img.removeAttribute('src');
+      }
+      img.classList.toggle('hidden', !tieneLogo);
+      icon.classList.toggle('hidden', tieneLogo);
+    }
+
+    const btnCloseNewOrderToast = document.getElementById('btn-close-new-order-toast');
+    if (btnCloseNewOrderToast) {
+      btnCloseNewOrderToast.addEventListener('click', () => {
+        const toastEl = document.getElementById('new-order-toast');
+        if (toastEl) {
+          toastEl.classList.add('hidden');
+          toastEl.classList.remove('flex');
+        }
+        clearTimeout(newOrderToastTimer);
+        if (window.AsisstaSound) window.AsisstaSound.stop();
+      });
+    }
+
+    function notificarNuevosPedidos(nuevos) {
+      if (!nuevos || nuevos.length === 0) return;
+      const durSec = Math.max(1, Math.min(120, Number(notifConfig.duracion_segundos) || 5));
+      const volPct = Math.max(0, Math.min(100, typeof notifConfig.volumen === 'number' ? notifConfig.volumen : 85));
+      if (notifConfig.sonido_activo && window.AsisstaSound) {
+        window.AsisstaSound.play(notifConfig.sonido_tipo || 'campana', {
+          volume: volPct,
+          duration: durSec
+        });
+      }
+      const toastEl = document.getElementById('new-order-toast');
+      const titleEl = document.getElementById('new-order-toast-title');
+      const descEl = document.getElementById('new-order-toast-desc');
+      let msgTitle = nuevos.length === 1 ? `Nuevo pedido #${nuevos[0].id}` : `${nuevos.length} nuevos pedidos recibidos`;
+      let msgDesc = nuevos.length === 1
+        ? `${nuevos[0].customer || 'Cliente'} · ${formatMXN(nuevos[0].total)}`
+        : 'Revisa los pedidos recién llegados';
+      if (titleEl) titleEl.textContent = msgTitle;
+      if (descEl) descEl.textContent = msgDesc;
+      if (toastEl) {
+        toastEl.classList.remove('hidden');
+        toastEl.classList.add('flex');
+        clearTimeout(newOrderToastTimer);
+        newOrderToastTimer = setTimeout(() => {
+          toastEl.classList.add('hidden');
+          toastEl.classList.remove('flex');
+        }, Math.max(durSec, 3) * 1000);
+      }
+      if (window.AsisstaPrefs && window.AsisstaPrefs.announce) {
+        window.AsisstaPrefs.announce(`${msgTitle}. ${msgDesc}`);
+      }
+    }
+
+    async function cargarDatos() {
+      try {
+        const [resPedidos, resFiltros, resProd, resCat, resLogo, resNotif] = await Promise.all([
+          fetch('/api/pedidos'),
+          fetch('/api/config/filtros'),
+          fetch('/api/productos'),
+          fetch('/api/categorias'),
+          fetch('/api/logo'),
+          fetch('/api/config/notificaciones')
+        ]);
+        if (resPedidos.status === 401 || resFiltros.status === 401) {
+          window.location.href = '/login';
+          return;
+        }
+        if (resNotif && resNotif.ok) {
+          const dataN = await resNotif.json();
+          notifConfig = {
+            sonido_activo: Boolean(dataN.sonido_activo),
+            sonido_tipo: dataN.sonido_tipo || 'campana',
+            volumen: typeof dataN.volumen === 'number' ? dataN.volumen : 85,
+            duracion_segundos: typeof dataN.duracion_segundos === 'number' ? dataN.duracion_segundos : 5
+          };
+        }
+        if (resLogo.ok) {
+          const dataLogo = await resLogo.json();
+          aplicarLogoHeader(dataLogo);
+        }
+        if (resCat.ok) {
+          const dataC = await resCat.json();
+          menuCategorias = (dataC.categorias || []).map(c => c.nombre).filter(Boolean);
+        }
+        if (resProd.ok) {
+          const dataPr = await resProd.json();
+          menuProductos = dataPr.productos || [];
+        }
+        if (resFiltros.ok) {
+          const dataF = await resFiltros.json();
+          if (dataF.filtros) {
+            filtrosConfig = Object.assign({}, filtrosConfig, dataF.filtros);
+          }
+          aplicarEstilosFiltros();
+        }
+        if (resPedidos.ok) {
+          const dataP = await resPedidos.json();
+          const incoming = dataP.pedidos || [];
+          if (!ordersInitialized) {
+            incoming.forEach(o => knownOrderIds.add(String(o.id)));
+            ordersInitialized = true;
+          } else {
+            const nuevos = incoming.filter(o => {
+              const sid = String(o.id);
+              return !knownOrderIds.has(sid) && !localCreatedOrderIds.has(sid);
+            });
+            incoming.forEach(o => knownOrderIds.add(String(o.id)));
+            if (nuevos.length > 0) {
+              notificarNuevosPedidos(nuevos);
+            }
+          }
+          orders = incoming;
+          const activeEl = document.activeElement;
+          const editingStatusSelect = activeEl && ordersGrid.contains(activeEl) && activeEl.matches('[data-status-select]');
+          if (!editingStatusSelect) {
+            renderOrders();
+          }
+        }
+      } catch (e) {}
+    }
+
+    async function abrirModalMenu() {
+      menuModal.classList.remove('hidden');
+      menuModal.classList.add('flex');
+      menuContent.innerHTML = '<p class="text-on-surface-variant">Cargando carta actualizada...</p>';
+      try {
+        const res = await fetch('/api/productos');
+        if (!res.ok) throw new Error();
+        const data = await res.json();
+        const lista = data.productos || [];
+        if (lista.length === 0) {
+          menuContent.innerHTML = '<p class="text-on-surface-variant text-center py-6">Aún no hay productos registrados en el menú.</p>';
+          return;
+        }
+        const porCat = {};
+        lista.forEach(p => {
+          const cat = p.categoria || 'Otro';
+          porCat[cat] = porCat[cat] || [];
+          porCat[cat].push(p);
+        });
+        menuContent.innerHTML = Object.keys(porCat).map(cat => `
+          <section class="flex flex-col gap-space-sm">
+            <div class="flex items-center gap-space-xs pb-1 border-b border-outline-variant">
+              <span class="material-symbols-outlined text-primary text-[20px]">restaurant</span>
+              <h4 class="font-headline-sm text-headline-sm text-on-surface">${escapeHtml(cat)}</h4>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
+              ${porCat[cat].map(p => `
+                <div class="bg-surface-container-low rounded-lg p-space-sm flex flex-col justify-between gap-2">
+                  <div class="flex flex-col gap-1">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-label-lg text-label-lg text-on-surface font-bold">${escapeHtml(p.nombre)}</span>
+                      <span class="font-title-md text-title-md text-primary tabular-nums shrink-0">${formatMXN(p.precio)}</span>
+                    </div>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">${escapeHtml(p.descripcion || 'Sin descripción registrada.')}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        `).join('');
+      } catch (e) {
+        menuContent.innerHTML = '<p class="text-error">No se pudo cargar el menú.</p>';
+      }
+    }
+
+    function cerrarModalMenu() {
+      menuModal.classList.add('hidden');
+      menuModal.classList.remove('flex');
+    }
+
+    document.getElementById('btn-nav-menu').addEventListener('click', () => {
+      setGhNavOpen(false);
+      abrirModalMenu();
+    });
+    const btnMenuMobile = document.getElementById('btn-nav-menu-mobile');
+    if (btnMenuMobile) btnMenuMobile.addEventListener('click', abrirModalMenu);
+    document.getElementById('btn-close-menu-modal').addEventListener('click', cerrarModalMenu);
+    document.getElementById('btn-close-menu-footer').addEventListener('click', cerrarModalMenu);
+
+    async function cerrarSesion() {
+      await fetch('/api/auth/logout', { method: 'POST' });
+      window.location.href = '/login';
+    }
+    document.getElementById('btn-logout').addEventListener('click', cerrarSesion);
+    const btnLogoutDropdown = document.getElementById('btn-logout-dropdown');
+    if (btnLogoutDropdown) btnLogoutDropdown.addEventListener('click', cerrarSesion);
+    const btnLogoutMobile = document.getElementById('btn-logout-mobile');
+    if (btnLogoutMobile) btnLogoutMobile.addEventListener('click', cerrarSesion);
+
+    // Order filters
+    document.querySelectorAll('.order-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const chosen = btn.dataset.orderFilter;
+        if (chosen === 'restaurante') {
+          if (currentOrderFilter === 'restaurante') {
+            restauranteDropdownOpen = !restauranteDropdownOpen;
+          } else {
+            currentOrderFilter = 'restaurante';
+            restauranteDropdownOpen = true;
+          }
+          currentRestaurantSub = null;
+        } else {
+          currentOrderFilter = chosen;
+          currentRestaurantSub = null;
+          restauranteDropdownOpen = false;
+        }
+        aplicarEstilosFiltros();
+        renderOrders();
+      });
+    });
+
+    // Subcategorías de Restaurante (Para llevar / Comer aquí)
+    document.querySelectorAll('.restaurant-sub-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const sub = btn.dataset.restaurantSub;
+        currentOrderFilter = 'restaurante';
+        currentRestaurantSub = (currentRestaurantSub === sub) ? null : sub;
+        restauranteDropdownOpen = false;
+        aplicarEstilosFiltros();
+        renderOrders();
+      });
+    });
+
+    // Cerrar el menú desplegable de Restaurante al hacer clic fuera
+    document.addEventListener('click', (e) => {
+      const wrap = document.getElementById('restaurante-dropdown-wrap');
+      if (restauranteDropdownOpen && wrap && !wrap.contains(e.target)) {
+        restauranteDropdownOpen = false;
+        aplicarEstilosFiltros();
+      }
+    });
+
+    // Cambio directo de estado mediante el selector dentro de cada tarjeta
+    ordersGrid.addEventListener('change', async (e) => {
+      const sel = e.target.closest('[data-status-select]');
+      if (!sel) return;
+      const id = sel.dataset.statusSelect;
+      const nuevoEstado = sel.value;
+      const res = await fetch(`/api/pedidos/${id}/estado`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ estado: nuevoEstado })
+      });
+      if (res.ok) {
+        const order = orders.find(o => o.id === id);
+        if (order) order.status = nuevoEstado;
+        renderOrders();
+        const restored = document.getElementById('order-status-' + id);
+        if (restored) restored.focus();
+        if (window.AsisstaPrefs && window.AsisstaPrefs.announce) {
+          window.AsisstaPrefs.announce(`Estado del pedido número ${id} cambiado a ${nuevoEstado}`);
+        }
+      }
+    });
+
+    // Order actions delegation
+    ordersGrid.addEventListener('click', async (e) => {
+      const statusBtn = e.target.closest('[data-set-status]');
+      if (statusBtn) {
+        const id = statusBtn.dataset.orderId;
+        const nuevoEstado = statusBtn.dataset.setStatus;
+        const res = await fetch(`/api/pedidos/${id}/estado`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ estado: nuevoEstado })
+        });
+        if (res.ok) {
+          const order = orders.find(o => o.id === id);
+          if (order) order.status = nuevoEstado;
+          renderOrders();
+          if (window.AsisstaPrefs && window.AsisstaPrefs.announce) {
+            window.AsisstaPrefs.announce(`Pedido número ${id} marcado como ${nuevoEstado}`);
+          }
+        }
+        return;
+      }
+
+      const toggleBtn = e.target.closest('[data-toggle-delivery]');
+      if (toggleBtn) {
+        const id = toggleBtn.dataset.toggleDelivery;
+        if (expandedDeliveries.has(id)) {
+          expandedDeliveries.delete(id);
+        } else {
+          expandedDeliveries.add(id);
+        }
+        renderOrders();
+        return;
+      }
+
+      const editBtn = e.target.closest('[data-edit-order]');
+      if (editBtn) {
+        const id = editBtn.dataset.editOrder;
+        const order = orders.find(o => o.id === id);
+        if (order) abrirModalPedido(order);
+        return;
+      }
+
+      const deleteBtn = e.target.closest('[data-delete-order]');
+      if (deleteBtn) {
+        orderToDelete = deleteBtn.dataset.deleteOrder;
+        modalOrderId.textContent = '#' + orderToDelete;
+        deleteModal.classList.remove('hidden');
+        deleteModal.classList.add('flex');
+      }
+    });
+
+    // Modal Agregar / Modificar Pedido
+    const orderModal = document.getElementById('order-form-modal');
+    const orderModalTitle = document.getElementById('order-modal-title');
+    const orderModalIcon = document.getElementById('order-modal-icon');
+    const btnSaveOrderText = document.getElementById('btn-save-order-text');
+    const ordTypeSel = document.getElementById('ord-type');
+    const ordModeWrap = document.getElementById('ord-mode-wrap');
+    const ordDeliveryFields = document.getElementById('ord-delivery-fields');
+    const orderItemsContainer = document.getElementById('order-items-container');
+    const ordCatFilterPills = document.getElementById('ord-cat-filter-pills');
+    const ordTotalPreview = document.getElementById('ord-total-preview');
+    const ordFormError = document.getElementById('ord-form-error');
+
+    function obtenerCategoriasDisponibles() {
+      const set = new Set();
+      menuCategorias.forEach(c => { if (c) set.add(c); });
+      menuProductos.forEach(p => { if (p.categoria) set.add(p.categoria); });
+      return Array.from(set).sort((a, b) => a.localeCompare(b));
+    }
+
+    function productosFiltradosPorCategoria(categoria) {
+      if (!categoria || categoria === 'TODAS') return menuProductos;
+      return menuProductos.filter(p => (p.categoria || 'Otro') === categoria);
+    }
+
+    function construirOpcionesProducto(categoria, selectedProdId = null, preserveSelected = false) {
+      const filtrados = productosFiltradosPorCategoria(categoria);
+      const lista = filtrados.slice();
+      if (preserveSelected && selectedProdId !== null && selectedProdId !== '') {
+        const yaEsta = lista.some(p => String(p.id) === String(selectedProdId));
+        if (!yaEsta) {
+          const prodActual = menuProductos.find(p => String(p.id) === String(selectedProdId));
+          if (prodActual) lista.unshift(prodActual);
+        }
+      }
+      if (lista.length === 0) {
+        return '<option value="">Sin productos en esta categoría</option>';
+      }
+      return lista.map(p =>
+        `<option value="${p.id}" ${String(p.id) === String(selectedProdId) ? 'selected' : ''}>${escapeHtml(p.nombre)} (${formatMXN(p.precio)})</option>`
+      ).join('');
+    }
+
+    function renderCategoriasFiltroModal() {
+      if (!ordCatFilterPills) return;
+      const cats = obtenerCategoriasDisponibles();
+      const botones = ['TODAS'].concat(cats);
+      ordCatFilterPills.innerHTML = botones.map(cat => {
+        const label = cat === 'TODAS' ? 'Todas' : cat;
+        const activa = activeOrderItemCategory === cat;
+        const cls = activa
+          ? 'ord-cat-pill min-h-[32px] px-3 rounded-full bg-primary text-on-primary font-label-sm text-label-sm transition-colors cursor-pointer'
+          : 'ord-cat-pill min-h-[32px] px-3 rounded-full bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-high font-label-sm text-label-sm transition-colors cursor-pointer';
+        return `<button type="button" class="${cls}" data-ord-cat="${escapeHtml(cat)}">${escapeHtml(label)}</button>`;
+      }).join('');
+    }
+
+    function aplicarFiltroCategoriaEnFilas() {
+      const filas = Array.from(orderItemsContainer.querySelectorAll('.order-item-row'));
+      filas.forEach((row, idx) => {
+        const sel = row.querySelector('.ord-item-prod');
+        if (!sel) return;
+        const prevVal = sel.value;
+        const locked = row.dataset.locked === 'true';
+        const esUnicaOFinalLibre = (filas.length === 1 && !locked) || (!locked && idx === filas.length - 1);
+        const preserve = !esUnicaOFinalLibre;
+        sel.innerHTML = construirOpcionesProducto(activeOrderItemCategory, preserve ? prevVal : null, preserve);
+        if (preserve && prevVal) {
+          sel.value = prevVal;
+        }
+      });
+      recalcularTotalModal();
+    }
+
+    if (ordCatFilterPills) {
+      ordCatFilterPills.addEventListener('click', (e) => {
+        const pill = e.target.closest('[data-ord-cat]');
+        if (!pill) return;
+        activeOrderItemCategory = pill.dataset.ordCat || 'TODAS';
+        renderCategoriasFiltroModal();
+        aplicarFiltroCategoriaEnFilas();
+      });
+    }
+
+    function actualizarCamposTipoPedido() {
+      const isDom = ordTypeSel.value === 'DOMICILIO';
+      ordDeliveryFields.classList.toggle('hidden', !isDom);
+      ordDeliveryFields.classList.toggle('flex', isDom);
+      ordModeWrap.classList.toggle('hidden', isDom);
+    }
+    ordTypeSel.addEventListener('change', actualizarCamposTipoPedido);
+
+    function recalcularTotalModal() {
+      let total = 0;
+      orderItemsContainer.querySelectorAll('.order-item-row').forEach(row => {
+        const sel = row.querySelector('.ord-item-prod');
+        const qtyInput = row.querySelector('.ord-item-qty');
+        const subEl = row.querySelector('.ord-item-sub');
+        const prod = menuProductos.find(p => String(p.id) === String(sel.value));
+        const qty = Math.max(1, parseInt(qtyInput.value, 10) || 1);
+        const sub = prod ? Number(prod.precio) * qty : 0;
+        total += sub;
+        if (subEl) subEl.textContent = formatMXN(sub);
+      });
+      ordTotalPreview.textContent = formatMXN(total);
+    }
+
+    function agregarFilaProducto(selectedProdId = null, qty = 1, locked = false) {
+      const row = document.createElement('div');
+      row.className = 'order-item-row flex items-center gap-space-xs bg-surface-container-low p-2 rounded-lg flex-wrap sm:flex-nowrap';
+      row.dataset.locked = locked ? 'true' : 'false';
+      const opts = construirOpcionesProducto(activeOrderItemCategory, selectedProdId, locked);
+      row.innerHTML = `
+        <select class="ord-item-prod min-h-[40px] flex-1 min-w-[160px] px-2 rounded-lg bg-surface-container-lowest text-on-surface font-body-sm text-body-sm focus:outline-none">${opts}</select>
+        <input type="number" min="1" value="${qty}" class="ord-item-qty min-h-[40px] w-16 px-2 rounded-lg bg-surface-container-lowest text-on-surface text-center tabular-nums font-body-sm text-body-sm focus:outline-none">
+        <span class="ord-item-sub font-label-md text-label-md text-on-surface tabular-nums min-w-[88px] text-right">$0.00 MXN</span>
+        <button type="button" class="btn-remove-item w-9 h-9 rounded-lg hover:bg-error-container hover:text-on-error-container text-on-surface-variant inline-flex items-center justify-center shrink-0 cursor-pointer"><span class="material-symbols-outlined text-[18px]">close</span></button>
+      `;
+      row.querySelector('.ord-item-prod').addEventListener('change', () => {
+        row.dataset.locked = 'true';
+        recalcularTotalModal();
+      });
+      row.querySelector('.ord-item-qty').addEventListener('input', recalcularTotalModal);
+      row.querySelector('.btn-remove-item').addEventListener('click', () => {
+        if (orderItemsContainer.querySelectorAll('.order-item-row').length > 1) {
+          row.remove();
+          recalcularTotalModal();
+        }
+      });
+      orderItemsContainer.appendChild(row);
+      recalcularTotalModal();
+    }
+
+    async function abrirModalPedido(order = null) {
+      if (menuProductos.length === 0 || menuCategorias.length === 0) {
+        try {
+          const [rProd, rCat] = await Promise.all([fetch('/api/productos'), fetch('/api/categorias')]);
+          if (rProd.ok) {
+            const d = await rProd.json();
+            menuProductos = d.productos || [];
+          }
+          if (rCat.ok) {
+            const dc = await rCat.json();
+            menuCategorias = (dc.categorias || []).map(c => c.nombre).filter(Boolean);
+          }
+        } catch (e) {}
+      }
+      activeOrderItemCategory = 'TODAS';
+      renderCategoriasFiltroModal();
+      ordFormError.classList.add('hidden');
+      orderItemsContainer.innerHTML = '';
+
+      if (order) {
+        editingOrderId = order.id;
+        orderModalTitle.textContent = 'Modificar pedido #' + order.id;
+        orderModalIcon.textContent = 'edit_note';
+        btnSaveOrderText.textContent = 'Guardar cambios';
+        document.getElementById('ord-customer').value = order.customer || '';
+        document.getElementById('ord-phone').value = (order.phone && order.phone !== 'Sin teléfono' && order.phone !== 'Mostrador') ? order.phone : '';
+        ordTypeSel.value = order.type === 'DOMICILIO' ? 'DOMICILIO' : 'RESTAURANTE';
+        document.getElementById('ord-mode').value = order.restaurant_mode === 'PARA_LLEVAR' ? 'PARA_LLEVAR' : 'COMER_AQUI';
+        document.getElementById('ord-status').value = order.status || 'PENDIENTE';
+        const del = order.delivery || {};
+        document.getElementById('ord-address').value = del.address && del.address !== 'Dirección no especificada' ? del.address : '';
+        document.getElementById('ord-references').value = del.references && del.references !== 'Sin referencias adicionales' ? del.references : '';
+        document.getElementById('ord-city').value = del.city && del.city !== 'No especificada' ? del.city : '';
+        document.getElementById('ord-zip').value = del.zip && del.zip !== 'S/N' ? del.zip : '';
+        if (order.items && order.items.length > 0) {
+          order.items.forEach(it => agregarFilaProducto(it.product_id, it.qty, true));
+        } else {
+          agregarFilaProducto();
+        }
+      } else {
+        editingOrderId = null;
+        orderModalTitle.textContent = 'Nuevo pedido';
+        orderModalIcon.textContent = 'add_shopping_cart';
+        btnSaveOrderText.textContent = 'Crear pedido';
+        document.getElementById('order-form').reset();
+        ordTypeSel.value = 'RESTAURANTE';
+        document.getElementById('ord-mode').value = 'COMER_AQUI';
+        document.getElementById('ord-status').value = 'PENDIENTE';
+        agregarFilaProducto();
+      }
+      actualizarCamposTipoPedido();
+      orderModal.classList.remove('hidden');
+      orderModal.classList.add('flex');
+    }
+
+    function cerrarModalPedido() {
+      editingOrderId = null;
+      orderModal.classList.add('hidden');
+      orderModal.classList.remove('flex');
+    }
+
+    document.getElementById('btn-nuevo-pedido').addEventListener('click', () => abrirModalPedido(null));
+    document.getElementById('btn-close-order-modal').addEventListener('click', cerrarModalPedido);
+    document.getElementById('btn-cancel-order-modal').addEventListener('click', cerrarModalPedido);
+    document.getElementById('btn-add-order-item').addEventListener('click', () => agregarFilaProducto());
+
+    document.getElementById('order-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      ordFormError.classList.add('hidden');
+
+      const items = [];
+      orderItemsContainer.querySelectorAll('.order-item-row').forEach(row => {
+        const pid = parseInt(row.querySelector('.ord-item-prod').value, 10);
+        const qty = parseInt(row.querySelector('.ord-item-qty').value, 10);
+        if (!isNaN(pid) && !isNaN(qty) && qty >= 1) {
+          items.push({ product_id: pid, qty });
+        }
+      });
+
+      const payload = {
+        customer: document.getElementById('ord-customer').value.trim(),
+        phone: document.getElementById('ord-phone').value.trim(),
+        type: ordTypeSel.value,
+        restaurant_mode: ordTypeSel.value === 'RESTAURANTE' ? document.getElementById('ord-mode').value : null,
+        status: document.getElementById('ord-status').value,
+        items,
+        delivery: {
+          address: document.getElementById('ord-address').value.trim(),
+          references: document.getElementById('ord-references').value.trim(),
+          city: document.getElementById('ord-city').value.trim(),
+          zip: document.getElementById('ord-zip').value.trim()
+        }
+      };
+
+      const isEdit = editingOrderId !== null;
+      const url = isEdit ? `/api/pedidos/${editingOrderId}` : '/api/pedidos';
+      const method = isEdit ? 'PUT' : 'POST';
+
+      const res = await fetch(url, {
+        method,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        ordFormError.textContent = data.error || 'No se pudo guardar el pedido.';
+        ordFormError.classList.remove('hidden');
+        return;
+      }
+
+      const createdId = (data.pedido && data.pedido.id) || data.id;
+      if (!isEdit && createdId) {
+        localCreatedOrderIds.add(String(createdId));
+        knownOrderIds.add(String(createdId));
+      }
+
+      cerrarModalPedido();
+      await cargarDatos();
+    });
+
+    // Modal actions
+    document.getElementById('btn-cancel-delete').addEventListener('click', () => {
+      orderToDelete = null;
+      deleteModal.classList.add('hidden');
+      deleteModal.classList.remove('flex');
+    });
+
+    document.getElementById('btn-confirm-delete').addEventListener('click', async () => {
+      if (orderToDelete) {
+        const id = orderToDelete;
+        orderToDelete = null;
+        deleteModal.classList.add('hidden');
+        deleteModal.classList.remove('flex');
+        const res = await fetch(`/api/pedidos/${id}`, { method: 'DELETE' });
+        if (res.ok) {
+          await cargarDatos();
+        }
+      }
+    });
+
+    cargarDatos();
+    setInterval(cargarDatos, 5000);
+
+    try {
+      const qs = new URLSearchParams(window.location.search);
+      if (qs.get('ver_menu') === '1') {
+        abrirModalMenu();
+        window.history.replaceState({}, '', '/empleado');
+      }
+    } catch (e) {}
+  })();
+</script>
+</body></html>

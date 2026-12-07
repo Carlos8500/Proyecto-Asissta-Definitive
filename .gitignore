@@ -1,0 +1,38 @@
+# Archivos de secretos y entorno (NUNCA subir a GitHub)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.log
+*.bak
+*.sqlite
+*.sqlite3
+
+# Cachés de Python y grabaciones de llamadas
+__pycache__/
+*.py[cod]
+/audio_calls/
+/asistente-voz/audio_calls/
+
+# asistente-voz es un entorno virtual de Python: se ignora todo lo
+# propio del venv, pero se mantiene rastreado el código fuente que
+# vive dentro de la misma carpeta (panel_web.py, templates/, static/, etc.).
+/asistente-voz/Include/
+/asistente-voz/include/
+/asistente-voz/Lib/
+/asistente-voz/lib/
+/asistente-voz/lib64/
+/asistente-voz/Scripts/
+/asistente-voz/bin/
+/asistente-voz/share/
+/asistente-voz/etc/
+/asistente-voz/pyvenv.cfg
+/asistente-voz/__pycache__/
+
+# Archivos del sistema operativo e IDE
+.DS_Store
+Thumbs.db
+.vscode/settings.json
