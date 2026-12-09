@@ -18,6 +18,8 @@ CREATE TABLE usuarios (
     codigo_expira TIMESTAMP,
     reset_codigo VARCHAR(12),
     reset_expira TIMESTAMP,
+    delete_codigo VARCHAR(12),
+    delete_expira TIMESTAMP,
     tema_color VARCHAR(30) NOT NULL DEFAULT 'asissta',
     accesibilidad_json TEXT DEFAULT '{}',
     fecha_registro TIMESTAMP DEFAULT CURRENT_TIMESTAMP

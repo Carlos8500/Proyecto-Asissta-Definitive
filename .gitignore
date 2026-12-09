@@ -37,6 +37,10 @@ __pycache__/
 Thumbs.db
 .vscode/settings.json
 
+# Dependencias Node.js (Landing Page)
+node_modules/
+npm-debug.log*
+
 # Paquetes locales de entrega (PDF/ZIP pesados fuera del repositorio de codigo)
 /Equipo*_Asissta_Cierre/
 /Equipo*_Asissta_Cierre.zip

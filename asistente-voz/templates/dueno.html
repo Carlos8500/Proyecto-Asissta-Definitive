@@ -374,6 +374,10 @@ Los cambios se guardan en la base de datos y se reflejan automáticamente en la 
 <span>Subir imagen</span>
 </label>
 <input accept="image/*" class="hidden" id="perfil-logo-input" type="file">
+<button class="min-h-[44px] w-full sm:w-auto px-space-md rounded-lg bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/80 text-on-surface font-label-lg text-label-lg inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer" id="btn-restablecer-foto-perfil" title="Restablecer a la foto de perfil que ya tenías guardada" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary">history</span>
+<span>Restablecer</span>
+</button>
 <button class="min-h-[44px] w-full sm:w-auto px-space-lg rounded-lg bg-primary-fixed hover:bg-primary text-on-primary-fixed hover:text-on-primary font-label-lg text-label-lg inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer" id="btn-guardar-foto-perfil" type="button">
 <span class="material-symbols-outlined text-[18px]">save</span>
 <span>Guardar foto</span>
@@ -383,7 +387,7 @@ Los cambios se guardan en la base de datos y se reflejan automáticamente en la 
 <p class="font-body-sm text-body-sm text-on-surface-variant text-center sm:text-left">Elige uno de los 6 avatares optimizados o sube tu propia imagen (PNG/JPG/WebP).</p>
 </div>
 </div>
-<div class="w-full grid grid-cols-1 sm:grid-cols-2 gap-space-md" id="perfil-actions-bar">
+<div class="w-full grid grid-cols-1 sm:grid-cols-3 gap-space-md" id="perfil-actions-bar">
 <button class="w-full min-h-[64px] px-6 py-4 rounded-2xl bg-surface-container-lowest hover:bg-primary-fixed/40 border border-outline-variant/80 hover:border-primary text-on-surface font-title-md text-title-md shadow-sm flex items-center justify-center gap-3 transition-all cursor-pointer" id="btn-open-edit-nombre-modal" type="button">
 <span aria-hidden="true" class="material-symbols-outlined text-[24px] text-primary">edit</span>
 <span>Editar nombre</span>
@@ -392,6 +396,12 @@ Los cambios se guardan en la base de datos y se reflejan automáticamente en la 
 <span aria-hidden="true" class="material-symbols-outlined text-[24px] text-primary">lock_reset</span>
 <span>Cambiar contraseña</span>
 </button>
+{% if usuario and usuario.rol == 'ADMINISTRADOR' %}
+<button class="w-full min-h-[64px] px-6 py-4 rounded-2xl bg-surface-container-lowest hover:bg-error-container/50 border border-error/45 hover:border-error text-error font-title-md text-title-md shadow-sm flex items-center justify-center gap-3 transition-all cursor-pointer" id="btn-open-delete-account-modal" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[24px]">delete_forever</span>
+<span>Eliminar cuenta</span>
+</button>
+{% endif %}
 </div>
 </section>
 <!-- SECCIÓN G: Notificaciones Sonoras de Nuevos Pedidos (Ambas tarjetas con exactamente la misma altura) -->
@@ -802,6 +812,86 @@ Incluir también pedidos en estado <strong>Tomado</strong> (<span id="corte-toma
 </form>
 </div>
 </div>
+{% if usuario and usuario.rol == 'ADMINISTRADOR' %}
+<!-- Modal Eliminar Cuenta de Administrador (Paso 1: Contraseña -> Paso 2: Código al correo) -->
+<div aria-labelledby="delete-account-modal-title" aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center bg-on-surface/40 backdrop-blur-sm p-space-md" id="delete-account-modal" role="dialog">
+<div class="bg-surface-container-lowest rounded-2xl border border-error/35 shadow-2xl max-w-lg w-full max-h-[92dvh] flex flex-col overflow-hidden asissta-animate-in">
+<div class="p-space-md md:p-space-lg border-b border-outline-variant flex items-center justify-between gap-space-md shrink-0">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-error-container text-on-error-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">delete_forever</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface" id="delete-account-modal-title">Eliminar cuenta de administrador</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Verificación en 2 pasos: contraseña y código al correo</p>
+</div>
+</div>
+<button aria-label="Cerrar modal de eliminar cuenta" class="w-10 h-10 rounded-lg hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer" id="btn-close-delete-account-modal" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[22px]">close</span>
+</button>
+</div>
+<div class="px-space-md md:px-space-lg pt-space-md flex items-center gap-2 text-xs font-semibold">
+<span class="px-2.5 py-1 rounded-full bg-error-container text-on-error-container" id="delete-account-pill-step1">1. Contraseña</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">chevron_right</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant" id="delete-account-pill-step2">2. Código por correo</span>
+</div>
+<!-- Paso 1: Validar contraseña -->
+<form class="p-space-md md:p-space-lg flex flex-col gap-space-md" id="form-delete-account-step1">
+<div class="rounded-xl p-3.5 bg-error-container/60 text-on-error-container font-body-sm text-body-sm flex items-start gap-2.5">
+<span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5">warning</span>
+<span>Esta acción eliminará permanentemente tu cuenta de administrador y cerrará tu sesión. Primero confirma tu contraseña actual para enviarte un código de verificación a tu correo.</span>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="delete-account-password">Contraseña actual</label>
+<div class="relative flex items-center">
+<input autocomplete="current-password" class="min-h-[44px] w-full pl-space-md pr-12 rounded-lg bg-surface-container-low text-on-surface focus:outline-none focus:bg-surface-container-lowest focus:shadow-md transition-all font-body-md text-body-md" id="delete-account-password" placeholder="Ingresa tu contraseña actual" required="" type="password">
+<button aria-label="Mostrar u ocultar contraseña" class="absolute right-2 w-9 h-9 rounded-lg hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant cursor-pointer" id="btn-toggle-delete-pass" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
+</div>
+<p class="hidden rounded-lg p-3 bg-error-container text-on-error-container font-body-sm text-body-sm" id="delete-account-step1-error"></p>
+<div class="flex items-center justify-end gap-space-sm pt-space-xs">
+<button class="min-h-[44px] px-space-md rounded-lg bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg transition-colors cursor-pointer" id="btn-cancel-delete-account-step1" type="button">Cancelar</button>
+<button class="min-h-[44px] px-space-lg rounded-lg bg-error hover:bg-error/90 text-on-error font-label-lg text-label-lg inline-flex items-center gap-1.5 shadow-sm transition-colors cursor-pointer" id="btn-delete-account-send-code" type="submit">
+<span class="material-symbols-outlined text-[20px]">mail</span>
+<span>Continuar y enviar código</span>
+</button>
+</div>
+</form>
+<!-- Paso 2: Validar código enviado al correo -->
+<form class="hidden p-space-md md:p-space-lg flex-col gap-space-md" id="form-delete-account-step2">
+<p class="font-body-md text-body-md text-on-surface-variant">
+Ingresa el código de autenticación de 6 dígitos enviado a <strong class="text-on-surface break-all" id="delete-account-email-display"></strong> para confirmar la eliminación definitiva.
+</p>
+<div class="hidden rounded-xl p-3 bg-amber-50 border border-amber-200 text-amber-900 font-body-sm text-body-sm" id="delete-account-dev-banner">
+<span class="font-semibold">Modo local (SMTP sin configurar):</span> tu código es <strong class="font-mono text-base tracking-widest" id="delete-account-dev-code"></strong>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="delete-account-code">Código de autenticación</label>
+<input autocomplete="one-time-code" class="min-h-[48px] w-full px-space-md rounded-lg bg-surface-container-low text-on-surface text-center font-mono text-lg tracking-[0.45em] focus:outline-none focus:bg-surface-container-lowest focus:shadow-md transition-all" id="delete-account-code" inputmode="numeric" maxlength="6" placeholder="000000" required="" type="text">
+</div>
+<div class="hidden rounded-lg p-3 font-body-sm text-body-sm flex items-center gap-2" id="delete-account-step2-feedback">
+<span class="material-symbols-outlined text-[18px] shrink-0" id="delete-account-step2-feedback-icon">info</span>
+<span id="delete-account-step2-feedback-text"></span>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-space-sm pt-space-xs">
+<button class="min-h-[40px] px-3 rounded-lg bg-surface-container-low hover:bg-surface-container-high text-primary font-label-md text-label-md inline-flex items-center gap-1.5 transition-colors cursor-pointer" id="btn-delete-account-resend" type="button">
+<span class="material-symbols-outlined text-[18px]">refresh</span>
+<span>Reenviar código</span>
+</button>
+<div class="flex items-center gap-space-sm ml-auto">
+<button class="min-h-[44px] px-space-md rounded-lg bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg transition-colors cursor-pointer" id="btn-cancel-delete-account-step2" type="button">Cancelar</button>
+<button class="min-h-[44px] px-space-lg rounded-lg bg-error hover:bg-error/90 text-on-error font-label-lg text-label-lg inline-flex items-center gap-1.5 shadow-sm transition-colors cursor-pointer" id="btn-delete-account-confirm" type="submit">
+<span class="material-symbols-outlined text-[20px]">delete_forever</span>
+<span>Eliminar cuenta</span>
+</button>
+</div>
+</div>
+</form>
+</div>
+</div>
+{% endif %}
 <!-- Modal de confirmación genérico -->
 <div aria-labelledby="confirm-modal-title" aria-modal="true" class="fixed inset-0 z-[60] hidden items-center justify-center bg-on-surface/40 backdrop-blur-sm p-space-md" id="confirm-modal" role="dialog">
 <div class="bg-surface-container-lowest rounded-xl shadow-xl max-w-md w-full p-space-lg flex flex-col gap-space-md">
@@ -839,6 +929,12 @@ Incluir también pedidos en estado <strong>Tomado</strong> (<span id="corte-toma
     let perfilLogoPosX = 50;
     let perfilLogoPosY = 50;
     let perfilLogoZoom = 100;
+    let perfilFotoGuardada = {
+      logo_url: '',
+      logo_pos_x: 50,
+      logo_pos_y: 50,
+      logo_zoom: 100
+    };
     let corteResumenActual = {
       pedidos_terminados: 0,
       total_ventas: 0,
@@ -867,7 +963,7 @@ Incluir también pedidos en estado <strong>Tomado</strong> (<span id="corte-toma
     const perfilCardEmail = document.getElementById('perfil-card-email');
     const perfilNombreInput = document.getElementById('perfil-nombre');
 
-    function aplicarEncuadreLogo() {
+    function aplicarEncuadreLogo(actualizarHeader = false) {
       const posStr = `${perfilLogoPosX}% ${perfilLogoPosY}%`;
       const scaleStr = `scale(${(perfilLogoZoom / 100).toFixed(2)})`;
       if (perfilLogoPreview) {
@@ -875,7 +971,7 @@ Incluir también pedidos en estado <strong>Tomado</strong> (<span id="corte-toma
         perfilLogoPreview.style.transformOrigin = posStr;
         perfilLogoPreview.style.transform = scaleStr;
       }
-      if (headerOwnerLogo) {
+      if (actualizarHeader && headerOwnerLogo) {
         headerOwnerLogo.style.objectPosition = posStr;
         headerOwnerLogo.style.transformOrigin = posStr;
         headerOwnerLogo.style.transform = scaleStr;
@@ -888,21 +984,33 @@ Incluir también pedidos en estado <strong>Tomado</strong> (<span id="corte-toma
       if (logoZoomVal) logoZoomVal.textContent = `${perfilLogoZoom}%`;
     }
 
-    function aplicarPerfilUI(perfil) {
+    function aplicarPerfilUI(perfil, opciones = {}) {
       if (!perfil) return;
+      const esGuardado = opciones.esGuardado !== false;
       perfilLogoDataUrl = perfil.logo_url || '';
       if (typeof perfil.logo_pos_x === 'number') perfilLogoPosX = Math.max(0, Math.min(100, Math.round(perfil.logo_pos_x)));
       if (typeof perfil.logo_pos_y === 'number') perfilLogoPosY = Math.max(0, Math.min(100, Math.round(perfil.logo_pos_y)));
       if (typeof perfil.logo_zoom === 'number') perfilLogoZoom = Math.max(100, Math.min(250, Math.round(perfil.logo_zoom)));
 
+      if (esGuardado) {
+        perfilFotoGuardada = {
+          logo_url: perfilLogoDataUrl,
+          logo_pos_x: perfilLogoPosX,
+          logo_pos_y: perfilLogoPosY,
+          logo_zoom: perfilLogoZoom
+        };
+      }
+
       const nombre = perfil.nombre || 'Administrador';
-      if (headerOwnerName) headerOwnerName.textContent = nombre;
-      if (perfilCardName) perfilCardName.textContent = nombre;
-      if (perfilCardEmail && perfil.correo) perfilCardEmail.textContent = perfil.correo;
-      if (perfilNombreInput) perfilNombreInput.value = nombre;
+      if (esGuardado) {
+        if (headerOwnerName) headerOwnerName.textContent = nombre;
+        if (perfilCardName) perfilCardName.textContent = nombre;
+        if (perfilCardEmail && perfil.correo) perfilCardEmail.textContent = perfil.correo;
+        if (perfilNombreInput) perfilNombreInput.value = nombre;
+      }
 
       const tieneLogo = Boolean(perfilLogoDataUrl);
-      if (headerOwnerLogo && headerOwnerIcon) {
+      if (esGuardado && headerOwnerLogo && headerOwnerIcon) {
         headerOwnerLogo.src = perfilLogoDataUrl;
         headerOwnerLogo.classList.toggle('hidden', !tieneLogo);
         headerOwnerIcon.classList.toggle('hidden', tieneLogo);
@@ -927,7 +1035,7 @@ Incluir también pedidos en estado <strong>Tomado</strong> (<span id="corte-toma
         btn.classList.toggle('border-primary', selected);
         btn.classList.toggle('bg-primary-fixed/40', selected);
       });
-      aplicarEncuadreLogo();
+      aplicarEncuadreLogo(esGuardado);
     }
 
     const gridProductos = document.getElementById('grid-productos');
@@ -1030,6 +1138,7 @@ Incluir también pedidos en estado <strong>Tomado</strong> (<span id="corte-toma
       if (e.key !== 'Escape') return;
       if (ghNavDrawer && !ghNavDrawer.classList.contains('-translate-x-full')) setGhNavOpen(false);
       if (ghUserDropdown && !ghUserDropdown.classList.contains('hidden')) setGhUserMenuOpen(false);
+      if (typeof cerrarModalEliminarCuenta === 'function') cerrarModalEliminarCuenta();
     });
 
     function escapeHtml(str) {
@@ -1826,14 +1935,14 @@ Incluir también pedidos en estado <strong>Tomado</strong> (<span id="corte-toma
           showToast(data.error || 'No se pudo guardar la foto de perfil');
           return;
         }
-        if (data.perfil) aplicarPerfilUI(data.perfil);
+        if (data.perfil) aplicarPerfilUI(data.perfil, { esGuardado: true });
         showToast(mensajeExito);
       } catch (err) {
         showToast('Error de conexión al guardar la foto');
       }
     }
 
-    // Selección de cualquiera de los 6 avatares de perfil opcionales
+    // Selección de cualquiera de los 6 avatares de perfil opcionales (vista previa hasta pulsar Guardar foto)
     document.querySelectorAll('.perfil-avatar-opt').forEach(btn => {
       btn.addEventListener('click', () => {
         const url = btn.dataset.avatarUrl;
@@ -1850,12 +1959,12 @@ Incluir también pedidos en estado <strong>Tomado</strong> (<span id="corte-toma
           logo_pos_x: 50,
           logo_pos_y: 50,
           logo_zoom: 100
-        });
-        guardarFotoPerfil('Ícono de perfil actualizado');
+        }, { esGuardado: false });
+        showToast('Ícono en vista previa. Pulsa "Guardar foto" o "Restablecer".');
       });
     });
 
-    // Subir logo de perfil (redimensionado a máx 512x512 en WebP/JPEG ligero y nítido)
+    // Subir logo de perfil (vista previa hasta pulsar Guardar foto)
     document.getElementById('perfil-logo-input').addEventListener('change', (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
@@ -1888,18 +1997,40 @@ Incluir también pedidos en estado <strong>Tomado</strong> (<span id="corte-toma
             logo_pos_x: perfilLogoPosX,
             logo_pos_y: perfilLogoPosY,
             logo_zoom: perfilLogoZoom
-          });
-          guardarFotoPerfil('Foto de perfil guardada');
+          }, { esGuardado: false });
+          showToast('Imagen en vista previa. Pulsa "Guardar foto" o "Restablecer".');
         };
         img.src = ev.target.result;
       };
       reader.readAsDataURL(file);
     });
 
+    const btnRestablecerFotoPerfil = document.getElementById('btn-restablecer-foto-perfil');
+    if (btnRestablecerFotoPerfil) {
+      btnRestablecerFotoPerfil.addEventListener('click', () => {
+        const fileInput = document.getElementById('perfil-logo-input');
+        if (fileInput) fileInput.value = '';
+        const sinCambios = (
+          perfilLogoDataUrl === perfilFotoGuardada.logo_url &&
+          perfilLogoPosX === perfilFotoGuardada.logo_pos_x &&
+          perfilLogoPosY === perfilFotoGuardada.logo_pos_y &&
+          perfilLogoZoom === perfilFotoGuardada.logo_zoom
+        );
+        aplicarPerfilUI({
+          nombre: (perfilNombreInput && perfilNombreInput.value.trim()) || (perfilCardName && perfilCardName.textContent.trim()) || 'Administrador',
+          logo_url: perfilFotoGuardada.logo_url,
+          logo_pos_x: perfilFotoGuardada.logo_pos_x,
+          logo_pos_y: perfilFotoGuardada.logo_pos_y,
+          logo_zoom: perfilFotoGuardada.logo_zoom
+        }, { esGuardado: true });
+        showToast(sinCambios ? 'Ya tienes puesta tu foto de perfil guardada' : 'Foto de perfil restablecida');
+      });
+    }
+
     const btnGuardarFotoPerfil = document.getElementById('btn-guardar-foto-perfil');
     if (btnGuardarFotoPerfil) {
       btnGuardarFotoPerfil.addEventListener('click', () => {
-        guardarFotoPerfil('Encuadre y foto guardados');
+        guardarFotoPerfil('Foto de perfil guardada');
       });
     }
 
@@ -1915,8 +2046,8 @@ Incluir también pedidos en estado <strong>Tomado</strong> (<span id="corte-toma
         logo_pos_x: 50,
         logo_pos_y: 50,
         logo_zoom: 100
-      });
-      guardarFotoPerfil('Foto de perfil quitada');
+      }, { esGuardado: false });
+      showToast('Foto quitada en vista previa. Pulsa "Guardar foto" para confirmar o "Restablecer".');
     });
 
     // Modal Editar Nombre
@@ -1970,10 +2101,10 @@ Incluir también pedidos en estado <strong>Tomado</strong> (<span id="corte-toma
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             nombre,
-            logo_url: perfilLogoDataUrl,
-            logo_pos_x: perfilLogoPosX,
-            logo_pos_y: perfilLogoPosY,
-            logo_zoom: perfilLogoZoom
+            logo_url: perfilFotoGuardada.logo_url,
+            logo_pos_x: perfilFotoGuardada.logo_pos_x,
+            logo_pos_y: perfilFotoGuardada.logo_pos_y,
+            logo_zoom: perfilFotoGuardada.logo_zoom
           })
         });
         const data = await res.json();
@@ -2057,10 +2188,10 @@ Incluir también pedidos en estado <strong>Tomado</strong> (<span id="corte-toma
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             nombre,
-            logo_url: perfilLogoDataUrl,
-            logo_pos_x: perfilLogoPosX,
-            logo_pos_y: perfilLogoPosY,
-            logo_zoom: perfilLogoZoom,
+            logo_url: perfilFotoGuardada.logo_url,
+            logo_pos_x: perfilFotoGuardada.logo_pos_x,
+            logo_pos_y: perfilFotoGuardada.logo_pos_y,
+            logo_zoom: perfilFotoGuardada.logo_zoom,
             password_actual: passActual,
             password_nueva: passNueva
           })
@@ -2075,6 +2206,238 @@ Incluir también pedidos en estado <strong>Tomado</strong> (<span id="corte-toma
         aplicarPerfilUI(data.perfil);
         cerrarModalEditPass();
         showToast('Contraseña actualizada correctamente');
+      });
+    }
+
+    // Modal Eliminar Cuenta de Administrador (2 pasos: Contraseña -> Código por correo)
+    const deleteAccountModal = document.getElementById('delete-account-modal');
+    const btnOpenDeleteAccountModal = document.getElementById('btn-open-delete-account-modal');
+    const btnCloseDeleteAccountModal = document.getElementById('btn-close-delete-account-modal');
+    const btnCancelDeleteStep1 = document.getElementById('btn-cancel-delete-account-step1');
+    const btnCancelDeleteStep2 = document.getElementById('btn-cancel-delete-account-step2');
+    const formDeleteStep1 = document.getElementById('form-delete-account-step1');
+    const formDeleteStep2 = document.getElementById('form-delete-account-step2');
+    const deletePassInput = document.getElementById('delete-account-password');
+    const btnToggleDeletePass = document.getElementById('btn-toggle-delete-pass');
+    const deleteStep1Error = document.getElementById('delete-account-step1-error');
+    const btnDeleteSendCode = document.getElementById('btn-delete-account-send-code');
+    const deleteEmailDisplay = document.getElementById('delete-account-email-display');
+    const deleteDevBanner = document.getElementById('delete-account-dev-banner');
+    const deleteDevCode = document.getElementById('delete-account-dev-code');
+    const deleteCodeInput = document.getElementById('delete-account-code');
+    const deleteStep2Feedback = document.getElementById('delete-account-step2-feedback');
+    const deleteStep2FeedbackIcon = document.getElementById('delete-account-step2-feedback-icon');
+    const deleteStep2FeedbackText = document.getElementById('delete-account-step2-feedback-text');
+    const btnDeleteResend = document.getElementById('btn-delete-account-resend');
+    const btnDeleteConfirm = document.getElementById('btn-delete-account-confirm');
+    const deletePillStep1 = document.getElementById('delete-account-pill-step1');
+    const deletePillStep2 = document.getElementById('delete-account-pill-step2');
+    let deleteAccountStepActive = 1;
+
+    function showDeleteStep2Feedback(msg, isError) {
+      if (!deleteStep2Feedback) return;
+      deleteStep2FeedbackText.textContent = msg;
+      deleteStep2FeedbackIcon.textContent = isError ? 'error' : 'check_circle';
+      deleteStep2Feedback.className = isError
+        ? 'rounded-lg p-3 bg-error-container text-on-error-container font-body-sm text-body-sm flex items-center gap-2'
+        : 'rounded-lg p-3 bg-tertiary-fixed text-on-tertiary-fixed font-body-sm text-body-sm flex items-center gap-2';
+    }
+
+    function setDeleteAccountStep(step) {
+      deleteAccountStepActive = step;
+      if (!formDeleteStep1 || !formDeleteStep2) return;
+      if (step === 1) {
+        formDeleteStep1.classList.remove('hidden');
+        formDeleteStep1.classList.add('flex');
+        formDeleteStep2.classList.add('hidden');
+        formDeleteStep2.classList.remove('flex');
+        if (deletePillStep1) deletePillStep1.className = 'px-2.5 py-1 rounded-full bg-error-container text-on-error-container';
+        if (deletePillStep2) deletePillStep2.className = 'px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant';
+      } else {
+        formDeleteStep1.classList.add('hidden');
+        formDeleteStep1.classList.remove('flex');
+        formDeleteStep2.classList.remove('hidden');
+        formDeleteStep2.classList.add('flex');
+        if (deletePillStep1) deletePillStep1.className = 'px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed';
+        if (deletePillStep2) deletePillStep2.className = 'px-2.5 py-1 rounded-full bg-error-container text-on-error-container';
+      }
+    }
+
+    function abrirModalEliminarCuenta() {
+      if (!deleteAccountModal) return;
+      if (deletePassInput) {
+        deletePassInput.value = '';
+        deletePassInput.type = 'password';
+      }
+      if (btnToggleDeletePass) {
+        const ic = btnToggleDeletePass.querySelector('span');
+        if (ic) ic.textContent = 'visibility';
+      }
+      if (deleteCodeInput) deleteCodeInput.value = '';
+      if (deleteStep1Error) {
+        deleteStep1Error.textContent = '';
+        deleteStep1Error.classList.add('hidden');
+      }
+      if (deleteStep2Feedback) deleteStep2Feedback.classList.add('hidden');
+      if (deleteDevBanner) deleteDevBanner.classList.add('hidden');
+      setDeleteAccountStep(1);
+      deleteAccountModal.classList.remove('hidden');
+      deleteAccountModal.classList.add('flex');
+      setTimeout(() => { if (deletePassInput) deletePassInput.focus(); }, 40);
+    }
+
+    function cerrarModalEliminarCuenta() {
+      if (!deleteAccountModal || deleteAccountModal.classList.contains('hidden')) return;
+      const estabaEnPaso2 = deleteAccountStepActive === 2;
+      deleteAccountModal.classList.add('hidden');
+      deleteAccountModal.classList.remove('flex');
+      setDeleteAccountStep(1);
+      if (deletePassInput) deletePassInput.value = '';
+      if (deleteCodeInput) deleteCodeInput.value = '';
+      if (estabaEnPaso2) {
+        fetch('/api/perfil/eliminar/cancelar', { method: 'POST' }).catch(() => {});
+      }
+    }
+
+    if (btnOpenDeleteAccountModal) btnOpenDeleteAccountModal.addEventListener('click', abrirModalEliminarCuenta);
+    if (btnCloseDeleteAccountModal) btnCloseDeleteAccountModal.addEventListener('click', cerrarModalEliminarCuenta);
+    if (btnCancelDeleteStep1) btnCancelDeleteStep1.addEventListener('click', cerrarModalEliminarCuenta);
+    if (btnCancelDeleteStep2) btnCancelDeleteStep2.addEventListener('click', cerrarModalEliminarCuenta);
+    if (deleteAccountModal) {
+      deleteAccountModal.addEventListener('click', (e) => {
+        if (e.target === deleteAccountModal) cerrarModalEliminarCuenta();
+      });
+    }
+    if (btnToggleDeletePass && deletePassInput) {
+      btnToggleDeletePass.addEventListener('click', () => {
+        const isPass = deletePassInput.type === 'password';
+        deletePassInput.type = isPass ? 'text' : 'password';
+        const ic = btnToggleDeletePass.querySelector('span');
+        if (ic) ic.textContent = isPass ? 'visibility_off' : 'visibility';
+      });
+    }
+
+    if (formDeleteStep1) {
+      formDeleteStep1.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        deleteStep1Error.classList.add('hidden');
+        const password = deletePassInput ? deletePassInput.value : '';
+        if (!password) {
+          deleteStep1Error.textContent = 'Ingresa tu contraseña actual para continuar.';
+          deleteStep1Error.classList.remove('hidden');
+          return;
+        }
+        btnDeleteSendCode.disabled = true;
+        btnDeleteSendCode.classList.add('opacity-75');
+        try {
+          const res = await fetch('/api/perfil/eliminar/solicitar-codigo', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ password })
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            deleteStep1Error.textContent = data.error || 'No se pudo validar tu contraseña.';
+            deleteStep1Error.classList.remove('hidden');
+            return;
+          }
+          if (deletePassInput) deletePassInput.value = '';
+          if (deleteEmailDisplay) {
+            deleteEmailDisplay.textContent = data.correo || (perfilCardEmail ? perfilCardEmail.textContent.trim() : '');
+          }
+          if (data.dev_mode && data.dev_code) {
+            deleteDevCode.textContent = data.dev_code;
+            deleteDevBanner.classList.remove('hidden');
+            showDeleteStep2Feedback('Modo local sin SMTP: usa el código mostrado arriba.', false);
+          } else if (data.email_sent === false) {
+            deleteDevBanner.classList.add('hidden');
+            showDeleteStep2Feedback(data.email_warning || 'No se pudo enviar el correo con el código. Revisa tu configuración SMTP en .env.', true);
+          } else {
+            deleteDevBanner.classList.add('hidden');
+            showDeleteStep2Feedback('Código enviado a tu correo. Revisa también tu carpeta de Spam.', false);
+          }
+          setDeleteAccountStep(2);
+          setTimeout(() => { if (deleteCodeInput) deleteCodeInput.focus(); }, 40);
+        } catch (err) {
+          deleteStep1Error.textContent = 'Error de conexión con el servidor.';
+          deleteStep1Error.classList.remove('hidden');
+        } finally {
+          btnDeleteSendCode.disabled = false;
+          btnDeleteSendCode.classList.remove('opacity-75');
+        }
+      });
+    }
+
+    if (btnDeleteResend) {
+      btnDeleteResend.addEventListener('click', async () => {
+        btnDeleteResend.disabled = true;
+        btnDeleteResend.classList.add('opacity-70');
+        try {
+          const res = await fetch('/api/perfil/eliminar/solicitar-codigo', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ resend: true })
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            showDeleteStep2Feedback(data.error || 'No se pudo reenviar el código.', true);
+            return;
+          }
+          if (data.dev_mode && data.dev_code) {
+            deleteDevCode.textContent = data.dev_code;
+            deleteDevBanner.classList.remove('hidden');
+            showDeleteStep2Feedback('Modo local sin SMTP: usa el nuevo código mostrado arriba.', false);
+          } else if (data.email_sent === false) {
+            deleteDevBanner.classList.add('hidden');
+            showDeleteStep2Feedback(data.email_warning || 'No se pudo enviar el correo. Revisa tu configuración SMTP en .env.', true);
+          } else {
+            deleteDevBanner.classList.add('hidden');
+            showDeleteStep2Feedback('Enviamos un nuevo código a tu correo. Revisa también Spam.', false);
+          }
+        } catch (err) {
+          showDeleteStep2Feedback('Error de conexión al reenviar código.', true);
+        } finally {
+          btnDeleteResend.disabled = false;
+          btnDeleteResend.classList.remove('opacity-70');
+        }
+      });
+    }
+
+    if (formDeleteStep2) {
+      formDeleteStep2.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const codigo = deleteCodeInput ? deleteCodeInput.value.trim() : '';
+        if (codigo.length < 6) {
+          showDeleteStep2Feedback('Ingresa el código de 6 dígitos enviado a tu correo.', true);
+          if (deleteCodeInput) deleteCodeInput.focus();
+          return;
+        }
+        btnDeleteConfirm.disabled = true;
+        btnDeleteConfirm.classList.add('opacity-75');
+        try {
+          const res = await fetch('/api/perfil/eliminar/confirmar', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ codigo })
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            showDeleteStep2Feedback(data.error || 'No se pudo eliminar la cuenta.', true);
+            btnDeleteConfirm.disabled = false;
+            btnDeleteConfirm.classList.remove('opacity-75');
+            return;
+          }
+          deleteAccountStepActive = 1;
+          showDeleteStep2Feedback('Cuenta eliminada correctamente. Redirigiendo...', false);
+          showToast('Tu cuenta de administrador ha sido eliminada');
+          setTimeout(() => {
+            window.location.href = data.redirect || '/login';
+          }, 700);
+        } catch (err) {
+          showDeleteStep2Feedback('Error de conexión con el servidor.', true);
+          btnDeleteConfirm.disabled = false;
+          btnDeleteConfirm.classList.remove('opacity-75');
+        }
       });
     }
 
@@ -2649,16 +3012,22 @@ Incluir también pedidos en estado <strong>Tomado</strong> (<span id="corte-toma
       }
     }
 
-    function abrirVerificacionEmpleado(correo, devCode) {
+    function abrirVerificacionEmpleado(correo, info) {
+      const data = typeof info === 'string' ? { dev_mode: !!info, dev_code: info, email_sent: !info } : (info || {});
       pendingEmpVerifyEmail = correo;
       empVerifyEmailDisplay.textContent = correo;
       empVerifyCodeInput.value = '';
-      empVerifyFeedback.classList.add('hidden');
-      if (devCode) {
-        empVerifyDevCode.textContent = devCode;
+      if (data.dev_mode && data.dev_code) {
+        empVerifyDevCode.textContent = data.dev_code;
         empVerifyDevBanner.classList.remove('hidden');
+        empVerifyFeedback.classList.add('hidden');
       } else {
         empVerifyDevBanner.classList.add('hidden');
+        if (data.email_sent === false) {
+          showEmpBox(empVerifyFeedback, empVerifyFeedbackIcon, empVerifyFeedbackText, data.email_warning || 'No se pudo enviar el correo al colaborador. Revisa la configuración SMTP en .env.', true);
+        } else {
+          empVerifyFeedback.classList.add('hidden');
+        }
       }
       formNuevoEmp.classList.add('hidden');
       empVerifySection.classList.remove('hidden');
@@ -2737,8 +3106,10 @@ Incluir también pedidos en estado <strong>Tomado</strong> (<span id="corte-toma
             renderEmpleados();
             actualizarMetricas();
           }
-          showToast('Colaborador registrado. Verifica su correo para activar la cuenta.');
-          abrirVerificacionEmpleado(data.correo || correo, data.dev_mode ? data.dev_code : '');
+          showToast(data.email_sent === false
+            ? 'Colaborador registrado, pero no se pudo enviar el correo (revisa SMTP en .env).'
+            : 'Colaborador registrado. Verifica su correo para activar la cuenta.');
+          abrirVerificacionEmpleado(data.correo || correo, data);
         } catch (err) {
           showEmpBox(empRegFeedback, empRegFeedbackIcon, empRegFeedbackText, 'Error de conexión con el servidor.', true);
         } finally {
@@ -2808,8 +3179,14 @@ Incluir también pedidos en estado <strong>Tomado</strong> (<span id="corte-toma
           if (data.dev_mode && data.dev_code) {
             empVerifyDevCode.textContent = data.dev_code;
             empVerifyDevBanner.classList.remove('hidden');
+            showEmpBox(empVerifyFeedback, empVerifyFeedbackIcon, empVerifyFeedbackText, 'Modo local sin SMTP: usa el nuevo código mostrado arriba.', false);
+          } else if (data.email_sent === false) {
+            empVerifyDevBanner.classList.add('hidden');
+            showEmpBox(empVerifyFeedback, empVerifyFeedbackIcon, empVerifyFeedbackText, data.email_warning || 'No se pudo enviar el correo. Revisa la configuración SMTP en .env.', true);
+          } else {
+            empVerifyDevBanner.classList.add('hidden');
+            showEmpBox(empVerifyFeedback, empVerifyFeedbackIcon, empVerifyFeedbackText, 'Nuevo código enviado al correo del colaborador. Revisa también Spam.', false);
           }
-          showEmpBox(empVerifyFeedback, empVerifyFeedbackIcon, empVerifyFeedbackText, 'Nuevo código enviado al correo del colaborador.', false);
         } catch (err) {
           showEmpBox(empVerifyFeedback, empVerifyFeedbackIcon, empVerifyFeedbackText, 'Error de conexión al reenviar código.', true);
         } finally {

@@ -1,14 +1,17 @@
 import hmac
+import html
 import json
 import math
 import os
 import re
 import secrets
 import smtplib
+import ssl
 import threading
 import time
 from datetime import datetime, timedelta
 from email.message import EmailMessage
+from email.utils import formataddr, formatdate, make_msgid
 from functools import wraps
 from pathlib import Path
 
@@ -43,6 +46,12 @@ def _es_modo_dev() -> bool:
     return os.environ.get("ASISSTA_DEV_MODE", "false").strip().lower() == "true"
 
 
+def _error_interno(mensaje_usuario: str, exc: Exception):
+    """Registra el detalle técnico en el servidor y devuelve un mensaje genérico seguro al cliente."""
+    print(f"[ERROR INTERNO] {mensaje_usuario}: {exc}", flush=True)
+    return jsonify({"error": f"{mensaje_usuario}. Intenta nuevamente."}), 500
+
+
 def _verificar_rate_limit(clave: str, max_intentos: int = 15, ventana_seg: int = 300) -> bool:
     """Límite en memoria contra fuerza bruta en rutas de autenticación.
     Devuelve True si la petición está permitida, False si excedió el límite."""
@@ -74,14 +83,37 @@ def _generar_codigo_6() -> str:
     return f"{secrets.randbelow(900000) + 100000}"
 
 
-def _enviar_correo(destinatario: str, asunto: str, cuerpo: str) -> tuple[bool, str | None]:
+def _leer_config_smtp() -> tuple[str, int, str, str, str]:
+    """Lee y normaliza la configuración SMTP desde variables de entorno."""
+    host = (os.environ.get("SMTP_HOST") or "").strip().strip('"').strip("'")
+    user = (os.environ.get("SMTP_USER") or "").strip().strip('"').strip("'")
+    password = (os.environ.get("SMTP_PASSWORD") or "").strip().strip('"').strip("'")
+    if host.lower() == "smtp.gmail.com" and " " in password:
+        # Google muestra las Contraseñas de aplicación separadas en 4 bloques con espacios.
+        password = password.replace(" ", "")
+    raw_port = (os.environ.get("SMTP_PORT") or "587").strip().strip('"').strip("'")
+    try:
+        port = int(raw_port)
+    except ValueError:
+        port = 587
+    remitente = (os.environ.get("SMTP_FROM") or user or "no-reply@asissta.local").strip().strip('"').strip("'")
+    return host, port, user, password, remitente
+
+
+def _smtp_configurado() -> bool:
+    host, _, user, password, _ = _leer_config_smtp()
+    return bool(host and user and password)
+
+
+def _enviar_correo(
+    destinatario: str,
+    asunto: str,
+    cuerpo: str,
+    codigo_resaltado: str | None = None,
+) -> tuple[bool, str | None]:
     """Envía correo vía SMTP si SMTP_HOST/SMTP_USER/SMTP_PASSWORD están en .env.
     Si no hay SMTP configurado, imprime el contenido en consola y devuelve (False, None)."""
-    host = (os.environ.get("SMTP_HOST") or "").strip()
-    user = (os.environ.get("SMTP_USER") or "").strip()
-    password = (os.environ.get("SMTP_PASSWORD") or "").strip()
-    port = int(os.environ.get("SMTP_PORT") or "587")
-    remitente = (os.environ.get("SMTP_FROM") or user or "no-reply@asissta.local").strip()
+    host, port, user, password, remitente = _leer_config_smtp()
 
     if not host or not user or not password:
         print(f"\n[CORREO - MODO LOCAL SIN SMTP]\nPara: {destinatario}\nAsunto: {asunto}\n{cuerpo}\n")
@@ -89,24 +121,91 @@ def _enviar_correo(destinatario: str, asunto: str, cuerpo: str) -> tuple[bool, s
 
     msg = EmailMessage()
     msg["Subject"] = asunto
-    msg["From"] = remitente
+    msg["From"] = remitente if "<" in remitente else formataddr(("Asissta", remitente))
     msg["To"] = destinatario
+    msg["Date"] = formatdate(localtime=True)
+    dominio_id = remitente.split("@", 1)[1].rstrip(">") if "@" in remitente else "asissta.local"
+    msg["Message-ID"] = make_msgid(domain=dominio_id)
     msg.set_content(cuerpo)
 
+    parrafos_html = "".join(
+        f"<p style='margin:0 0 12px 0;color:#1e293b;font-size:15px;line-height:1.5;'>{html.escape(linea)}</p>"
+        for linea in cuerpo.splitlines()
+        if linea.strip() and (not codigo_resaltado or linea.strip() != codigo_resaltado.strip())
+    )
+    bloque_codigo = ""
+    if codigo_resaltado:
+        bloque_codigo = (
+            "<div style='margin:20px 0;padding:16px 20px;background:#eef2ff;border:1px solid #c7d2fe;"
+            "border-radius:10px;text-align:center;'>"
+            "<div style='font-size:12px;color:#475569;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;'>"
+            "Código de verificación</div>"
+            f"<div style='font-family:Consolas,Monaco,monospace;font-size:32px;font-weight:700;"
+            f"letter-spacing:8px;color:#1d4ed8;'>{html.escape(codigo_resaltado)}</div>"
+            "</div>"
+        )
+    cuerpo_html = (
+        "<!doctype html><html lang='es'><body style='margin:0;padding:24px;background:#f8fafc;"
+        "font-family:Segoe UI,Arial,sans-serif;'>"
+        "<div style='max-width:520px;margin:0 auto;background:#ffffff;border:1px solid #e2e8f0;"
+        "border-radius:14px;padding:28px;'>"
+        f"<h2 style='margin:0 0 16px 0;color:#0f172a;font-size:19px;'>{html.escape(asunto)}</h2>"
+        f"{parrafos_html}{bloque_codigo}"
+        "<p style='margin:18px 0 0 0;font-size:12px;color:#64748b;'>"
+        "Si no solicitaste este código, puedes ignorar este mensaje.</p>"
+        "</div></body></html>"
+    )
+    msg.add_alternative(cuerpo_html, subtype="html")
+
+    tls_ctx = ssl.create_default_context()
     try:
         if port == 465:
-            with smtplib.SMTP_SSL(host, port, timeout=15) as server:
+            with smtplib.SMTP_SSL(host, port, timeout=15, context=tls_ctx) as server:
+                server.ehlo()
                 server.login(user, password)
                 server.send_message(msg)
         else:
             with smtplib.SMTP(host, port, timeout=15) as server:
-                server.starttls()
+                server.ehlo()
+                server.starttls(context=tls_ctx)
+                server.ehlo()
                 server.login(user, password)
                 server.send_message(msg)
+        print(f"[CORREO SMTP] Enviado correctamente a {destinatario} vía {host}:{port}")
         return True, None
+    except smtplib.SMTPAuthenticationError as e:
+        print(
+            f"[ERROR SMTP AUTH] Autenticación rechazada por {host}:{port} para {user}: {e}. "
+            "Si usas Gmail, habilita la verificación en 2 pasos y usa una 'Contraseña de aplicación' de 16 caracteres."
+        )
+        return False, "Error de autenticación SMTP (verifica SMTP_USER y la contraseña de aplicación)."
     except Exception as e:
-        print(f"[ERROR SMTP] No se pudo enviar correo a {destinatario}: {e}")
+        print(f"[ERROR SMTP] No se pudo enviar correo a {destinatario} vía {host}:{port}: {e}")
         return False, str(e)
+
+
+def _adjuntar_estado_envio_correo(resp: dict, enviado: bool, err_smtp: str | None, codigo: str) -> dict:
+    """Completa la respuesta JSON con el estado real del envío de correo sin filtrar códigos en producción."""
+    smtp_ok = _smtp_configurado()
+    resp["email_sent"] = enviado
+    resp["smtp_configured"] = smtp_ok
+    if not enviado:
+        if not smtp_ok:
+            resp["email_warning"] = (
+                "No se envió el correo porque SMTP no está configurado en .env "
+                "(agrega SMTP_HOST, SMTP_USER y SMTP_PASSWORD, o activa ASISSTA_DEV_MODE=true para pruebas locales)."
+            )
+        else:
+            resp["email_warning"] = (
+                "No se pudo enviar el correo desde el servidor SMTP. "
+                "Revisa las credenciales SMTP en .env (en Gmail usa una Contraseña de aplicación) y la consola del servidor."
+            )
+        if _es_modo_dev():
+            resp["dev_mode"] = True
+            resp["dev_code"] = codigo
+            if err_smtp:
+                resp["smtp_warning"] = err_smtp
+    return resp
 
 
 def _normalizar_modalidad_restaurante(tipo_entrega: str, valor: str | None) -> str | None:
@@ -261,6 +360,8 @@ def _asegurar_esquema(conn):
             "ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS codigo_expira TIMESTAMP;",
             "ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS reset_codigo VARCHAR(12);",
             "ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS reset_expira TIMESTAMP;",
+            "ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS delete_codigo VARCHAR(12);",
+            "ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS delete_expira TIMESTAMP;",
             "ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS tema_color VARCHAR(30) NOT NULL DEFAULT 'asissta';",
             "ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS accesibilidad_json TEXT DEFAULT '{}';",
         ):
@@ -427,8 +528,6 @@ def inicio():
     usuario = session.get("usuario")
     if not usuario:
         return redirect(url_for("panel.vista_login"))
-    if _es_admin(usuario):
-        return redirect(url_for("panel.vista_dueno"))
     return redirect(url_for("panel.vista_empleado"))
 
 
@@ -436,9 +535,7 @@ def inicio():
 def vista_login():
     usuario = session.get("usuario")
     if usuario:
-        return redirect(
-            url_for("panel.vista_dueno" if _es_admin(usuario) else "panel.vista_empleado")
-        )
+        return redirect(url_for("panel.vista_empleado"))
     return render_template("login.html")
 
 
@@ -446,9 +543,7 @@ def vista_login():
 def vista_registro():
     usuario = session.get("usuario")
     if usuario:
-        return redirect(
-            url_for("panel.vista_dueno" if _es_admin(usuario) else "panel.vista_empleado")
-        )
+        return redirect(url_for("panel.vista_empleado"))
     return render_template("registro.html")
 
 
@@ -508,35 +603,64 @@ def api_register():
         with conn.cursor() as cur:
             cur.execute(
                 """
-                INSERT INTO usuarios (nombre, correo, password_hash, rol, email_verificado, codigo_verificacion, codigo_expira)
-                VALUES (%s, %s, %s, %s, FALSE, %s, %s)
-                RETURNING id, nombre, correo, rol;
+                SELECT id, COALESCE(email_verificado, TRUE)
+                FROM usuarios
+                WHERE LOWER(correo) = LOWER(%s)
+                LIMIT 1;
                 """,
-                (nombre, correo, pw_hash, rol, codigo, expira),
+                (correo,),
             )
-            row = cur.fetchone()
+            existente = cur.fetchone()
+            if existente:
+                if existente[1]:
+                    return jsonify({"error": "Ese correo electrónico ya está registrado."}), 409
+                # Si la cuenta existía pero nunca se verificó (ej. fallo previo de correo), regenera datos y código
+                cur.execute(
+                    """
+                    UPDATE usuarios
+                    SET nombre = %s,
+                        password_hash = %s,
+                        rol = %s,
+                        codigo_verificacion = %s,
+                        codigo_expira = %s
+                    WHERE id = %s
+                    RETURNING id, nombre, correo, rol;
+                    """,
+                    (nombre, pw_hash, rol, codigo, expira, existente[0]),
+                )
+                row = cur.fetchone()
+            else:
+                cur.execute(
+                    """
+                    INSERT INTO usuarios (nombre, correo, password_hash, rol, email_verificado, codigo_verificacion, codigo_expira)
+                    VALUES (%s, %s, %s, %s, FALSE, %s, %s)
+                    RETURNING id, nombre, correo, rol;
+                    """,
+                    (nombre, correo, pw_hash, rol, codigo, expira),
+                )
+                row = cur.fetchone()
     except psycopg2.errors.UniqueViolation:
         return jsonify({"error": "Ese correo electrónico ya está registrado."}), 409
     except psycopg2.Error as e:
-        return jsonify({"error": f"Error de base de datos: {e}"}), 500
+        return _error_interno("Error de base de datos", e)
 
     enviado, err_smtp = _enviar_correo(
         correo,
         "Asissta — Código de verificación de correo",
         f"Hola {nombre},\n\nTu código de verificación para activar tu cuenta en Asissta es:\n\n{codigo}\n\nEste código vence en 15 minutos.",
+        codigo_resaltado=codigo,
     )
 
-    resp = {
-        "ok": True,
-        "requires_verification": True,
-        "correo": row[2],
-        "email_sent": enviado,
-    }
-    if not enviado and _es_modo_dev():
-        resp["dev_mode"] = True
-        resp["dev_code"] = codigo
-        if err_smtp:
-            resp["smtp_warning"] = err_smtp
+    resp = _adjuntar_estado_envio_correo(
+        {
+            "ok": True,
+            "requires_verification": True,
+            "correo": row[2],
+        },
+        enviado,
+        err_smtp,
+        codigo,
+    )
     return jsonify(resp), 201
 
 
@@ -585,7 +709,7 @@ def api_verify_email():
                 (row[0],),
             )
     except psycopg2.Error as e:
-        return jsonify({"error": f"Error al verificar el correo: {e}"}), 500
+        return _error_interno("Error al verificar el correo", e)
 
     rol_norm = _normalizar_rol(row[3])
     usuario_sesion = {
@@ -595,7 +719,7 @@ def api_verify_email():
         "rol": rol_norm,
     }
     session["usuario"] = usuario_sesion
-    destino = "/dueno" if rol_norm == "ADMINISTRADOR" else "/empleado"
+    destino = "/empleado"
     return jsonify({"ok": True, "usuario": usuario_sesion, "redirect": destino})
 
 
@@ -627,19 +751,15 @@ def api_resend_code():
             if not row:
                 return jsonify({"error": "No hay una cuenta pendiente de verificación con ese correo."}), 404
     except psycopg2.Error as e:
-        return jsonify({"error": f"Error al reenviar código: {e}"}), 500
+        return _error_interno("Error al reenviar código", e)
 
     enviado, err_smtp = _enviar_correo(
         row[1],
         "Asissta — Nuevo código de verificación",
         f"Hola {row[0]},\n\nTu nuevo código de verificación es:\n\n{codigo}\n\nVence en 15 minutos.",
+        codigo_resaltado=codigo,
     )
-    resp = {"ok": True, "email_sent": enviado}
-    if not enviado and _es_modo_dev():
-        resp["dev_mode"] = True
-        resp["dev_code"] = codigo
-        if err_smtp:
-            resp["smtp_warning"] = err_smtp
+    resp = _adjuntar_estado_envio_correo({"ok": True}, enviado, err_smtp, codigo)
     return jsonify(resp)
 
 
@@ -648,9 +768,11 @@ def api_forgot_password():
     if not _verificar_rate_limit("auth_forgot", max_intentos=8, ventana_seg=300):
         return jsonify({"error": "Demasiadas solicitudes de recuperación. Espera unos minutos."}), 429
     data = request.get_json(silent=True) or {}
-    correo = (data.get("correo") or "").strip().lower()
+    correo = (data.get("correo") or data.get("email") or "").strip().lower()
     if not correo:
-        return jsonify({"error": "Ingresa tu correo electrónico registrado."}), 400
+        return jsonify({"error": "Ingresa tu correo electrónico de Google registrado."}), 400
+    if not re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", correo):
+        return jsonify({"error": "Ingresa un correo electrónico válido (ej. tu_correo@gmail.com)."}), 400
 
     codigo = _generar_codigo_6()
     expira = datetime.now() + timedelta(minutes=15)
@@ -671,20 +793,54 @@ def api_forgot_password():
             if not row:
                 return jsonify({"error": "No existe una cuenta registrada con ese correo."}), 404
     except psycopg2.Error as e:
-        return jsonify({"error": f"Error al generar código de recuperación: {e}"}), 500
+        return _error_interno("Error al generar código de recuperación", e)
 
     enviado, err_smtp = _enviar_correo(
         row[1],
-        "Asissta — Recuperación de contraseña",
-        f"Hola {row[0]},\n\nRecibimos una solicitud para restablecer tu contraseña.\nTu código de recuperación es:\n\n{codigo}\n\nEste código vence en 15 minutos.",
+        "Asissta — Código para recuperar tu contraseña",
+        (
+            f"Hola {row[0]},\n\n"
+            "Recibimos una solicitud para restablecer la contraseña de tu cuenta en Asissta.\n"
+            "Ingresa este código de 6 dígitos en la pantalla de inicio de sesión para crear una nueva contraseña:\n\n"
+            f"{codigo}\n\n"
+            "Este código vence en 15 minutos. Si no solicitaste este cambio, ignora este mensaje."
+        ),
+        codigo_resaltado=codigo,
     )
-    resp = {"ok": True, "correo": row[1], "email_sent": enviado}
-    if not enviado and _es_modo_dev():
-        resp["dev_mode"] = True
-        resp["dev_code"] = codigo
-        if err_smtp:
-            resp["smtp_warning"] = err_smtp
+    resp = _adjuntar_estado_envio_correo({"ok": True, "correo": row[1]}, enviado, err_smtp, codigo)
     return jsonify(resp)
+
+
+@panel_bp.route("/api/auth/verify-reset-code", methods=["POST"])
+def api_verify_reset_code():
+    """Valida que el código de recuperación de 6 dígitos siga vigente antes de cambiar la clave."""
+    if not _verificar_rate_limit("auth_reset_check", max_intentos=12, ventana_seg=300):
+        return jsonify({"error": "Demasiados intentos. Espera unos minutos."}), 429
+    data = request.get_json(silent=True) or {}
+    correo = (data.get("correo") or data.get("email") or "").strip().lower()
+    codigo = (data.get("codigo") or "").strip()
+    if not correo or len(codigo) < 6:
+        return jsonify({"error": "Ingresa tu correo y el código de 6 dígitos."}), 400
+    try:
+        conn = _get_conn()
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                SELECT reset_codigo, reset_expira
+                FROM usuarios
+                WHERE LOWER(correo) = LOWER(%s)
+                LIMIT 1;
+                """,
+                (correo,),
+            )
+            row = cur.fetchone()
+            if not row or not row[0] or not hmac.compare_digest(str(row[0]), codigo):
+                return jsonify({"error": "El código de recuperación es incorrecto."}), 400
+            if row[1] is not None and row[1] < datetime.now():
+                return jsonify({"error": "El código expiró. Solicita uno nuevo."}), 400
+    except psycopg2.Error as e:
+        return _error_interno("Error al validar el código", e)
+    return jsonify({"ok": True})
 
 
 @panel_bp.route("/api/auth/reset-password", methods=["POST"])
@@ -732,7 +888,7 @@ def api_reset_password():
                 (nuevo_hash, row[0]),
             )
     except psycopg2.Error as e:
-        return jsonify({"error": f"Error al restablecer la contraseña: {e}"}), 500
+        return _error_interno("Error al restablecer la contraseña", e)
 
     return jsonify({"ok": True, "redirect": "/login"})
 
@@ -764,7 +920,7 @@ def api_login():
             )
             row = cur.fetchone()
     except psycopg2.Error as e:
-        return jsonify({"error": f"Error de base de datos: {e}"}), 500
+        return _error_interno("Error de base de datos", e)
 
     if not row or not check_password_hash(row[3], password):
         return jsonify({"error": "Correo/usuario o contraseña incorrectos."}), 401
@@ -785,7 +941,7 @@ def api_login():
         "rol": rol_norm,
     }
     session["usuario"] = usuario_sesion
-    destino = "/dueno" if rol_norm == "ADMINISTRADOR" else "/empleado"
+    destino = "/empleado"
     return jsonify({"ok": True, "usuario": usuario_sesion, "redirect": destino})
 
 
@@ -847,7 +1003,7 @@ def api_listar_pedidos():
             """)
             filas_detalles = cur.fetchall()
     except psycopg2.Error as e:
-        return jsonify({"error": f"Error al consultar pedidos: {e}"}), 500
+        return _error_interno("Error al consultar pedidos", e)
 
     items_por_pedido = {}
     for pedido_id, producto_id, cantidad, nombre_prod, precio_unit in filas_detalles:
@@ -1012,7 +1168,7 @@ def api_crear_pedido():
                     ),
                 )
     except psycopg2.Error as e:
-        return jsonify({"error": f"Error al crear el pedido: {e}"}), 500
+        return _error_interno("Error al crear el pedido", e)
 
     return jsonify({"ok": True, "id": str(pedido_id), "total": total}), 201
 
@@ -1096,7 +1252,7 @@ def api_modificar_pedido(pedido_id: int):
             else:
                 cur.execute("DELETE FROM envios_domicilio WHERE pedido_id = %s;", (pedido_id,))
     except psycopg2.Error as e:
-        return jsonify({"error": f"Error al modificar el pedido: {e}"}), 500
+        return _error_interno("Error al modificar el pedido", e)
 
     return jsonify({"ok": True, "id": str(pedido_id), "total": total})
 
@@ -1135,7 +1291,7 @@ def api_actualizar_estado_pedido(pedido_id: int):
             if not row:
                 return jsonify({"error": "Pedido no encontrado."}), 404
     except psycopg2.Error as e:
-        return jsonify({"error": f"Error al actualizar pedido: {e}"}), 500
+        return _error_interno("Error al actualizar pedido", e)
 
     return jsonify({
         "ok": True,
@@ -1156,7 +1312,7 @@ def api_eliminar_pedido(pedido_id: int):
             if not borrado:
                 return jsonify({"error": "Pedido no encontrado."}), 404
     except psycopg2.Error as e:
-        return jsonify({"error": f"Error al eliminar pedido: {e}"}), 500
+        return _error_interno("Error al eliminar pedido", e)
 
     return jsonify({"ok": True, "id": str(pedido_id)})
 
@@ -1177,7 +1333,7 @@ def api_obtener_filtros():
                 if clave in filtros:
                     filtros[clave] = bool(habilitado)
     except psycopg2.Error as e:
-        return jsonify({"error": f"Error al consultar configuración de filtros: {e}"}), 500
+        return _error_interno("Error al consultar configuración de filtros", e)
 
     return jsonify({"filtros": filtros})
 
@@ -1215,7 +1371,7 @@ def api_guardar_filtros():
                 if clave in filtros:
                     filtros[clave] = bool(habilitado)
     except psycopg2.Error as e:
-        return jsonify({"error": f"Error al guardar configuración de filtros: {e}"}), 500
+        return _error_interno("Error al guardar configuración de filtros", e)
 
     return jsonify({"ok": True, "filtros": filtros})
 
@@ -1252,7 +1408,7 @@ def api_obtener_notificaciones():
             )
             row = cur.fetchone()
     except psycopg2.Error as e:
-        return jsonify({"error": f"Error al consultar notificaciones: {e}"}), 500
+        return _error_interno("Error al consultar notificaciones", e)
 
     if not row:
         return jsonify({
@@ -1318,7 +1474,7 @@ def api_guardar_notificaciones():
             )
             row = cur.fetchone()
     except psycopg2.Error as e:
-        return jsonify({"error": f"Error al guardar notificaciones: {e}"}), 500
+        return _error_interno("Error al guardar notificaciones", e)
 
     return jsonify({
         "ok": True,
@@ -1346,7 +1502,7 @@ def api_listar_productos():
             """)
             filas = cur.fetchall()
     except psycopg2.Error as e:
-        return jsonify({"error": f"Error al consultar productos: {e}"}), 500
+        return _error_interno("Error al consultar productos", e)
 
     productos = [
         {
@@ -1399,7 +1555,7 @@ def api_agregar_producto():
             )
             row = cur.fetchone()
     except psycopg2.Error as e:
-        return jsonify({"error": f"Error al guardar el producto: {e}"}), 500
+        return _error_interno("Error al guardar el producto", e)
 
     return jsonify({
         "ok": True,
@@ -1456,7 +1612,7 @@ def api_actualizar_producto(prod_id: int):
             if not row:
                 return jsonify({"error": "Producto no encontrado."}), 404
     except psycopg2.Error as e:
-        return jsonify({"error": f"Error al actualizar el producto: {e}"}), 500
+        return _error_interno("Error al actualizar el producto", e)
 
     return jsonify({
         "ok": True,
@@ -1485,7 +1641,7 @@ def api_eliminar_producto(prod_id: int):
             "error": "No se puede eliminar este producto porque ya forma parte de pedidos registrados."
         }), 409
     except psycopg2.Error as e:
-        return jsonify({"error": f"Error al eliminar el producto: {e}"}), 500
+        return _error_interno("Error al eliminar el producto", e)
 
     return jsonify({"ok": True, "id": prod_id})
 
@@ -1503,7 +1659,7 @@ def api_listar_categorias():
             cur.execute("SELECT id, nombre FROM categorias ORDER BY nombre ASC;")
             filas = cur.fetchall()
     except psycopg2.Error as e:
-        return jsonify({"error": f"Error al consultar categorías: {e}"}), 500
+        return _error_interno("Error al consultar categorías", e)
 
     categorias = [{"id": row[0], "nombre": row[1]} for row in filas]
     return jsonify({"categorias": categorias})
@@ -1533,7 +1689,7 @@ def api_agregar_categoria():
     except psycopg2.errors.UniqueViolation:
         return jsonify({"error": "Esa categoría ya existe."}), 409
     except psycopg2.Error as e:
-        return jsonify({"error": f"Error al agregar la categoría: {e}"}), 500
+        return _error_interno("Error al agregar la categoría", e)
 
     return jsonify({"ok": True, "categoria": {"id": row[0], "nombre": row[1]}}), 201
 
@@ -1549,7 +1705,7 @@ def api_eliminar_categoria(cat_id: int):
             if not row:
                 return jsonify({"error": "Categoría no encontrada."}), 404
     except psycopg2.Error as e:
-        return jsonify({"error": f"Error al eliminar la categoría: {e}"}), 500
+        return _error_interno("Error al eliminar la categoría", e)
 
     return jsonify({"ok": True, "id": row[0], "nombre": row[1]})
 
@@ -1575,7 +1731,7 @@ def api_listar_empleados():
             """)
             filas = cur.fetchall()
     except psycopg2.Error as e:
-        return jsonify({"error": f"Error al consultar colaboradores: {e}"}), 500
+        return _error_interno("Error al consultar colaboradores", e)
 
     empleados = [
         {
@@ -1626,12 +1782,13 @@ def api_registrar_empleado_por_dueno():
     except psycopg2.errors.UniqueViolation:
         return jsonify({"error": "Ese correo electrónico ya está registrado."}), 409
     except psycopg2.Error as e:
-        return jsonify({"error": f"Error al registrar el colaborador: {e}"}), 500
+        return _error_interno("Error al registrar el colaborador", e)
 
     enviado, err_smtp = _enviar_correo(
         correo,
         "Asissta — Código de verificación de cuenta de colaborador",
         f"Hola {nombre},\n\nEl administrador ha creado tu cuenta de colaborador en Asissta.\nTu código de verificación es:\n\n{codigo}\n\nEste código vence en 15 minutos.",
+        codigo_resaltado=codigo,
     )
 
     perfil_colab = {
@@ -1641,19 +1798,18 @@ def api_registrar_empleado_por_dueno():
         "fecha_registro": row[3] or "",
         "email_verificado": False,
     }
-    resp = {
-        "ok": True,
-        "requires_verification": True,
-        "correo": row[2],
-        "email_sent": enviado,
-        "empleado": perfil_colab,
-        "colaborador": perfil_colab,
-    }
-    if not enviado and _es_modo_dev():
-        resp["dev_mode"] = True
-        resp["dev_code"] = codigo
-        if err_smtp:
-            resp["smtp_warning"] = err_smtp
+    resp = _adjuntar_estado_envio_correo(
+        {
+            "ok": True,
+            "requires_verification": True,
+            "correo": row[2],
+            "empleado": perfil_colab,
+            "colaborador": perfil_colab,
+        },
+        enviado,
+        err_smtp,
+        codigo,
+    )
     return jsonify(resp), 201
 
 
@@ -1686,7 +1842,7 @@ def api_verificar_empleado_por_dueno():
                 return jsonify({"error": "No se encontró un colaborador con ese correo."}), 404
 
             if not row[6]:
-                if (row[4] or "") != codigo:
+                if not row[4] or not hmac.compare_digest(str(row[4]), codigo):
                     return jsonify({"error": "El código de verificación es incorrecto."}), 400
                 if row[5] is not None and row[5] < datetime.now():
                     return jsonify({"error": "El código expiró. Reenvía un código nuevo."}), 400
@@ -1701,7 +1857,7 @@ def api_verificar_empleado_por_dueno():
                     (row[0],),
                 )
     except psycopg2.Error as e:
-        return jsonify({"error": f"Error al verificar el correo del colaborador: {e}"}), 500
+        return _error_interno("Error al verificar el correo del colaborador", e)
 
     perfil_colab = {
         "id": row[0],
@@ -1745,19 +1901,15 @@ def api_reenviar_codigo_empleado():
             if not row:
                 return jsonify({"error": "No hay un colaborador pendiente de verificación con ese correo."}), 404
     except psycopg2.Error as e:
-        return jsonify({"error": f"Error al reenviar código: {e}"}), 500
+        return _error_interno("Error al reenviar código", e)
 
     enviado, err_smtp = _enviar_correo(
         row[1],
         "Asissta — Nuevo código de verificación de colaborador",
         f"Hola {row[0]},\n\nTu nuevo código de verificación de cuenta en Asissta es:\n\n{codigo}\n\nVence en 15 minutos.",
+        codigo_resaltado=codigo,
     )
-    resp = {"ok": True, "email_sent": enviado}
-    if not enviado and _es_modo_dev():
-        resp["dev_mode"] = True
-        resp["dev_code"] = codigo
-        if err_smtp:
-            resp["smtp_warning"] = err_smtp
+    resp = _adjuntar_estado_envio_correo({"ok": True}, enviado, err_smtp, codigo)
     return jsonify(resp)
 
 
@@ -1780,7 +1932,7 @@ def api_eliminar_empleado(user_id: int):
             if not row:
                 return jsonify({"error": "Perfil de colaborador no encontrado."}), 404
     except psycopg2.Error as e:
-        return jsonify({"error": f"Error al eliminar el perfil de colaborador: {e}"}), 500
+        return _error_interno("Error al eliminar el perfil de colaborador", e)
 
     return jsonify({"ok": True, "id": row[0], "nombre": row[1]})
 
@@ -1796,34 +1948,20 @@ def api_obtener_logo_restaurante():
     try:
         conn = _get_conn()
         with conn.cursor() as cur:
-            row = None
-            if _es_admin(usuario):
-                cur.execute(
-                    """
-                    SELECT COALESCE(logo_url, ''),
-                           COALESCE(logo_pos_x, 50),
-                           COALESCE(logo_pos_y, 50),
-                           COALESCE(logo_zoom, 100)
-                    FROM usuarios
-                    WHERE id = %s;
-                    """,
-                    (usuario["id"],),
-                )
-                row = cur.fetchone()
-            if not row or not row[0]:
-                cur.execute("""
-                    SELECT COALESCE(logo_url, ''),
-                           COALESCE(logo_pos_x, 50),
-                           COALESCE(logo_pos_y, 50),
-                           COALESCE(logo_zoom, 100)
-                    FROM usuarios
-                    WHERE rol IN ('ADMINISTRADOR', 'DUENO') AND logo_url IS NOT NULL AND TRIM(logo_url) <> ''
-                    ORDER BY id DESC
-                    LIMIT 1;
-                """)
-                row = cur.fetchone()
+            cur.execute(
+                """
+                SELECT COALESCE(logo_url, ''),
+                       COALESCE(logo_pos_x, 50),
+                       COALESCE(logo_pos_y, 50),
+                       COALESCE(logo_zoom, 100)
+                FROM usuarios
+                WHERE id = %s;
+                """,
+                (usuario["id"],),
+            )
+            row = cur.fetchone()
     except psycopg2.Error as e:
-        return jsonify({"error": f"Error al consultar el logo: {e}"}), 500
+        return _error_interno("Error al consultar el logo", e)
 
     if not row:
         return jsonify({"logo_url": "", "logo_pos_x": 50, "logo_pos_y": 50, "logo_zoom": 100})
@@ -1887,7 +2025,7 @@ def api_obtener_preferencias():
             )
             row = cur.fetchone()
     except psycopg2.Error as e:
-        return jsonify({"error": f"Error al consultar preferencias: {e}"}), 500
+        return _error_interno("Error al consultar preferencias", e)
 
     if not row:
         return jsonify({"tema_color": "asissta", "accesibilidad": dict(ACCESIBILIDAD_DEFAULT)})
@@ -1930,7 +2068,7 @@ def api_guardar_preferencias():
             if not row:
                 return jsonify({"error": "Usuario no encontrado."}), 404
     except psycopg2.Error as e:
-        return jsonify({"error": f"Error al guardar preferencias: {e}"}), 500
+        return _error_interno("Error al guardar preferencias", e)
 
     return jsonify({
         "ok": True,
@@ -1940,11 +2078,11 @@ def api_guardar_preferencias():
 
 
 # ============================================================
-#  API de Perfil del Dueño (Nombre, Logo y Contraseña — Solo Dueño)
+#  API de Perfil de Usuario (Nombre, Foto y Contraseña — Admin y Colaborador)
 # ============================================================
 
 @panel_bp.route("/api/perfil", methods=["GET"])
-@_requiere_dueno
+@_requiere_login
 def api_obtener_perfil():
     uid = session["usuario"]["id"]
     try:
@@ -1966,7 +2104,7 @@ def api_obtener_perfil():
             if not row:
                 return jsonify({"error": "Usuario no encontrado."}), 404
     except psycopg2.Error as e:
-        return jsonify({"error": f"Error al consultar el perfil: {e}"}), 500
+        return _error_interno("Error al consultar el perfil", e)
 
     return jsonify({
         "perfil": {
@@ -1983,7 +2121,7 @@ def api_obtener_perfil():
 
 
 @panel_bp.route("/api/perfil", methods=["PUT"])
-@_requiere_dueno
+@_requiere_login
 def api_actualizar_perfil():
     uid = session["usuario"]["id"]
     data = request.get_json(silent=True) or {}
@@ -2052,7 +2190,7 @@ def api_actualizar_perfil():
             )
             row = cur.fetchone()
     except psycopg2.Error as e:
-        return jsonify({"error": f"Error al actualizar el perfil: {e}"}), 500
+        return _error_interno("Error al actualizar el perfil", e)
 
     session["usuario"] = {
         "id": row[0],
@@ -2074,6 +2212,164 @@ def api_actualizar_perfil():
             "logo_zoom": int(row[7]),
         },
     })
+
+
+@panel_bp.route("/api/perfil/eliminar/solicitar-codigo", methods=["POST"])
+@_requiere_dueno
+def api_solicitar_codigo_eliminar_cuenta():
+    """Paso 1 para eliminar una cuenta de Administrador:
+    valida la contraseña actual y envía un código de autenticación de 6 dígitos al correo."""
+    if not _verificar_rate_limit("admin_delete_req", max_intentos=8, ventana_seg=300):
+        return jsonify({"error": "Demasiados intentos. Espera unos minutos e intenta de nuevo."}), 429
+
+    uid = session["usuario"]["id"]
+    data = request.get_json(silent=True) or {}
+    password = data.get("password") or ""
+    es_reenvio = bool(data.get("resend"))
+
+    try:
+        conn = _get_conn()
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                SELECT id, nombre, correo, password_hash, rol, delete_codigo
+                FROM usuarios
+                WHERE id = %s AND rol IN ('ADMINISTRADOR', 'DUENO')
+                LIMIT 1;
+                """,
+                (uid,),
+            )
+            row = cur.fetchone()
+            if not row:
+                return jsonify({"error": "Solo una cuenta de Administrador puede eliminarse desde esta opción."}), 403
+
+            if es_reenvio:
+                if session.get("delete_account_verified_uid") != uid or not row[5]:
+                    return jsonify({"error": "Primero confirma tu contraseña actual para solicitar el código."}), 400
+            else:
+                if not password:
+                    return jsonify({"error": "Ingresa tu contraseña actual para continuar."}), 400
+                if not check_password_hash(row[3], password):
+                    return jsonify({"error": "La contraseña actual es incorrecta."}), 401
+
+            codigo = _generar_codigo_6()
+            expira = datetime.now() + timedelta(minutes=15)
+            cur.execute(
+                """
+                UPDATE usuarios
+                SET delete_codigo = %s,
+                    delete_expira = %s
+                WHERE id = %s;
+                """,
+                (codigo, expira, uid),
+            )
+    except psycopg2.Error as e:
+        return _error_interno("Error al preparar la eliminación de cuenta", e)
+
+    session["delete_account_verified_uid"] = uid
+
+    enviado, err_smtp = _enviar_correo(
+        row[2],
+        "Asissta — Código de confirmación para eliminar tu cuenta",
+        (
+            f"Hola {row[1]},\n\n"
+            "Recibimos una solicitud para eliminar permanentemente tu cuenta de Administrador en Asissta.\n"
+            "Para confirmar esta acción, ingresa el siguiente código de autenticación:\n\n"
+            f"{codigo}\n\n"
+            "Este código vence en 15 minutos. Si no solicitaste eliminar tu cuenta, cambia tu contraseña de inmediato."
+        ),
+        codigo_resaltado=codigo,
+    )
+
+    resp = _adjuntar_estado_envio_correo(
+        {
+            "ok": True,
+            "correo": row[2],
+        },
+        enviado,
+        err_smtp,
+        codigo,
+    )
+    return jsonify(resp)
+
+
+@panel_bp.route("/api/perfil/eliminar/confirmar", methods=["POST"])
+@_requiere_dueno
+def api_confirmar_eliminar_cuenta():
+    """Paso 2 para eliminar una cuenta de Administrador:
+    valida el código enviado al correo, elimina la cuenta y cierra la sesión."""
+    if not _verificar_rate_limit("admin_delete_confirm", max_intentos=8, ventana_seg=300):
+        return jsonify({"error": "Demasiados intentos de verificación. Espera unos minutos."}), 429
+
+    uid = session["usuario"]["id"]
+    if session.get("delete_account_verified_uid") != uid:
+        return jsonify({"error": "Primero debes confirmar tu contraseña actual."}), 403
+
+    data = request.get_json(silent=True) or {}
+    codigo = (data.get("codigo") or "").strip()
+    if len(codigo) < 6:
+        return jsonify({"error": "Ingresa el código de 6 dígitos enviado a tu correo."}), 400
+
+    try:
+        conn = _get_conn()
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                SELECT id, rol, delete_codigo, delete_expira
+                FROM usuarios
+                WHERE id = %s AND rol IN ('ADMINISTRADOR', 'DUENO')
+                LIMIT 1;
+                """,
+                (uid,),
+            )
+            row = cur.fetchone()
+            if not row:
+                return jsonify({"error": "Solo una cuenta de Administrador puede eliminarse desde esta opción."}), 403
+
+            if not row[2] or not hmac.compare_digest(str(row[2]), codigo):
+                return jsonify({"error": "El código de autenticación es incorrecto."}), 400
+            if row[3] is not None and row[3] < datetime.now():
+                return jsonify({"error": "El código expiró. Solicita un código nuevo."}), 400
+
+            cur.execute(
+                """
+                DELETE FROM usuarios
+                WHERE id = %s AND rol IN ('ADMINISTRADOR', 'DUENO')
+                RETURNING id;
+                """,
+                (uid,),
+            )
+            borrado = cur.fetchone()
+            if not borrado:
+                return jsonify({"error": "No se pudo eliminar la cuenta."}), 404
+    except psycopg2.Error as e:
+        return _error_interno("Error al eliminar la cuenta", e)
+
+    session.clear()
+    return jsonify({"ok": True, "redirect": "/login"})
+
+
+@panel_bp.route("/api/perfil/eliminar/cancelar", methods=["POST"])
+@_requiere_dueno
+def api_cancelar_eliminar_cuenta():
+    """Invalida cualquier código de eliminación pendiente al cerrar o cancelar el modal."""
+    uid = session["usuario"]["id"]
+    session.pop("delete_account_verified_uid", None)
+    try:
+        conn = _get_conn()
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                UPDATE usuarios
+                SET delete_codigo = NULL,
+                    delete_expira = NULL
+                WHERE id = %s;
+                """,
+                (uid,),
+            )
+    except psycopg2.Error:
+        pass
+    return jsonify({"ok": True})
 
 
 # ============================================================
@@ -2103,7 +2399,7 @@ def api_resumen_corte_caja():
             """)
             filas_cortes = cur.fetchall()
     except psycopg2.Error as e:
-        return jsonify({"error": f"Error al consultar corte de caja: {e}"}), 500
+        return _error_interno("Error al consultar corte de caja", e)
 
     term_count = 0
     term_total = 0.0
@@ -2247,7 +2543,7 @@ def api_realizar_corte_caja():
                 (corte_id, ids_corte),
             )
     except psycopg2.Error as e:
-        return jsonify({"error": f"Error al realizar el corte de caja: {e}"}), 500
+        return _error_interno("Error al realizar el corte de caja", e)
 
     return jsonify({
         "ok": True,
@@ -2334,7 +2630,7 @@ def api_historial_ventas():
             """)
             detalles = cur.fetchall()
     except psycopg2.Error as e:
-        return jsonify({"error": f"Error al consultar historial de ventas: {e}"}), 500
+        return _error_interno("Error al consultar historial de ventas", e)
 
     items_map = {}
     for pid, qty, pname, punit in detalles:

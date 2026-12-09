@@ -6,6 +6,7 @@ import os
 import re
 import threading
 import time
+import unicodedata
 from contextlib import asynccontextmanager
 from pathlib import Path
 from urllib.parse import urlencode
@@ -130,6 +131,115 @@ _PALABRAS_ES = {
 }
 
 
+# ── Palabras clave para interrumpir a la IA (barge-in anti-ruido ES / EN) ───
+# Mientras la IA está hablando, ruidos ambientales o ecos NO la detienen;
+# únicamente se detiene si detecta alguna de estas palabras o frases clave.
+PALABRAS_CLAVE_INTERRUPCION_ES: tuple[str, ...] = (
+    # Detener / pausar
+    "detente", "deten", "detener", "detenerte", "detengase", "de tente", "tente",
+    "parale", "parate", "para ya", "para por favor", "esperate",
+    "espera", "esperame", "espere", "espereme", "un momento", "un segundo", "un segundito",
+    "aguanta", "alto", "basta", "ya basta", "pausa", "silencio", "callate",
+    "dejame hablar", "deja hablar", "no hables",
+    # Llamar atención / pedir que escuche
+    "oye", "oyes", "oiga", "oigame", "ey",
+    "escuchame", "escucharme", "escucha me", "escucha", "me escuchas", "escuchas",
+    "disculpa", "disculpe", "perdon", "perdoname", "perdona", "permiteme", "permite", "con permiso",
+    "a ver", "mira", "mire", "bueno", "atencion", "asistente", "asissta",
+    # Pedir / corregir / cambiar / preguntar
+    "quiero", "queria", "quisiera", "necesito", "pedir", "ordenar", "dame", "ponme",
+    "agrega", "agregame", "agregar", "quita", "quitame", "quitar",
+    "cambia", "cambiame", "cambiar", "cancela", "cancelame", "cancelar",
+    "corregir", "equivocaste", "mejor no", "no quiero", "ya no", "no espera", "espera no",
+    "pregunta", "preguntar", "tengo una pregunta", "otra cosa", "puedo hablar",
+    "te digo", "repiteme", "repite", "otra vez", "mas despacio",
+)
+
+PALABRAS_CLAVE_INTERRUPCION_EN: tuple[str, ...] = (
+    # Stop / pause / wait
+    "stop", "stopping", "please stop", "no stop", "stop talking",
+    "hold on", "hold up", "hang on", "wait", "waiting", "wait please", "no wait",
+    "wait a second", "wait a minute", "wait up", "one second", "one moment",
+    "just a second", "just a moment", "pause", "quiet", "shut up", "enough", "slow down",
+    "let me speak", "let me talk",
+    # Get attention / listen
+    "listen", "listening", "listen to me", "hey", "excuse me", "excuse",
+    "pardon", "pardon me", "sorry", "are you there", "can you hear me", "hear me",
+    "assistant", "asissta", "look",
+    # Order / change / ask / correct
+    "i want", "i would like", "i'd like", "id like", "want to", "i need", "give me",
+    "can i", "could i", "may i", "order",
+    "add", "remove", "change", "cancel", "actually", "instead",
+    "never mind", "nevermind", "wrong", "question", "i have a question",
+    "repeat", "say that again", "tell you", "speak",
+)
+
+PALABRAS_CLAVE_INTERRUPCION: tuple[str, ...] = (
+    PALABRAS_CLAVE_INTERRUPCION_ES + PALABRAS_CLAVE_INTERRUPCION_EN
+)
+
+# Palabras que por sí solas solo piden detener/pausar/escuchar (sin incluir aún el pedido)
+_PALABRAS_SOLO_PAUSA: set[str] = {
+    "detente", "deten", "detener", "detenerte", "detengase", "de", "tente",
+    "parale", "parate", "para", "ya", "por", "favor", "espera", "esperame",
+    "espere", "espereme", "esperate", "un", "momento", "segundo", "segundito",
+    "aguanta", "alto", "basta", "pausa", "silencio", "callate", "dejame", "deja",
+    "hablar", "no", "hables", "oye", "oyes", "oiga", "oigame", "ey",
+    "escuchame", "escucharme", "escucha", "me", "escuchas", "disculpa", "disculpe",
+    "perdon", "perdoname", "perdona", "permiteme", "permite", "con", "permiso",
+    "a", "ver", "mira", "mire", "bueno", "atencion", "asistente", "asissta",
+    "stop", "stopping", "please", "hold", "on", "up", "hang", "wait", "waiting",
+    "second", "minute", "moment", "one", "just", "pause", "quiet", "shut",
+    "enough", "slow", "down", "let", "speak", "talk", "talking", "listen",
+    "listening", "to", "hey", "excuse", "pardon", "sorry", "are", "you", "there",
+    "can", "hear", "assistant", "look",
+}
+
+
+def _normalizar_texto_clave(texto: str) -> str:
+    if not texto:
+        return ""
+    sin_acentos = "".join(
+        c for c in unicodedata.normalize("NFKD", texto.lower())
+        if unicodedata.category(c) != "Mn"
+    )
+    sin_acentos = sin_acentos.replace("’", "'").replace("`", "'")
+    limpio = re.sub(r"[^a-z0-9'\s]+", " ", sin_acentos)
+    return re.sub(r"\s+", " ", limpio).strip()
+
+
+_RE_PALABRA_CLAVE_INTERRUPCION = re.compile(
+    r"(?<!\w)(?:"
+    + "|".join(
+        re.escape(_normalizar_texto_clave(k))
+        for k in sorted(set(PALABRAS_CLAVE_INTERRUPCION), key=len, reverse=True)
+        if _normalizar_texto_clave(k)
+    )
+    + r")(?!\w)",
+    re.IGNORECASE,
+)
+
+
+def _detectar_palabra_clave_interrupcion(texto: str) -> str | None:
+    """Devuelve la palabra/frase clave de interrupción encontrada en `texto` (ES o EN),
+    o `None` si el texto no contiene ninguna palabra clave."""
+    normalizado = _normalizar_texto_clave(texto)
+    if not normalizado:
+        return None
+    m = _RE_PALABRA_CLAVE_INTERRUPCION.search(normalizado)
+    return m.group(0) if m else None
+
+
+def _es_solo_interrupcion(texto: str) -> bool:
+    """True si el cliente solo dijo una orden de pausa/atención (ej. 'detente',
+    'oye', 'espera', 'stop', 'hold on') sin incluir todavía su pregunta o pedido."""
+    normalizado = _normalizar_texto_clave(texto)
+    if not normalizado:
+        return False
+    palabras = normalizado.split()
+    return bool(palabras) and all(p in _PALABRAS_SOLO_PAUSA for p in palabras)
+
+
 def _detectar_idioma_heuristico(texto: str, por_defecto: str = "es") -> str:
     if not texto:
         return por_defecto
@@ -148,14 +258,63 @@ def _detectar_idioma_heuristico(texto: str, por_defecto: str = "es") -> str:
 _RE_FUGA_SECRETO = re.compile(
     r"(?:KEY0[A-Za-z0-9_-]{12,}|sk-(?:ant-|proj-)?[A-Za-z0-9_-]{12,}|gsk_[A-Za-z0-9]{12,}|AIza[0-9A-Za-z_-]{12,}|"
     r"\b(?:SELECT|INSERT\s+INTO|UPDATE\s+\w+\s+SET|DELETE\s+FROM|DROP\s+TABLE|CREATE\s+TABLE)\b|"
-    r"\b(?:password_hash|reset_codigo|codigo_verificacion|OPENAI_API_KEY|ANTHROPIC_API_KEY|DEEPGRAM_API_KEY|TELNYX_API_KEY|POSTGRES_PASSWORD|FLASK_SECRET_KEY|PROMPT_SISTEMA|ejecutar_sql)\b)",
+    r"\b(?:password_hash|reset_codigo|delete_codigo|codigo_verificacion|OPENAI_API_KEY|ANTHROPIC_API_KEY|DEEPGRAM_API_KEY|TELNYX_API_KEY|POSTGRES_PASSWORD|FLASK_SECRET_KEY|PROMPT_SISTEMA|ejecutar_sql)\b)",
     re.IGNORECASE,
 )
 
 
+_RE_MONEDA_PREFIJO = re.compile(
+    r"(?:(?:MXN|MX|US|USD)\s*)?\$\s*(\d{1,3}(?:,\d{3})*|\d+)(?:\.(\d{1,2}))?(?:\s*(?:MXN|USD|pesos\s+mexicanos|mexican\s+pesos|pesos?|d[oó]lares?|dollars?))?\b",
+    re.IGNORECASE,
+)
+_RE_MONEDA_SUFIJO = re.compile(
+    r"\b(\d{1,3}(?:,\d{3})*|\d+)(?:\.(\d{1,2}))?\s*(?:MXN|USD|US\s*dollars?|d[oó]lares?|dollars?|pesos\s*MXN|Mexican\s+pesos\s*MXN)\b",
+    re.IGNORECASE,
+)
+_RE_PALABRA_DOLAR_ES = re.compile(r"\b(?:us\s*dollars?|dollars?|d[oó]lares|d[oó]lar|usd)\b", re.IGNORECASE)
+_RE_PALABRA_DOLAR_EN = re.compile(r"\b(?:us\s*dollars?|dollars?|dollar|d[oó]lares|d[oó]lar|usd)\b", re.IGNORECASE)
+
+
+def _formatear_monto_mxn(entero_raw: str, decimales_raw: str | None, idioma: str) -> str:
+    entero = entero_raw.replace(",", "")
+    centavos = 0
+    if decimales_raw:
+        centavos = int(decimales_raw.ljust(2, "0")[:2])
+    es_en = (idioma or "").lower() == "en"
+    if es_en:
+        unidad = "Mexican peso" if entero == "1" and centavos == 0 else "Mexican pesos"
+        if centavos > 0:
+            c_unit = "cent" if centavos == 1 else "cents"
+            return f"{entero} {unidad} and {centavos} {c_unit}"
+        return f"{entero} {unidad}"
+    unidad = "peso" if entero == "1" and centavos == 0 else "pesos"
+    if centavos > 0:
+        c_unit = "centavo" if centavos == 1 else "centavos"
+        return f"{entero} {unidad} con {centavos} {c_unit}"
+    return f"{entero} {unidad}"
+
+
+def _normalizar_moneda_mxn(texto: str, idioma: str = "es") -> str:
+    """Convierte cualquier símbolo `$`, `MXN`, `USD` o mención de dólares/dollars
+    a pesos mexicanos hablados para que Deepgram TTS NUNCA diga dólares."""
+    if not texto:
+        return texto
+    es_en = (idioma or "").lower() == "en"
+    res = _RE_MONEDA_PREFIJO.sub(lambda m: _formatear_monto_mxn(m.group(1), m.group(2), idioma), texto)
+    res = _RE_MONEDA_SUFIJO.sub(lambda m: _formatear_monto_mxn(m.group(1), m.group(2), idioma), res)
+    if es_en:
+        res = _RE_PALABRA_DOLAR_EN.sub("Mexican pesos", res)
+        res = re.sub(r"\bMexican\s+pesos(?:\s+Mexican\s+pesos|\s+pesos|\s+MXN)+\b", "Mexican pesos", res, flags=re.IGNORECASE)
+    else:
+        res = _RE_PALABRA_DOLAR_ES.sub("pesos", res)
+        res = re.sub(r"\bpesos(?:\s+pesos|\s+MXN)+\b", "pesos", res, flags=re.IGNORECASE)
+    res = res.replace("$", "")
+    return re.sub(r"\s+", " ", res).strip()
+
+
 def _limpiar_texto_voz(texto: str, idioma: str = "es") -> str:
-    """Elimina etiquetas [EN]/[ES], formato Markdown y bloquea cualquier
-    fuga accidental de SQL, credenciales o variables internas antes del TTS."""
+    """Elimina etiquetas [EN]/[ES], formato Markdown, normaliza precios a pesos
+    mexicanos (MXN) y bloquea cualquier fuga accidental de SQL o credenciales."""
     limpio = _RE_TAG_IDIOMA.sub("", texto)
     limpio = _RE_LISTA_MD.sub("", limpio)
     limpio = limpio.replace("**", "").replace("__", "").replace("`", "").replace("*", "")
@@ -166,7 +325,7 @@ def _limpiar_texto_voz(texto: str, idioma: str = "es") -> str:
             if (idioma or "").lower() == "en"
             else "Solo puedo ayudarte con el menú y los pedidos del restaurante."
         )
-    return limpio
+    return _normalizar_moneda_mxn(limpio, idioma)
 
 
 def _modelo_tts_para_idioma(idioma: str) -> str:
@@ -302,9 +461,9 @@ def _url_stt_deepgram(encoding_telnyx: str, sample_rate: int,
 
 class TranscriptorDeepgram:
     """Sesión en vivo de STT + LLM + TTS para UNA llamada con soporte de:
-    - Barge-in real: si el cliente habla mientras la IA está hablando (o Telnyx
-      sigue reproduciendo audio en cola), corta LLM/TTS y envía `{"event": "clear"}`
-      a Telnyx para callar a la IA al instante y escuchar al cliente.
+    - Barge-in por palabras clave (ES/EN): ignora ruidos ambientales mientras la IA
+      habla y solo la detiene (cortando LLM/TTS + `{"event": "clear"}` a Telnyx)
+      cuando el cliente pronuncia una palabra clave de interrupción.
     - Cambio automático entre Español e Inglés (STT `language=multi` + voces
       Aura-2 en español e inglés)."""
 
@@ -322,6 +481,12 @@ class TranscriptorDeepgram:
         self.bytes_por_segundo = 8000
         self.generando_audio = False
         self.bot_hablando_hasta = 0.0        # reloj monotónico estimado de reproducción en Telnyx
+        self.ultimo_audio_enviado = 0.0      # última vez que se envió audio a Telnyx
+        self.marcas_pendientes: set[str] = set()
+        self._mark_seq = 0
+        self.interrupcion_autorizada = False
+        self.esperando_cliente = False
+        self._ack_silencio_task: asyncio.Task | None = None
         self.cancel_event = threading.Event()
         self._lector = None
         self._tareas: set[asyncio.Task] = set()
@@ -360,7 +525,22 @@ class TranscriptorDeepgram:
     def esta_ia_activa(self) -> bool:
         """True si el servidor sigue generando/enviando TTS o si Telnyx aún
         está reproduciendo audio previamente enviado en el buffer de salida."""
-        return self.generando_audio or (time.monotonic() < self.bot_hablando_hasta)
+        return (
+            self.generando_audio
+            or bool(self.marcas_pendientes)
+            or (time.monotonic() < self.bot_hablando_hasta)
+        )
+
+    def registrar_mark_completado(self, nombre_marca: str | None):
+        if nombre_marca:
+            self.marcas_pendientes.discard(nombre_marca)
+        if not self.marcas_pendientes and not self.generando_audio:
+            self.bot_hablando_hasta = 0.0
+
+    def _cancelar_ack_silencio(self):
+        if self._ack_silencio_task is not None and not self._ack_silencio_task.done():
+            self._ack_silencio_task.cancel()
+        self._ack_silencio_task = None
 
     async def _enviar_ws_json(self, payload: dict):
         async with self.lock_ws:
@@ -368,20 +548,45 @@ class TranscriptorDeepgram:
 
     async def interrumpir_ia(self, motivo: str = "voz del cliente"):
         """Detiene cualquier generación/descarga en curso y vacía el buffer de
-        reproducción de Telnyx con el evento `clear`."""
-        tenia_actividad = self.esta_ia_activa()
+        reproducción de Telnyx con el evento `clear` de forma atómica."""
         self.cancel_event.set()
-        self.bot_hablando_hasta = 0.0
-        if tenia_actividad:
-            print(f"🛑 [{self.stream_id}] Barge-in ({motivo}): IA detenida para escuchar al cliente")
-            try:
-                await self._enviar_ws_json({"event": "clear"})
-            except Exception as e:
-                print(f"   ⚠️  No se pudo enviar clear a Telnyx: {e}")
+        self._cancelar_ack_silencio()
+        print(f"🛑 [{self.stream_id}] Barge-in ({motivo}): IA detenida para escuchar al cliente")
+        try:
+            async with self.lock_ws:
+                self.marcas_pendientes.clear()
+                self.bot_hablando_hasta = 0.0
+                await self.ws_telnyx.send_text(json.dumps({"event": "clear"}))
+        except Exception as e:
+            self.marcas_pendientes.clear()
+            self.bot_hablando_hasta = 0.0
+            print(f"   ⚠️  No se pudo enviar clear a Telnyx: {e}")
+
+    async def _confirmar_escucha_si_silencio(self, idioma: str):
+        """Si el cliente solo dijo 'detente'/'espera'/'stop' y permanece en silencio
+        2.2 segundos esperando confirmación, responde brevemente que está escuchando."""
+        try:
+            await asyncio.sleep(2.2)
+            if not self.esperando_cliente or self.hablando or self.esta_ia_activa():
+                return
+            self.esperando_cliente = False
+            frase_ack = "Yes, I'm listening." if idioma == "en" else "Sí, dime, te escucho."
+            print(f"🤖  [{self.stream_id}] ({idioma.upper()}) {frase_ack}")
+            async with self.lock_turno:
+                cancel_local = threading.Event()
+                self.cancel_event = cancel_local
+                self.interrupcion_autorizada = False
+                self.generando_audio = True
+                try:
+                    await self._tts_a_telnyx(frase_ack, idioma, cancel_local)
+                finally:
+                    self.generando_audio = False
+        except asyncio.CancelledError:
+            pass
 
     async def _tts_a_telnyx(self, texto: str, idioma: str, cancel_event: threading.Event):
         """Sintetiza `texto` en el idioma correspondiente y envía cada chunk a
-        Telnyx actualizando la estimación de duración en reproducción."""
+        Telnyx verificando cancelación dentro de `lock_ws` para corte instantáneo."""
         if cancel_event.is_set():
             return
 
@@ -390,36 +595,69 @@ class TranscriptorDeepgram:
         descarga = asyncio.create_task(
             run_in_threadpool(_tts_deepgram_streaming, texto, idioma, loop, cola, cancel_event)
         )
+        envio_audio = False
         try:
             while True:
-                chunk = await cola.get()
+                if cancel_event.is_set():
+                    break
+                try:
+                    chunk = await asyncio.wait_for(cola.get(), timeout=0.05)
+                except asyncio.TimeoutError:
+                    continue
                 if chunk is None:
                     break
                 if cancel_event.is_set():
-                    continue
+                    break
                 if isinstance(chunk, Exception):
                     print(f"   ⚠️  Deepgram TTS fallo: {chunk}")
                     break
-                await self._enviar_ws_json({
+                payload_media = json.dumps({
                     "event": "media",
                     "media": {"payload": base64.b64encode(chunk).decode("ascii")},
                 })
-                ahora = time.monotonic()
-                duracion_chunk = len(chunk) / self.bytes_por_segundo
-                self.bot_hablando_hasta = max(self.bot_hablando_hasta, ahora) + duracion_chunk
+                async with self.lock_ws:
+                    if cancel_event.is_set():
+                        break
+                    await self.ws_telnyx.send_text(payload_media)
+                    ahora = time.monotonic()
+                    duracion_chunk = len(chunk) / self.bytes_por_segundo
+                    if not envio_audio:
+                        self.bot_hablando_hasta = max(self.bot_hablando_hasta, ahora) + duracion_chunk + 0.45
+                    else:
+                        self.bot_hablando_hasta = max(self.bot_hablando_hasta, ahora) + duracion_chunk
+                    self.ultimo_audio_enviado = ahora
+                    envio_audio = True
+
+            if envio_audio and not cancel_event.is_set():
+                self._mark_seq += 1
+                mark_name = f"tts-{self._mark_seq}"
+                async with self.lock_ws:
+                    if not cancel_event.is_set():
+                        self.marcas_pendientes.add(mark_name)
+                        await self.ws_telnyx.send_text(
+                            json.dumps({"event": "mark", "mark": {"name": mark_name}})
+                        )
         finally:
-            await descarga
             if cancel_event.is_set():
-                self.bot_hablando_hasta = 0.0
                 try:
-                    await self._enviar_ws_json({"event": "clear"})
+                    await asyncio.wait_for(descarga, timeout=0.25)
+                except (asyncio.TimeoutError, Exception):
+                    pass
+                try:
+                    async with self.lock_ws:
+                        self.marcas_pendientes.clear()
+                        self.bot_hablando_hasta = 0.0
+                        await self.ws_telnyx.send_text(json.dumps({"event": "clear"}))
                 except Exception:
                     pass
+            else:
+                await descarga
 
     async def hablar_bienvenida(self, texto: str):
         async with self.lock_turno:
             cancel_local = threading.Event()
             self.cancel_event = cancel_local
+            self.interrupcion_autorizada = False
             self.generando_audio = True
             try:
                 await self._tts_a_telnyx(texto, "es", cancel_local)
@@ -428,7 +666,7 @@ class TranscriptorDeepgram:
 
     async def responder_y_hablar(self, pregunta: str):
         """Ejecuta el turno del LLM en streaming y reproduce frase por frase,
-        abortando limpiamente si el cliente interrumpe a mitad de respuesta."""
+        abortando limpiamente si el cliente interrumpe con una palabra clave."""
         # Actualiza pista rápida de idioma según lo que acaba de decir el cliente
         idioma_detectado_usr = _detectar_idioma_heuristico(pregunta, self.idioma_actual)
         self.idioma_actual = idioma_detectado_usr
@@ -436,6 +674,7 @@ class TranscriptorDeepgram:
         async with self.lock_turno:
             cancel_local = threading.Event()
             self.cancel_event = cancel_local
+            self.interrupcion_autorizada = False
             self.generando_audio = True
             cola_frases: asyncio.Queue = asyncio.Queue()
             loop = asyncio.get_running_loop()
@@ -453,11 +692,16 @@ class TranscriptorDeepgram:
             )
             try:
                 while True:
-                    item = await cola_frases.get()
+                    if cancel_local.is_set():
+                        break
+                    try:
+                        item = await asyncio.wait_for(cola_frases.get(), timeout=0.05)
+                    except asyncio.TimeoutError:
+                        continue
                     if item is None:
                         break
                     if cancel_local.is_set():
-                        continue
+                        break
                     if isinstance(item, Exception):
                         print(f"   ⚠️  LLM fallo: {item}")
                         break
@@ -472,7 +716,13 @@ class TranscriptorDeepgram:
                     await self._tts_a_telnyx(frase, idioma_frase, cancel_local)
             finally:
                 self.generando_audio = False
-                await generacion
+                if cancel_local.is_set():
+                    try:
+                        await asyncio.wait_for(generacion, timeout=0.25)
+                    except (asyncio.TimeoutError, Exception):
+                        pass
+                else:
+                    await generacion
 
     async def enviar_audio(self, audio_crudo: bytes):
         """Reenvía a Deepgram el payload G.711 entrante del cliente."""
@@ -486,20 +736,46 @@ class TranscriptorDeepgram:
                 tipo = data.get("type")
 
                 if tipo == "SpeechStarted":
-                    if not self.hablando:
+                    # No interrumpir la IA solo por detección de ruido/VAD (SpeechStarted):
+                    # la interrupción únicamente ocurre cuando se escucha una palabra clave.
+                    if self.esperando_cliente:
+                        self._cancelar_ack_silencio()
+                    if not self.esta_ia_activa() and not self.hablando:
                         self.hablando = True
                         print(f"🎙️  [{self.stream_id}] cliente empieza a hablar")
-                    if self.esta_ia_activa():
-                        await self.interrumpir_ia("SpeechStarted")
 
                 elif tipo == "Results":
                     alternativas = data.get("channel", {}).get("alternatives") or [{}]
                     alternativa = alternativas[0] if isinstance(alternativas[0], dict) else {}
                     texto = (alternativa.get("transcript") or "").strip()
 
-                    # Si el cliente está diciendo palabras mientras la IA habla, cortar de inmediato
-                    if texto and self.esta_ia_activa():
-                        await self.interrumpir_ia("transcripción entrante")
+                    if texto and self.esperando_cliente:
+                        self._cancelar_ack_silencio()
+
+                    ia_activa = self.esta_ia_activa()
+                    kw = _detectar_palabra_clave_interrupcion(texto) if texto else None
+
+                    if ia_activa and not self.interrupcion_autorizada:
+                        if kw:
+                            self.interrupcion_autorizada = True
+                            self.esperando_cliente = False
+                            self.hablando = True
+                            await self.interrumpir_ia(f"palabra clave '{kw}'")
+                        else:
+                            if data.get("is_final") and texto:
+                                print(
+                                    f"🔇 [{self.stream_id}] Ruido/audio ignorado mientras la IA habla: {texto!r}"
+                                )
+                            continue
+                    elif (
+                        not ia_activa
+                        and not self.interrupcion_autorizada
+                        and kw
+                        and (time.monotonic() - self.ultimo_audio_enviado) < 3.0
+                    ):
+                        # Si Telnyx aún tuviera audio residual en cola de red, forzamos clear
+                        self.interrupcion_autorizada = True
+                        await self.interrumpir_ia(f"palabra clave '{kw}'")
 
                     if data.get("is_final"):
                         self.ultimo_interino = ""
@@ -513,6 +789,8 @@ class TranscriptorDeepgram:
                         self._cerrar_turno()
 
                 elif tipo == "UtteranceEnd":
+                    if self.esta_ia_activa() and not self.interrupcion_autorizada:
+                        continue
                     if not self.parciales and self.ultimo_interino:
                         self.parciales.append(self.ultimo_interino)
                         self.ultimo_interino = ""
@@ -525,21 +803,49 @@ class TranscriptorDeepgram:
             self.hablando = False
             print(f"🎙️  [{self.stream_id}] cliente deja de hablar")
         if not self.parciales:
+            self.interrupcion_autorizada = False
             return
         texto = " ".join(self.parciales).strip()
         self.parciales = []
         self.ultimo_interino = ""
         if not texto:
+            self.interrupcion_autorizada = False
             return
-        print(f"🗣️  [{self.stream_id}] {texto}")
-        # Si aún quedaba una respuesta anterior corriendo, señalamos cancelación antes de encolar el nuevo turno
-        if self.esta_ia_activa():
+        vino_de_interrupcion = self.interrupcion_autorizada
+        if self.esta_ia_activa() and not vino_de_interrupcion:
+            kw = _detectar_palabra_clave_interrupcion(texto)
+            if not kw:
+                print(f"🔇 [{self.stream_id}] Turno sin palabra clave ignorado mientras la IA habla: {texto!r}")
+                return
+            vino_de_interrupcion = True
             self.cancel_event.set()
+            self.marcas_pendientes.clear()
             self.bot_hablando_hasta = 0.0
+        self.interrupcion_autorizada = False
+
+        # Si el cliente solo dijo una palabra de pausa/atención ('detente', 'oye', 'espera',
+        # 'stop', 'hold on'), nos quedamos callados escuchando su solicitud real en vez de
+        # hablarle encima de inmediato.
+        if vino_de_interrupcion and _es_solo_interrupcion(texto):
+            idioma_pausa = _detectar_idioma_heuristico(texto, self.idioma_actual)
+            self.idioma_actual = idioma_pausa
+            self.esperando_cliente = True
+            self._cancelar_ack_silencio()
+            self._ack_silencio_task = self._lanzar_tarea(
+                self._confirmar_escucha_si_silencio(idioma_pausa)
+            )
+            print(f"👂 [{self.stream_id}] IA pausada tras '{texto}' — escuchando al cliente...")
+            return
+
+        self.esperando_cliente = False
+        self._cancelar_ack_silencio()
+        print(f"🗣️  [{self.stream_id}] {texto}")
         self._lanzar_tarea(self.responder_y_hablar(texto))
 
     async def cerrar(self):
         self.cancel_event.set()
+        self._cancelar_ack_silencio()
+        self.marcas_pendientes.clear()
         self.bot_hablando_hasta = 0.0
         for t in list(self._tareas):
             if not t.done():
@@ -637,6 +943,11 @@ async def websocket_endpoint(websocket: WebSocket):
                     await transcriptores[stream_id].enviar_audio(
                         base64.b64decode(payload_b64)
                     )
+
+            elif event == "mark":
+                marca = (data.get("mark") or {}).get("name")
+                if stream_id in transcriptores:
+                    transcriptores[stream_id].registrar_mark_completado(marca)
 
             elif event == "stop":
                 info = data.get("stop", {})

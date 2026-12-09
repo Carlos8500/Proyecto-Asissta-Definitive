@@ -294,9 +294,95 @@ html[data-theme="oscuro"] .text-emerald-900 {
   position: absolute;
   inset: -25%;
   background:
-    radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.16), transparent 45%),
-    radial-gradient(circle at 80% 75%, rgba(255, 255, 255, 0.12), transparent 45%);
+    radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.18), transparent 45%),
+    radial-gradient(circle at 80% 75%, rgba(255, 255, 255, 0.14), transparent 45%);
   pointer-events: none;
+}
+
+.asissta-hero-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.65), transparent 85%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.65), transparent 85%);
+  pointer-events: none;
+}
+
+/* Tarjeta principal de autenticación (Login y Registro) */
+.asissta-auth-card {
+  box-shadow: 0 24px 64px -18px rgba(15, 23, 42, 0.16), 0 4px 16px -4px rgba(15, 23, 42, 0.06);
+}
+
+/* Ondas animadas de voz IA en el hero de Login/Registro */
+@keyframes asisstaVoiceBar {
+  0%, 100% { transform: scaleY(0.35); opacity: 0.7; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+.asissta-voice-bars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5px;
+  height: 14px;
+}
+
+.asissta-voice-bars span {
+  display: block;
+  width: 2.5px;
+  height: 100%;
+  border-radius: 9999px;
+  background: #6ee7b7;
+  transform-origin: center;
+  animation: asisstaVoiceBar 1.15s ease-in-out infinite;
+}
+
+.asissta-voice-bars span:nth-child(2) { animation-delay: 0.15s; height: 100%; }
+.asissta-voice-bars span:nth-child(3) { animation-delay: 0.32s; height: 75%; }
+.asissta-voice-bars span:nth-child(4) { animation-delay: 0.48s; height: 90%; }
+
+/* Tarjetas glass dentro del panel hero */
+.asissta-hero-feature {
+  background: rgba(255, 255, 255, 0.10);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.asissta-hero-feature:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-1px);
+}
+
+/* Envoltorio de input: el ícono se ilumina al enfocar */
+.asissta-field-wrap .asissta-field-icon {
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.asissta-field-wrap:focus-within .asissta-field-icon {
+  color: rgb(var(--c-primary));
+  transform: scale(1.06);
+}
+
+/* Selector de rol táctil en Registro */
+.role-card {
+  transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.role-card:hover {
+  transform: translateY(-1.5px);
+}
+
+/* Micro-movimiento en flecha de botón principal */
+.asissta-cta-arrow {
+  transition: transform 0.2s ease;
+}
+
+button:hover .asissta-cta-arrow {
+  transform: translateX(3px);
 }
 
 .asissta-btn-gradient {
@@ -620,5 +706,390 @@ html.a11y-reduce-motion *::after {
   }
   ::-webkit-scrollbar-thumb:hover {
     background: rgb(var(--c-outline) / 0.5);
+  }
+}
+
+/* ==========================================================================
+   UX/UI PREMIUM EXCLUSIVO PARA CELULARES Y TABLETS (<= 1023px)
+   Nota: Escritorio y laptop (>= 1024px / Tailwind lg+) permanecen 100% intactos.
+   ========================================================================== */
+
+@keyframes asisstaSheetUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Base compartida para Celulares y Tablets (<= 1023px) ────────────────── */
+@media (max-width: 1023px) {
+  /* Ergonomía táctil: sin destello gris y sin retardo de 300ms */
+  a, button, input, select, textarea, label {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  button:not(:disabled):active,
+  a:active {
+    transform: scale(0.975);
+  }
+
+  html.a11y-reduce-motion button:active,
+  html.a11y-reduce-motion a:active {
+    transform: none !important;
+  }
+
+  /* Encabezado superior tipo app con vidrio esmerilado y profundidad sutil */
+  header.asissta-header-glass {
+    height: 64px;
+    background: var(--header-glass);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    box-shadow: 0 6px 24px -10px rgba(15, 23, 42, 0.16);
+  }
+
+  header.asissta-header-glass #btn-gh-nav-open,
+  header.asissta-header-glass #btn-gh-user-menu {
+    min-width: 44px;
+    min-height: 44px;
+    box-shadow: 0 2px 10px -4px rgba(15, 23, 42, 0.14);
+  }
+
+  /* Menú lateral deslizable con esquinas redondeadas y filas amplias táctiles */
+  #gh-nav-drawer {
+    border-radius: 0 24px 24px 0;
+    box-shadow: 16px 0 44px -10px rgba(15, 23, 42, 0.28);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+
+  #gh-nav-drawer nav a,
+  #gh-nav-drawer nav button {
+    min-height: 48px;
+    border-radius: 14px;
+    font-size: 14.5px;
+    letter-spacing: -0.005em;
+  }
+
+  /* Menú desplegable de cuenta */
+  #gh-user-menu-dropdown {
+    border-radius: 20px;
+    padding: 10px;
+    box-shadow: 0 18px 42px -10px rgba(15, 23, 42, 0.24), 0 4px 12px -4px rgba(15, 23, 42, 0.1);
+  }
+
+  #gh-user-menu-dropdown a,
+  #gh-user-menu-dropdown button {
+    min-height: 44px;
+    border-radius: 12px;
+  }
+
+  /* Tarjetas elevadas con jerarquía visual limpia y bordes suaves */
+  .asissta-card,
+  #section-perfil > div:first-child,
+  #section-menu > div,
+  #section-filtros > div,
+  #section-empleados > div,
+  #section-corte > div,
+  #section-notificaciones > div {
+    border-radius: 20px;
+    box-shadow: 0 4px 20px -6px rgba(15, 23, 42, 0.09), 0 1px 3px rgba(15, 23, 42, 0.04);
+  }
+
+  /* Tarjetas de pedidos más expresivas y fáciles de escanear */
+  #orders-grid article.asissta-card {
+    border-radius: 20px;
+    box-shadow: 0 8px 24px -10px rgba(15, 23, 42, 0.14), 0 1px 4px rgba(15, 23, 42, 0.05);
+  }
+
+  /* Barra de bienvenida con acento sutil de marca */
+  #emp-pedidos-view > section.asissta-card:first-child {
+    background: linear-gradient(
+      135deg,
+      rgb(var(--c-surface-lowest)) 0%,
+      rgb(var(--c-primary-fixed) / 0.35) 100%
+    );
+    border-color: rgb(var(--c-primary) / 0.22);
+  }
+
+  /* Botones de acción principal más persuasivos */
+  .asissta-btn-gradient {
+    box-shadow: 0 8px 20px -8px rgb(var(--c-primary) / 0.52);
+  }
+
+  /* Sliders (Volumen, Duración, Encuadre X/Y/Zoom) más cómodos para dedos */
+  input[type="range"] {
+    height: 8px;
+    border-radius: 9999px;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 9999px;
+    background: rgb(var(--c-primary));
+    border: 3px solid rgb(var(--c-surface-lowest));
+    box-shadow: 0 3px 10px rgb(var(--c-primary) / 0.45);
+    cursor: pointer;
+  }
+
+  /* Botones flotantes de Tema y Accesibilidad en Login/Registro/Recuperar */
+  #asissta-floating-prefs {
+    top: max(12px, env(safe-area-inset-top));
+    right: 12px;
+    gap: 8px;
+  }
+
+  #asissta-floating-prefs button {
+    min-height: 44px;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 6px 18px -6px rgba(15, 23, 42, 0.2);
+  }
+
+  /* Pantallas de autenticación (Login, Registro, Recuperar) persuasivas en móvil y tablet */
+  body.asissta-auth-bg {
+    padding-top: 68px !important;
+    padding-bottom: max(24px, env(safe-area-inset-bottom)) !important;
+    align-items: flex-start !important;
+  }
+
+  body.asissta-auth-bg > main {
+    border-radius: 24px !important;
+    box-shadow: 0 22px 54px -14px rgba(15, 23, 42, 0.2), 0 4px 14px -4px rgba(15, 23, 42, 0.08) !important;
+  }
+
+  /* Mostrar el banner de marca persuasivo que antes estaba oculto debajo de 1024px */
+  body.asissta-auth-bg .asissta-hero-panel {
+    display: flex !important;
+    padding: 24px 24px 22px !important;
+    gap: 16px;
+  }
+
+  body.asissta-auth-bg .asissta-hero-panel h2 {
+    font-size: 23px !important;
+    line-height: 30px !important;
+  }
+
+  body.asissta-auth-bg .asissta-input {
+    min-height: 50px;
+    border-radius: 14px;
+  }
+
+  body.asissta-auth-bg button[type="submit"] {
+    min-height: 52px;
+    border-radius: 14px;
+    font-size: 15px;
+    letter-spacing: 0.01em;
+  }
+}
+
+/* ── Refinamientos específicos para TABLETS (768px – 1023px) ─────────────── */
+@media (min-width: 768px) and (max-width: 1023px) {
+  body.asissta-auth-bg {
+    align-items: center !important;
+    padding: 76px 24px 32px !important;
+  }
+
+  body.asissta-auth-bg > main {
+    max-width: 720px !important;
+  }
+
+  body.asissta-auth-bg .asissta-hero-panel {
+    padding: 28px 32px !important;
+  }
+
+  /* En tablet mostrar las tarjetas de propuesta de valor en 2 columnas limpias */
+  body.asissta-auth-bg .asissta-hero-panel > div.mt-8 {
+    margin-top: 8px !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px !important;
+  }
+
+  body.asissta-auth-bg > main > section:not(.asissta-hero-panel) {
+    padding: 32px 36px !important;
+  }
+
+  /* Panel de Pedidos y Admin en Tablet: retícula cómoda de 2 columnas */
+  main {
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+  }
+
+  #orders-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 18px !important;
+  }
+
+  #grid-productos,
+  #grid-empleados {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+  }
+
+  #perfil-avatars-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  /* Modales centrados y amplios en Tablet */
+  [role="dialog"]:not(#asissta-prefs-drawer) {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 24px !important;
+  }
+
+  [role="dialog"]:not(#asissta-prefs-drawer) > div {
+    border-radius: 24px !important;
+    box-shadow: 0 28px 64px -14px rgba(15, 23, 42, 0.34) !important;
+  }
+}
+
+/* ── Refinamientos específicos para CELULARES (<= 767px) ─────────────────── */
+@media (max-width: 767px) {
+  body.asissta-auth-bg {
+    padding: 64px 14px max(22px, env(safe-area-inset-bottom)) !important;
+  }
+
+  /* Banner compacto y persuasivo en celular para mantener el formulario visible de inmediato */
+  body.asissta-auth-bg .asissta-hero-panel {
+    padding: 18px 20px 16px !important;
+  }
+
+  body.asissta-auth-bg .asissta-hero-panel > div.mt-8,
+  body.asissta-auth-bg .asissta-hero-panel > div:first-child .asissta-hero-feature {
+    display: none !important;
+  }
+
+  body.asissta-auth-bg .asissta-hero-panel h2 {
+    font-size: 20px !important;
+    line-height: 26px !important;
+  }
+
+  body.asissta-auth-bg .asissta-hero-panel p {
+    font-size: 13px !important;
+  }
+
+  /* Espaciado limpio del contenedor principal para no chocar con el dock flotante */
+  main {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  /* Barra de filtros deslizable horizontalmente (ahorra altura vertical y muestra pedidos de inmediato) */
+  #filters-bar {
+    padding: 10px 12px !important;
+    border-radius: 18px !important;
+  }
+
+  #main-order-filters {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    padding-bottom: 2px;
+    gap: 8px !important;
+  }
+
+  #main-order-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  #main-order-filters .order-filter-btn {
+    scroll-snap-align: start;
+    min-height: 40px;
+    padding-left: 14px;
+    padding-right: 14px;
+    white-space: nowrap;
+  }
+
+  /* Avatares compactos en 3 columnas (6 opciones en 2 filas sin scroll largo) */
+  #perfil-avatars-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  #perfil-avatars-grid .perfil-avatar-opt {
+    padding: 8px 6px !important;
+    border-radius: 16px !important;
+    gap: 6px !important;
+  }
+
+  #perfil-avatars-grid .perfil-avatar-opt > div {
+    width: 64px !important;
+    height: 64px !important;
+  }
+
+  #perfil-avatars-grid .perfil-avatar-opt span {
+    font-size: 11px !important;
+  }
+
+  /* Barra de navegación inferior flotante estilo app nativa (Glass Pill Dock) */
+  .asissta-bottom-nav {
+    left: 12px !important;
+    right: 12px !important;
+    bottom: max(10px, env(safe-area-inset-bottom)) !important;
+    border-radius: 22px !important;
+    border: 1px solid rgb(var(--c-outline-variant) / 0.9) !important;
+    padding: 6px 8px !important;
+    min-height: 66px !important;
+    background: var(--bottom-nav-bg) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    box-shadow: 0 14px 34px -6px rgba(15, 23, 42, 0.22), 0 2px 8px rgba(15, 23, 42, 0.08) !important;
+  }
+
+  .asissta-bottom-nav a,
+  .asissta-bottom-nav button {
+    border-radius: 16px !important;
+    min-height: 50px !important;
+  }
+
+  /* Modales como Bottom Sheet deslizable desde abajo en celular */
+  [role="dialog"]:not(#asissta-prefs-drawer) {
+    align-items: flex-end !important;
+    padding: 0 !important;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+
+  [role="dialog"]:not(#asissta-prefs-drawer) > div {
+    max-width: 100% !important;
+    width: 100% !important;
+    max-height: 90dvh !important;
+    border-radius: 24px 24px 0 0 !important;
+    border-bottom: none !important;
+    padding-bottom: max(14px, env(safe-area-inset-bottom)) !important;
+    animation: asisstaSheetUp 0.26s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+    position: relative;
+  }
+
+  [role="dialog"]:not(#asissta-prefs-drawer) > div::before {
+    content: "";
+    display: block;
+    width: 42px;
+    height: 4px;
+    border-radius: 9999px;
+    background: rgb(var(--c-outline) / 0.35);
+    margin: 10px auto 2px;
+    flex-shrink: 0;
+  }
+
+  /* Toasts por encima del dock flotante */
+  #toast-feedback,
+  #new-order-toast {
+    bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important;
+    left: 14px !important;
+    right: 14px !important;
+    max-width: none !important;
+    border-radius: 16px !important;
   }
 }

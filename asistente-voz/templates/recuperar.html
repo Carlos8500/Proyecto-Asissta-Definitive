@@ -64,29 +64,29 @@
   </script>
 </head>
 <body class="asissta-auth-bg font-body-md text-body-md text-on-surface min-h-[100dvh] flex items-center justify-center p-4 sm:p-6">
-  <main class="w-full max-w-md bg-surface-container-lowest rounded-2xl p-6 sm:p-8 shadow-[0_18px_50px_rgba(15,23,42,0.09)] border border-outline-variant/80 asissta-animate-in">
+  <main class="asissta-auth-card w-full max-w-md bg-surface-container-lowest rounded-3xl p-6 sm:p-8 border border-outline-variant/80 asissta-animate-in">
     <div class="flex flex-col w-full gap-5">
       <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-xl bg-surface-container-low border border-outline-variant/80 flex items-center justify-center p-1.5 shadow-sm shrink-0">
+        <div class="w-12 h-12 rounded-2xl bg-primary-fixed/60 border border-primary/20 flex items-center justify-center p-2 shadow-sm shrink-0">
           <img alt="Logo Asissta" class="w-full h-full object-contain" src="/static/logo-asissta.png">
         </div>
         <div class="flex flex-col min-w-0">
-          <span class="font-label-sm text-label-sm uppercase tracking-wider text-primary">Asissta</span>
+          <span class="font-label-sm text-label-sm uppercase tracking-wider text-primary">Correo de Google</span>
           <h1 class="font-headline-md text-headline-md text-on-surface truncate">Recuperar contraseña</h1>
         </div>
       </div>
 
       <p class="font-body-md text-body-md text-on-surface-variant" id="recoverSubtitle">
-        Ingresa tu correo electrónico registrado y te enviaremos un código de 6 dígitos para crear una nueva contraseña.
+        Ingresa tu correo electrónico de Google registrado y te enviaremos un código de 6 dígitos para crear una nueva contraseña.
       </p>
 
       <!-- Paso 1: Solicitar código -->
       <form class="flex flex-col gap-4" id="forgotForm" novalidate="">
         <div class="flex flex-col gap-1.5">
-          <label class="font-label-md text-label-md text-on-surface" for="recoverEmail">Correo electrónico</label>
-          <div class="relative flex items-center">
-            <span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px] pointer-events-none">mail</span>
-            <input autocomplete="email" class="asissta-input w-full min-h-[48px] pl-11 pr-4 py-2.5 rounded-xl bg-surface-container-low text-on-surface placeholder:text-outline font-body-md text-body-md" id="recoverEmail" placeholder="correo@restaurante.mx" required="" type="email">
+          <label class="font-label-md text-label-md text-on-surface" for="recoverEmail">Correo electrónico de Google</label>
+          <div class="asissta-field-wrap relative flex items-center">
+            <span class="asissta-field-icon material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px] pointer-events-none">mail</span>
+            <input autocomplete="email" class="asissta-input w-full min-h-[50px] pl-11 pr-4 py-2.5 rounded-xl bg-surface-container-low text-on-surface placeholder:text-outline font-body-md text-body-md" id="recoverEmail" placeholder="tu_correo@gmail.com" required="" type="email">
           </div>
         </div>
         <div class="hidden rounded-xl p-3 bg-error-container text-on-error-container font-body-sm text-body-sm flex items-center gap-2" id="forgotFeedback">
@@ -222,18 +222,22 @@
           if (data.dev_mode && data.dev_code) {
             resetDevCode.textContent = data.dev_code;
             resetDevBanner.classList.remove('hidden');
+            if (isResend) {
+              showBox(resetFeedback, resetFeedbackIcon, resetFeedbackText, 'Modo local sin SMTP: usa el nuevo código mostrado arriba.', false);
+            } else {
+              resetFeedback.classList.add('hidden');
+            }
+          } else if (data.email_sent === false) {
+            resetDevBanner.classList.add('hidden');
+            showBox(resetFeedback, resetFeedbackIcon, resetFeedbackText, data.email_warning || 'No se pudo enviar el correo. Revisa tu configuración SMTP en .env.', true);
           } else {
             resetDevBanner.classList.add('hidden');
+            showBox(resetFeedback, resetFeedbackIcon, resetFeedbackText, isResend ? 'Enviamos un nuevo código de recuperación. Revisa también Spam.' : 'Código enviado a tu correo. Revisa también tu carpeta de Spam.', false);
           }
           forgotForm.classList.add('hidden');
           recoverSubtitle.classList.add('hidden');
           resetForm.classList.remove('hidden');
           resetForm.classList.add('flex');
-          if (isResend) {
-            showBox(resetFeedback, resetFeedbackIcon, resetFeedbackText, 'Enviamos un nuevo código de recuperación.', false);
-          } else {
-            resetFeedback.classList.add('hidden');
-          }
           resetCode.focus();
         } catch (err) {
           const target = isResend

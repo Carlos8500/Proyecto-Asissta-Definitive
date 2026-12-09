@@ -85,39 +85,87 @@
   </script>
 </head>
 <body class="asissta-auth-bg font-body-md text-body-md text-on-surface min-h-[100dvh] flex items-center justify-center p-4 sm:p-6 lg:p-8">
-  <main class="w-full max-w-md md:max-w-lg lg:max-w-5xl bg-surface-container-lowest rounded-2xl shadow-[0_18px_50px_rgba(15,23,42,0.09)] border border-outline-variant/80 overflow-hidden grid grid-cols-1 lg:grid-cols-12 asissta-animate-in">
+  <main class="asissta-auth-card w-full max-w-md md:max-w-lg lg:max-w-5xl bg-surface-container-lowest rounded-3xl border border-outline-variant/80 overflow-hidden grid grid-cols-1 lg:grid-cols-12 asissta-animate-in">
     <!-- Panel izquierdo de marca (visible en computadora / pantallas grandes) -->
-    <section class="hidden lg:flex lg:col-span-5 asissta-hero-panel text-white p-10 flex-col justify-between">
-      <div class="relative z-10 flex flex-col gap-6">
-        <div class="inline-flex items-center gap-3 bg-white/12 backdrop-blur-md border border-white/20 rounded-2xl px-4 py-2.5 w-fit">
-          <div class="w-9 h-9 rounded-xl bg-white flex items-center justify-center p-1 shadow-sm">
-            <img alt="Logo Asissta" class="w-full h-full object-contain" src="/static/logo-asissta.png">
+    <section class="hidden lg:flex lg:col-span-5 asissta-hero-panel text-white p-9 xl:p-10 flex-col justify-between">
+      <div class="relative z-10 flex flex-col gap-5">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="inline-flex items-center gap-2.5 bg-white/15 backdrop-blur-md border border-white/25 rounded-2xl px-3.5 py-2 w-fit shadow-sm">
+            <div class="w-8 h-8 rounded-xl bg-white flex items-center justify-center p-1 shadow-sm">
+              <img alt="Logo Asissta" class="w-full h-full object-contain" src="/static/logo-asissta.png">
+            </div>
+            <span class="font-headline-sm text-headline-sm tracking-tight text-white">Asissta</span>
           </div>
-          <span class="font-headline-sm text-headline-sm tracking-tight text-white">Asissta</span>
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-400/15 border border-emerald-300/35 backdrop-blur-md">
+            <span aria-hidden="true" class="asissta-voice-bars"><span></span><span></span><span></span><span></span></span>
+            <span class="text-[11px] font-semibold tracking-wide text-emerald-100 uppercase">IA de voz 24/7</span>
+          </div>
         </div>
-        <div class="flex flex-col gap-3 mt-2">
-          <h2 class="font-headline-lg text-[30px] leading-[38px] font-bold tracking-tight text-white">
+
+        <div class="flex flex-col gap-2.5 mt-1">
+          <h2 class="font-headline-lg text-[30px] leading-[37px] font-bold tracking-tight text-white">
             Tu restaurante siempre atendido con IA de voz.
           </h2>
           <p class="text-[14px] leading-relaxed text-sky-100/90">
             Recibe pedidos telefónicos en español e inglés.
           </p>
         </div>
-      </div>
 
-      <div class="relative z-10 flex flex-col gap-3.5 mt-8">
-        <div class="flex items-start gap-3 rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 p-3.5">
-          <span class="material-symbols-outlined text-emerald-300 text-[22px] shrink-0 mt-0.5">support_agent</span>
-          <div>
-            <p class="text-[13px] font-semibold text-white">Hasta 5 llamadas simultáneas</p>
-            <p class="text-[12px] text-sky-100/80">Bilingüe ES/EN con interrupción natural y modificaciones en segunda llamada.</p>
+        <!-- Vista previa persuasiva de llamada convertida en pedido -->
+        <div class="asissta-hero-feature rounded-2xl p-3.5 flex flex-col gap-2.5 mt-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-emerald-200">
+              <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
+              Llamada entrante · ES / EN
+            </span>
+            <span class="px-2 py-0.5 rounded-full bg-white/15 text-[10px] font-semibold text-white">En vivo</span>
+          </div>
+          <p class="text-[12.5px] text-white/95 italic leading-snug">
+            “Hola, quiero 2 pizzas pepperoni y unas papas a domicilio.”
+          </p>
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/15 text-[11.5px]">
+            <span class="inline-flex items-center gap-1 text-emerald-200 font-semibold">
+              <span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+              Registrado en Pedidos
+            </span>
+            <span class="text-sky-100/85 tabular-nums font-medium">~1.8 s</span>
           </div>
         </div>
-        <div class="flex items-start gap-3 rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 p-3.5">
-          <span class="material-symbols-outlined text-cyan-300 text-[22px] shrink-0 mt-0.5">sync</span>
+      </div>
+
+      <div class="relative z-10 flex flex-col gap-3 mt-8">
+        <!-- Indicadores clave de valor -->
+        <div class="grid grid-cols-3 gap-2">
+          <div class="rounded-xl bg-white/10 border border-white/15 px-2.5 py-2 text-center backdrop-blur-sm">
+            <p class="text-[16px] font-extrabold text-white leading-tight">5+</p>
+            <p class="text-[10.5px] text-sky-100/80 mt-0.5">Llamadas</p>
+          </div>
+          <div class="rounded-xl bg-white/10 border border-white/15 px-2.5 py-2 text-center backdrop-blur-sm">
+            <p class="text-[16px] font-extrabold text-white leading-tight">ES/EN</p>
+            <p class="text-[10.5px] text-sky-100/80 mt-0.5">Bilingüe</p>
+          </div>
+          <div class="rounded-xl bg-white/10 border border-white/15 px-2.5 py-2 text-center backdrop-blur-sm">
+            <p class="text-[16px] font-extrabold text-white leading-tight">100%</p>
+            <p class="text-[10.5px] text-sky-100/80 mt-0.5">Tiempo real</p>
+          </div>
+        </div>
+
+        <div class="asissta-hero-feature flex items-start gap-3 rounded-xl p-3">
+          <div class="w-8 h-8 rounded-lg bg-emerald-400/20 border border-emerald-300/30 flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-emerald-300 text-[19px]">support_agent</span>
+          </div>
+          <div>
+            <p class="text-[13px] font-semibold text-white">Hasta 5 llamadas simultáneas</p>
+            <p class="text-[11.5px] text-sky-100/80 leading-snug">Bilingüe ES/EN con interrupción por palabra clave y cambios en segunda llamada.</p>
+          </div>
+        </div>
+        <div class="asissta-hero-feature flex items-start gap-3 rounded-xl p-3">
+          <div class="w-8 h-8 rounded-lg bg-cyan-400/20 border border-cyan-300/30 flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-cyan-300 text-[19px]">sync</span>
+          </div>
           <div>
             <p class="text-[13px] font-semibold text-white">Sincronización instantánea</p>
-            <p class="text-[12px] text-sky-100/80">Pedidos, menú, corte de caja e historial de ventas listos en PC, tablet y celular.</p>
+            <p class="text-[11.5px] text-sky-100/80 leading-snug">Pedidos, menú, corte de caja e historial de ventas listos en PC, tablet y celular.</p>
           </div>
         </div>
       </div>
@@ -126,25 +174,42 @@
     <!-- Panel de formulario -->
     <section class="lg:col-span-7 p-6 sm:p-8 lg:p-11 flex flex-col justify-center">
       <div class="flex flex-col w-full max-w-md mx-auto gap-6">
+        <!-- Selector rápido entre Iniciar sesión y Crear cuenta -->
+        <nav aria-label="Cambiar entre iniciar sesión y registro" class="grid grid-cols-2 p-1 rounded-2xl bg-surface-container-low border border-outline-variant/75">
+          <span aria-current="page" class="min-h-[40px] px-3 rounded-xl bg-surface-container-lowest text-primary font-label-lg text-label-lg shadow-sm inline-flex items-center justify-center gap-1.5">
+            <span class="material-symbols-outlined text-[18px]">login</span>
+            <span>Iniciar sesión</span>
+          </span>
+          <a class="min-h-[40px] px-3 rounded-xl text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg inline-flex items-center justify-center gap-1.5 transition-colors" href="/registro">
+            <span class="material-symbols-outlined text-[18px]">person_add</span>
+            <span>Crear cuenta</span>
+          </a>
+        </nav>
+
         <header class="flex flex-col items-start gap-2">
           <div class="flex items-center gap-3">
-            <div class="w-11 h-11 rounded-xl bg-surface-container-low border border-outline-variant/80 flex items-center justify-center p-1.5 shadow-sm shrink-0">
+            <div class="w-12 h-12 rounded-2xl bg-primary-fixed/60 border border-primary/20 flex items-center justify-center p-2 shadow-sm shrink-0">
               <img alt="Logo Asissta" class="w-full h-full object-contain" src="/static/logo-asissta.png">
             </div>
             <div class="flex flex-col">
-              <span class="font-label-sm text-label-sm uppercase tracking-wider text-primary">Asissta</span>
+              <span class="font-label-sm text-label-sm uppercase tracking-wider text-primary">Bienvenido de nuevo</span>
               <h1 class="font-headline-md text-headline-md text-on-surface tracking-tight">Iniciar sesión</h1>
             </div>
           </div>
-          <p class="font-body-md text-body-md text-on-surface-variant">Control de pedidos, menú y caja en tiempo real</p>
+          <p class="font-body-md text-body-md text-on-surface-variant">Accede a tu panel de pedidos, menú y caja en tiempo real.</p>
         </header>
+
+        <div class="hidden rounded-xl p-3 bg-tertiary-fixed text-on-tertiary-fixed border border-tertiary/25 font-body-sm text-body-sm items-center gap-2 asissta-animate-in" id="login-reset-success-banner">
+          <span class="material-symbols-outlined text-[18px] text-tertiary shrink-0" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+          <span>¡Contraseña actualizada correctamente! Ya puedes iniciar sesión con tu nueva clave.</span>
+        </div>
 
         <form class="flex flex-col gap-4" id="login-form" novalidate="">
           <div class="flex flex-col gap-1.5">
             <label class="font-label-lg text-label-lg text-on-surface" for="username">Correo o usuario</label>
-            <div class="relative flex items-center">
-              <span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px] pointer-events-none">mail</span>
-              <input autocomplete="username" class="asissta-input w-full min-h-[48px] pl-11 pr-4 py-2.5 rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md placeholder:text-outline" id="username" name="username" placeholder="gerente@restaurante.mx" required="" type="text">
+            <div class="asissta-field-wrap relative flex items-center">
+              <span class="asissta-field-icon material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px] pointer-events-none">mail</span>
+              <input autocomplete="username" class="asissta-input w-full min-h-[50px] pl-11 pr-4 py-2.5 rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md placeholder:text-outline" id="username" name="username" placeholder="gerente@restaurante.mx" required="" type="text">
             </div>
             <p class="font-body-sm text-body-sm text-tertiary flex items-center gap-1 hidden" id="username-feedback">
               <span class="material-symbols-outlined text-[15px]" style="font-variation-settings: &quot;FILL&quot; 1;">check_circle</span>
@@ -155,11 +220,14 @@
           <div class="flex flex-col gap-1.5">
             <div class="flex items-center justify-between gap-2 flex-wrap">
               <label class="font-label-lg text-label-lg text-on-surface" for="password">Contraseña</label>
-              <a class="font-label-md text-label-md text-primary hover:text-primary-container transition-colors" href="/recuperar">¿Olvidaste tu contraseña?</a>
+              <a class="font-label-md text-label-md text-primary hover:text-primary-container hover:underline underline-offset-2 transition-colors inline-flex items-center gap-1" href="/recuperar" id="open-forgot-modal-link">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">lock_reset</span>
+                <span>¿Olvidaste tu contraseña?</span>
+              </a>
             </div>
-            <div class="relative flex items-center">
-              <span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px] pointer-events-none">lock</span>
-              <input autocomplete="current-password" class="asissta-input w-full min-h-[48px] pl-11 pr-12 py-2.5 rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md placeholder:text-outline" id="password" name="password" placeholder="Ingresa tu contraseña" required="" type="password">
+            <div class="asissta-field-wrap relative flex items-center">
+              <span class="asissta-field-icon material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px] pointer-events-none">lock</span>
+              <input autocomplete="current-password" class="asissta-input w-full min-h-[50px] pl-11 pr-12 py-2.5 rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md placeholder:text-outline" id="password" name="password" placeholder="Ingresa tu contraseña" required="" type="password">
               <button aria-label="Mostrar u ocultar contraseña" class="absolute right-0.5 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] flex items-center justify-center text-on-surface-variant hover:text-on-surface rounded-lg transition-colors cursor-pointer" id="toggle-password" type="button">
                 <span class="material-symbols-outlined text-[20px]" id="toggle-password-icon">visibility</span>
               </button>
@@ -177,9 +245,9 @@
             </label>
           </div>
 
-          <button class="asissta-btn-gradient w-full min-h-[48px] px-6 py-3 rounded-xl text-on-primary font-label-lg text-label-lg shadow-sm flex items-center justify-center gap-2 cursor-pointer" id="submit-btn" type="submit">
+          <button class="asissta-btn-gradient w-full min-h-[52px] px-6 py-3 rounded-xl text-on-primary font-label-lg text-[15px] shadow-md flex items-center justify-center gap-2 cursor-pointer" id="submit-btn" type="submit">
             <span>Iniciar sesión</span>
-            <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+            <span class="asissta-cta-arrow material-symbols-outlined text-[20px]">arrow_forward</span>
           </button>
         </form>
 
@@ -218,6 +286,114 @@
       </div>
     </section>
   </main>
+
+  <!-- Modal de Recuperación de Contraseña vía Correo de Google (integrado en Login) -->
+  <div aria-labelledby="forgot-modal-title" aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center bg-on-surface/45 backdrop-blur-sm p-4" id="forgot-password-modal" role="dialog">
+    <div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/85 shadow-2xl max-w-md w-full max-h-[92dvh] flex flex-col overflow-hidden asissta-animate-in">
+      <div class="p-5 border-b border-outline-variant flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-primary-fixed text-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]">lock_reset</span>
+          </div>
+          <div class="min-w-0">
+            <h2 class="font-title-md text-title-md text-on-surface truncate" id="forgot-modal-title">Recuperar contraseña</h2>
+            <p class="font-body-sm text-body-sm text-on-surface-variant">Con código enviado a tu correo de Google</p>
+          </div>
+        </div>
+        <button aria-label="Cerrar recuperación de contraseña" class="w-10 h-10 rounded-lg hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer shrink-0" id="btn-close-forgot-modal" type="button">
+          <span class="material-symbols-outlined text-[22px]">close</span>
+        </button>
+      </div>
+
+      <div class="px-5 pt-4 flex items-center gap-2 text-xs font-semibold shrink-0">
+        <span class="px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed border border-primary/25" id="forgot-pill-step1">1. Correo de Google</span>
+        <span class="material-symbols-outlined text-[16px] text-on-surface-variant">chevron_right</span>
+        <span class="px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant/60" id="forgot-pill-step2">2. Código y nueva clave</span>
+      </div>
+
+      <div class="overflow-y-auto p-5 flex flex-col gap-4">
+        <!-- Paso 1: Solicitar código al correo de Google -->
+        <form class="flex flex-col gap-4" id="login-forgot-step1" novalidate="">
+          <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            Ingresa el correo de Google con el que te registraste y te enviaremos un código de 6 dígitos para crear una nueva contraseña.
+          </p>
+          <div class="flex flex-col gap-1.5">
+            <label class="font-label-md text-label-md text-on-surface" for="forgot-email-input">Correo electrónico de Google</label>
+            <div class="asissta-field-wrap relative flex items-center">
+              <span class="asissta-field-icon material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px] pointer-events-none">mail</span>
+              <input autocomplete="email" class="asissta-input w-full min-h-[48px] pl-11 pr-4 py-2.5 rounded-xl bg-surface-container-low text-on-surface placeholder:text-outline font-body-md text-body-md" id="forgot-email-input" placeholder="tu_correo@gmail.com" required="" type="email">
+            </div>
+          </div>
+          <div class="hidden rounded-xl p-3 bg-error-container text-on-error-container font-body-sm text-body-sm flex items-center gap-2" id="forgot-step1-feedback">
+            <span class="material-symbols-outlined text-[18px] shrink-0" id="forgot-step1-feedback-icon">error</span>
+            <span id="forgot-step1-feedback-text"></span>
+          </div>
+          <div class="flex items-center justify-end gap-2 pt-1">
+            <button class="min-h-[44px] px-4 rounded-xl bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors cursor-pointer" id="btn-cancel-forgot-step1" type="button">Cancelar</button>
+            <button class="asissta-btn-gradient flex-1 min-h-[46px] px-4 rounded-xl text-on-primary font-label-lg text-label-lg inline-flex items-center justify-center gap-1.5 shadow-sm cursor-pointer" id="btn-forgot-send-code" type="submit">
+              <span class="material-symbols-outlined text-[18px]">send</span>
+              <span>Enviar código</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Paso 2: Ingresar código recibido en Gmail + nueva contraseña -->
+        <form class="hidden flex-col gap-3.5" id="login-forgot-step2" novalidate="">
+          <div class="rounded-xl bg-surface-container-low border border-outline-variant p-3 flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-primary text-[22px] shrink-0 mt-0.5" style="font-variation-settings: 'FILL' 1;">mark_email_unread</span>
+            <p class="font-body-sm text-body-sm text-on-surface-variant leading-snug">
+              Enviamos un código de 6 dígitos a <strong class="text-on-surface break-all" id="forgot-email-display"></strong>. Revisa tu bandeja de entrada o Spam.
+            </p>
+          </div>
+          <div class="hidden rounded-xl p-3 bg-primary-fixed text-on-primary-fixed font-body-sm text-body-sm flex items-start gap-2" id="forgot-dev-banner">
+            <span class="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5">info</span>
+            <div>
+              <span class="font-semibold">Modo local (SMTP sin configurar):</span> código <strong class="font-mono text-base tracking-widest" id="forgot-dev-code"></strong>
+            </div>
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="font-label-md text-label-md text-on-surface" for="forgot-code-input">Código de verificación (6 dígitos)</label>
+            <input autocomplete="one-time-code" class="asissta-input w-full min-h-[48px] px-4 py-2 rounded-xl bg-surface-container-low text-on-surface text-center font-mono text-lg tracking-[0.4em] placeholder:tracking-normal placeholder:font-sans placeholder:text-sm placeholder:text-outline" id="forgot-code-input" inputmode="numeric" maxlength="6" placeholder="000000" required="" type="text">
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="font-label-md text-label-md text-on-surface" for="forgot-new-pass">Nueva contraseña</label>
+            <div class="asissta-field-wrap relative flex items-center">
+              <span class="asissta-field-icon material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px] pointer-events-none">lock</span>
+              <input autocomplete="new-password" class="asissta-input w-full min-h-[46px] pl-11 pr-12 py-2 rounded-xl bg-surface-container-low text-on-surface placeholder:text-outline font-body-md text-body-md" id="forgot-new-pass" placeholder="Mínimo 6 caracteres" required="" type="password">
+              <button aria-label="Mostrar u ocultar nueva contraseña" class="absolute right-0.5 min-h-[44px] min-w-[44px] flex items-center justify-center text-on-surface-variant hover:text-on-surface cursor-pointer" id="btn-toggle-forgot-pass" type="button">
+                <span class="material-symbols-outlined text-[20px]">visibility</span>
+              </button>
+            </div>
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="font-label-md text-label-md text-on-surface" for="forgot-confirm-pass">Confirmar nueva contraseña</label>
+            <div class="asissta-field-wrap relative flex items-center">
+              <span class="asissta-field-icon material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px] pointer-events-none">lock_reset</span>
+              <input autocomplete="new-password" class="asissta-input w-full min-h-[46px] pl-11 pr-4 py-2 rounded-xl bg-surface-container-low text-on-surface placeholder:text-outline font-body-md text-body-md" id="forgot-confirm-pass" placeholder="Repite tu nueva contraseña" required="" type="password">
+            </div>
+          </div>
+          <div class="hidden rounded-xl p-3 font-body-sm text-body-sm flex items-center gap-2" id="forgot-step2-feedback">
+            <span class="material-symbols-outlined text-[18px] shrink-0" id="forgot-step2-feedback-icon">info</span>
+            <span id="forgot-step2-feedback-text"></span>
+          </div>
+          <button class="asissta-btn-gradient w-full min-h-[48px] px-4 rounded-xl text-on-primary font-label-lg text-label-lg inline-flex items-center justify-center gap-1.5 shadow-sm cursor-pointer" id="btn-forgot-confirm" type="submit">
+            <span class="material-symbols-outlined text-[18px]">check_circle</span>
+            <span>Restablecer contraseña</span>
+          </button>
+          <div class="flex items-center justify-between gap-2 pt-0.5">
+            <button class="min-h-[40px] px-3 rounded-xl bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-md text-label-md inline-flex items-center gap-1 transition-colors cursor-pointer" id="btn-forgot-back" type="button">
+              <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+              <span>Cambiar correo</span>
+            </button>
+            <button class="min-h-[40px] px-3 rounded-xl bg-surface-container-low hover:bg-surface-container-high text-primary font-label-md text-label-md inline-flex items-center gap-1 transition-colors cursor-pointer" id="btn-forgot-resend" type="button">
+              <span class="material-symbols-outlined text-[16px]">refresh</span>
+              <span>Reenviar código</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
 
   <script>
     (function () {
@@ -382,14 +558,274 @@
           if (data.dev_mode && data.dev_code) {
             loginDevCode.textContent = data.dev_code;
             loginDevBanner.classList.remove('hidden');
+            showLoginVerifyMsg('Modo local sin SMTP: usa el nuevo código mostrado arriba.', false);
+          } else if (data.email_sent === false) {
+            loginDevBanner.classList.add('hidden');
+            showLoginVerifyMsg(data.email_warning || 'No se pudo enviar el correo. Revisa la configuración SMTP en .env.', true);
+          } else {
+            loginDevBanner.classList.add('hidden');
+            showLoginVerifyMsg('Nuevo código enviado a tu correo. Revisa también Spam.', false);
           }
-          showLoginVerifyMsg('Nuevo código enviado a tu correo.', false);
         } catch (err) {
           showLoginVerifyMsg('Error de conexión al reenviar código.', true);
         } finally {
           loginResendBtn.disabled = false;
         }
       });
+
+      // ============================================================
+      //  Modal de Recuperación de Contraseña vía Correo de Google
+      // ============================================================
+      const forgotModal = document.getElementById('forgot-password-modal');
+      const openForgotLink = document.getElementById('open-forgot-modal-link');
+      const btnCloseForgotModal = document.getElementById('btn-close-forgot-modal');
+      const btnCancelForgotStep1 = document.getElementById('btn-cancel-forgot-step1');
+      const forgotPillStep1 = document.getElementById('forgot-pill-step1');
+      const forgotPillStep2 = document.getElementById('forgot-pill-step2');
+      const forgotStep1Form = document.getElementById('login-forgot-step1');
+      const forgotStep2Form = document.getElementById('login-forgot-step2');
+      const forgotEmailInput = document.getElementById('forgot-email-input');
+      const forgotStep1Feedback = document.getElementById('forgot-step1-feedback');
+      const forgotStep1FeedbackIcon = document.getElementById('forgot-step1-feedback-icon');
+      const forgotStep1FeedbackText = document.getElementById('forgot-step1-feedback-text');
+      const btnForgotSendCode = document.getElementById('btn-forgot-send-code');
+      const forgotEmailDisplay = document.getElementById('forgot-email-display');
+      const forgotDevBanner = document.getElementById('forgot-dev-banner');
+      const forgotDevCode = document.getElementById('forgot-dev-code');
+      const forgotCodeInput = document.getElementById('forgot-code-input');
+      const forgotNewPass = document.getElementById('forgot-new-pass');
+      const forgotConfirmPass = document.getElementById('forgot-confirm-pass');
+      const btnToggleForgotPass = document.getElementById('btn-toggle-forgot-pass');
+      const forgotStep2Feedback = document.getElementById('forgot-step2-feedback');
+      const forgotStep2FeedbackIcon = document.getElementById('forgot-step2-feedback-icon');
+      const forgotStep2FeedbackText = document.getElementById('forgot-step2-feedback-text');
+      const btnForgotConfirm = document.getElementById('btn-forgot-confirm');
+      const btnForgotBack = document.getElementById('btn-forgot-back');
+      const btnForgotResend = document.getElementById('btn-forgot-resend');
+      const loginResetSuccessBanner = document.getElementById('login-reset-success-banner');
+      let forgotTargetEmail = '';
+
+      function showForgotBox(box, iconEl, textEl, msg, isError) {
+        if (!box) return;
+        textEl.textContent = msg;
+        iconEl.textContent = isError ? 'error' : 'check_circle';
+        box.className = isError
+          ? 'rounded-xl p-3 bg-error-container text-on-error-container font-body-sm text-body-sm flex items-center gap-2'
+          : 'rounded-xl p-3 bg-tertiary-fixed text-on-tertiary-fixed font-body-sm text-body-sm flex items-center gap-2';
+      }
+
+      function setForgotStep(step) {
+        if (step === 1) {
+          forgotStep1Form.classList.remove('hidden');
+          forgotStep1Form.classList.add('flex');
+          forgotStep2Form.classList.add('hidden');
+          forgotStep2Form.classList.remove('flex');
+          forgotPillStep1.className = 'px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed border border-primary/25';
+          forgotPillStep2.className = 'px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant/60';
+        } else {
+          forgotStep1Form.classList.add('hidden');
+          forgotStep1Form.classList.remove('flex');
+          forgotStep2Form.classList.remove('hidden');
+          forgotStep2Form.classList.add('flex');
+          forgotPillStep1.className = 'px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed border border-tertiary/25';
+          forgotPillStep2.className = 'px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed border border-primary/25';
+        }
+      }
+
+      function openForgotModal() {
+        if (!forgotModal) return;
+        forgotStep1Feedback.classList.add('hidden');
+        forgotStep2Feedback.classList.add('hidden');
+        forgotDevBanner.classList.add('hidden');
+        forgotCodeInput.value = '';
+        forgotNewPass.value = '';
+        forgotConfirmPass.value = '';
+        forgotNewPass.type = 'password';
+        forgotConfirmPass.type = 'password';
+        if (btnToggleForgotPass) {
+          const ic = btnToggleForgotPass.querySelector('span');
+          if (ic) ic.textContent = 'visibility';
+        }
+        const typed = usernameInput ? usernameInput.value.trim() : '';
+        if (typed && typed.includes('@')) {
+          forgotEmailInput.value = typed;
+        }
+        setForgotStep(1);
+        forgotModal.classList.remove('hidden');
+        forgotModal.classList.add('flex');
+        setTimeout(function () { forgotEmailInput.focus(); }, 40);
+      }
+
+      function closeForgotModal() {
+        if (!forgotModal) return;
+        forgotModal.classList.add('hidden');
+        forgotModal.classList.remove('flex');
+      }
+
+      if (openForgotLink) {
+        openForgotLink.addEventListener('click', function (e) {
+          e.preventDefault();
+          openForgotModal();
+        });
+      }
+      if (btnCloseForgotModal) btnCloseForgotModal.addEventListener('click', closeForgotModal);
+      if (btnCancelForgotStep1) btnCancelForgotStep1.addEventListener('click', closeForgotModal);
+      if (forgotModal) {
+        forgotModal.addEventListener('click', function (e) {
+          if (e.target === forgotModal) closeForgotModal();
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && forgotModal && !forgotModal.classList.contains('hidden')) {
+          closeForgotModal();
+        }
+      });
+      if (btnToggleForgotPass) {
+        btnToggleForgotPass.addEventListener('click', function () {
+          const isPass = forgotNewPass.type === 'password';
+          forgotNewPass.type = isPass ? 'text' : 'password';
+          forgotConfirmPass.type = isPass ? 'text' : 'password';
+          const ic = btnToggleForgotPass.querySelector('span');
+          if (ic) ic.textContent = isPass ? 'visibility_off' : 'visibility';
+        });
+      }
+      if (btnForgotBack) {
+        btnForgotBack.addEventListener('click', function () {
+          forgotStep1Feedback.classList.add('hidden');
+          setForgotStep(1);
+          forgotEmailInput.focus();
+        });
+      }
+
+      async function sendForgotCode(correo, isResend) {
+        const btn = isResend ? btnForgotResend : btnForgotSendCode;
+        btn.disabled = true;
+        btn.classList.add('opacity-75');
+        try {
+          const res = await fetch('/api/auth/forgot-password', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ correo: correo })
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            if (isResend) {
+              showForgotBox(forgotStep2Feedback, forgotStep2FeedbackIcon, forgotStep2FeedbackText, data.error || 'No se pudo reenviar el código.', true);
+            } else {
+              showForgotBox(forgotStep1Feedback, forgotStep1FeedbackIcon, forgotStep1FeedbackText, data.error || 'No se pudo enviar el código.', true);
+            }
+            return;
+          }
+          forgotTargetEmail = data.correo || correo;
+          forgotEmailDisplay.textContent = forgotTargetEmail;
+          if (data.dev_mode && data.dev_code) {
+            forgotDevCode.textContent = data.dev_code;
+            forgotDevBanner.classList.remove('hidden');
+            showForgotBox(forgotStep2Feedback, forgotStep2FeedbackIcon, forgotStep2FeedbackText, 'Modo local sin SMTP: usa el código mostrado arriba.', false);
+          } else if (data.email_sent === false) {
+            forgotDevBanner.classList.add('hidden');
+            showForgotBox(forgotStep2Feedback, forgotStep2FeedbackIcon, forgotStep2FeedbackText, data.email_warning || 'No se pudo enviar el correo. Revisa la configuración SMTP en .env.', true);
+          } else {
+            forgotDevBanner.classList.add('hidden');
+            showForgotBox(
+              forgotStep2Feedback,
+              forgotStep2FeedbackIcon,
+              forgotStep2FeedbackText,
+              isResend ? 'Nuevo código enviado a tu correo de Google. Revisa también Spam.' : 'Código enviado a tu correo de Google. Revisa también Spam.',
+              false
+            );
+          }
+          setForgotStep(2);
+          setTimeout(function () { forgotCodeInput.focus(); }, 40);
+        } catch (err) {
+          if (isResend) {
+            showForgotBox(forgotStep2Feedback, forgotStep2FeedbackIcon, forgotStep2FeedbackText, 'Error de conexión con el servidor.', true);
+          } else {
+            showForgotBox(forgotStep1Feedback, forgotStep1FeedbackIcon, forgotStep1FeedbackText, 'Error de conexión con el servidor.', true);
+          }
+        } finally {
+          btn.disabled = false;
+          btn.classList.remove('opacity-75');
+        }
+      }
+
+      if (forgotStep1Form) {
+        forgotStep1Form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          forgotStep1Feedback.classList.add('hidden');
+          const correo = forgotEmailInput.value.trim();
+          if (!correo || !correo.includes('@')) {
+            showForgotBox(forgotStep1Feedback, forgotStep1FeedbackIcon, forgotStep1FeedbackText, 'Ingresa un correo electrónico de Google válido.', true);
+            forgotEmailInput.focus();
+            return;
+          }
+          sendForgotCode(correo, false);
+        });
+      }
+
+      if (btnForgotResend) {
+        btnForgotResend.addEventListener('click', function () {
+          if (forgotTargetEmail) sendForgotCode(forgotTargetEmail, true);
+        });
+      }
+
+      if (forgotStep2Form) {
+        forgotStep2Form.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const codigo = forgotCodeInput.value.trim();
+          const pass1 = forgotNewPass.value;
+          const pass2 = forgotConfirmPass.value;
+          if (!codigo || codigo.length < 6) {
+            showForgotBox(forgotStep2Feedback, forgotStep2FeedbackIcon, forgotStep2FeedbackText, 'Ingresa el código de 6 dígitos enviado a tu correo.', true);
+            forgotCodeInput.focus();
+            return;
+          }
+          if (pass1.length < 6) {
+            showForgotBox(forgotStep2Feedback, forgotStep2FeedbackIcon, forgotStep2FeedbackText, 'La nueva contraseña debe tener al menos 6 caracteres.', true);
+            forgotNewPass.focus();
+            return;
+          }
+          if (pass1 !== pass2) {
+            showForgotBox(forgotStep2Feedback, forgotStep2FeedbackIcon, forgotStep2FeedbackText, 'Las contraseñas no coinciden.', true);
+            forgotConfirmPass.focus();
+            return;
+          }
+          btnForgotConfirm.disabled = true;
+          btnForgotConfirm.classList.add('opacity-75');
+          try {
+            const res = await fetch('/api/auth/reset-password', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                correo: forgotTargetEmail,
+                codigo: codigo,
+                password_nueva: pass1
+              })
+            });
+            const data = await res.json();
+            if (!res.ok) {
+              showForgotBox(forgotStep2Feedback, forgotStep2FeedbackIcon, forgotStep2FeedbackText, data.error || 'No se pudo restablecer la contraseña.', true);
+              return;
+            }
+            closeForgotModal();
+            clearError();
+            if (usernameInput && forgotTargetEmail) usernameInput.value = forgotTargetEmail;
+            if (passwordInput) {
+              passwordInput.value = '';
+              passwordInput.focus();
+            }
+            if (loginResetSuccessBanner) {
+              loginResetSuccessBanner.classList.remove('hidden');
+              loginResetSuccessBanner.classList.add('flex');
+            }
+          } catch (err) {
+            showForgotBox(forgotStep2Feedback, forgotStep2FeedbackIcon, forgotStep2FeedbackText, 'Error de conexión con el servidor.', true);
+          } finally {
+            btnForgotConfirm.disabled = false;
+            btnForgotConfirm.classList.remove('opacity-75');
+          }
+        });
+      }
     })();
   </script>
 </body>

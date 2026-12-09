@@ -82,39 +82,69 @@
   </script>
 </head>
 <body class="asissta-auth-bg font-body-md text-body-md text-on-surface min-h-[100dvh] flex items-center justify-center p-4 sm:p-6 lg:p-8">
-  <main class="w-full max-w-md md:max-w-lg lg:max-w-5xl bg-surface-container-lowest rounded-2xl shadow-[0_18px_50px_rgba(15,23,42,0.09)] border border-outline-variant/80 overflow-hidden grid grid-cols-1 lg:grid-cols-12 asissta-animate-in">
+  <main class="asissta-auth-card w-full max-w-md md:max-w-lg lg:max-w-5xl bg-surface-container-lowest rounded-3xl border border-outline-variant/80 overflow-hidden grid grid-cols-1 lg:grid-cols-12 asissta-animate-in">
     <!-- Panel izquierdo de marca en desktop -->
-    <section class="hidden lg:flex lg:col-span-5 asissta-hero-panel text-white p-10 flex-col justify-between">
-      <div class="relative z-10 flex flex-col gap-6">
-        <div class="inline-flex items-center gap-3 bg-white/12 backdrop-blur-md border border-white/20 rounded-2xl px-4 py-2.5 w-fit">
-          <div class="w-9 h-9 rounded-xl bg-white flex items-center justify-center p-1 shadow-sm">
-            <img alt="Logo Asissta" class="w-full h-full object-contain" src="/static/logo-asissta.png">
+    <section class="hidden lg:flex lg:col-span-5 asissta-hero-panel text-white p-9 xl:p-10 flex-col justify-between">
+      <div class="relative z-10 flex flex-col gap-5">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="inline-flex items-center gap-2.5 bg-white/15 backdrop-blur-md border border-white/25 rounded-2xl px-3.5 py-2 w-fit shadow-sm">
+            <div class="w-8 h-8 rounded-xl bg-white flex items-center justify-center p-1 shadow-sm">
+              <img alt="Logo Asissta" class="w-full h-full object-contain" src="/static/logo-asissta.png">
+            </div>
+            <span class="font-headline-sm text-headline-sm tracking-tight text-white">Asissta</span>
           </div>
-          <span class="font-headline-sm text-headline-sm tracking-tight text-white">Asissta</span>
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-400/15 border border-emerald-300/35 backdrop-blur-md">
+            <span aria-hidden="true" class="asissta-voice-bars"><span></span><span></span><span></span><span></span></span>
+            <span class="text-[11px] font-semibold tracking-wide text-emerald-100 uppercase">Listo en 1 min</span>
+          </div>
         </div>
-        <div class="flex flex-col gap-3 mt-2">
-          <h2 class="font-headline-lg text-[30px] leading-[38px] font-bold tracking-tight text-white">
+
+        <div class="flex flex-col gap-2.5 mt-1">
+          <h2 class="font-headline-lg text-[30px] leading-[37px] font-bold tracking-tight text-white">
             Configura tu equipo en menos de un minuto.
           </h2>
           <p class="text-[14px] leading-relaxed text-sky-100/90">
             Crea perfiles diferenciados para Administrador y Colaboradores con verificación de correo y acceso seguro desde computadora, tablet o celular.
           </p>
         </div>
-      </div>
 
-      <div class="relative z-10 flex flex-col gap-3.5 mt-8">
-        <div class="flex items-start gap-3 rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 p-3.5">
-          <span class="material-symbols-outlined text-emerald-300 text-[22px] shrink-0 mt-0.5">storefront</span>
-          <div>
-            <p class="text-[13px] font-semibold text-white">Panel de Administrador completo</p>
-            <p class="text-[12px] text-sky-100/80">Menú, categorías, filtros, colaboradores, corte de caja e historial de ventas.</p>
+        <!-- Mini mapa de inicio rápido en 3 pasos -->
+        <div class="asissta-hero-feature rounded-2xl p-3.5 flex flex-col gap-2.5 mt-1">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-sky-100/85">Cómo empezar</span>
+          <div class="flex flex-col gap-2 text-[12.5px] text-white/95">
+            <div class="flex items-center gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-emerald-400/25 border border-emerald-300/45 text-emerald-200 text-[11px] font-bold inline-flex items-center justify-center shrink-0">1</span>
+              <span>Ingresa tus datos y elige tu rol</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-cyan-400/25 border border-cyan-300/45 text-cyan-200 text-[11px] font-bold inline-flex items-center justify-center shrink-0">2</span>
+              <span>Confirma el código de 6 dígitos en tu correo</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-white/20 border border-white/35 text-white text-[11px] font-bold inline-flex items-center justify-center shrink-0">3</span>
+              <span>Atiende pedidos por voz IA al instante</span>
+            </div>
           </div>
         </div>
-        <div class="flex items-start gap-3 rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 p-3.5">
-          <span class="material-symbols-outlined text-cyan-300 text-[22px] shrink-0 mt-0.5">badge</span>
+      </div>
+
+      <div class="relative z-10 flex flex-col gap-3 mt-8">
+        <div class="asissta-hero-feature flex items-start gap-3 rounded-xl p-3">
+          <div class="w-8 h-8 rounded-lg bg-emerald-400/20 border border-emerald-300/30 flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-emerald-300 text-[19px]">storefront</span>
+          </div>
+          <div>
+            <p class="text-[13px] font-semibold text-white">Panel de Administrador completo</p>
+            <p class="text-[11.5px] text-sky-100/80 leading-snug">Menú, categorías, filtros, colaboradores, corte de caja e historial de ventas.</p>
+          </div>
+        </div>
+        <div class="asissta-hero-feature flex items-start gap-3 rounded-xl p-3">
+          <div class="w-8 h-8 rounded-lg bg-cyan-400/20 border border-cyan-300/30 flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-cyan-300 text-[19px]">badge</span>
+          </div>
           <div>
             <p class="text-[13px] font-semibold text-white">Panel de Pedidos para Colaborador</p>
-            <p class="text-[12px] text-sky-100/80">Atención inmediata de comandas telefónicas y captura manual filtrada por categoría.</p>
+            <p class="text-[11.5px] text-sky-100/80 leading-snug">Atención inmediata de comandas telefónicas y captura manual filtrada por categoría.</p>
           </div>
         </div>
       </div>
@@ -123,41 +153,60 @@
     <!-- Formulario de registro -->
     <section class="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-center">
       <div class="flex flex-col w-full max-w-md mx-auto">
-        <div class="flex items-center gap-3 mb-3">
-          <div class="w-11 h-11 rounded-xl bg-surface-container-low border border-outline-variant/80 flex items-center justify-center p-1.5 shadow-sm shrink-0">
+        <!-- Selector rápido entre Iniciar sesión y Crear cuenta -->
+        <nav aria-label="Cambiar entre iniciar sesión y registro" class="grid grid-cols-2 p-1 rounded-2xl bg-surface-container-low border border-outline-variant/75 mb-5">
+          <a class="min-h-[40px] px-3 rounded-xl text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg inline-flex items-center justify-center gap-1.5 transition-colors" href="/login">
+            <span class="material-symbols-outlined text-[18px]">login</span>
+            <span>Iniciar sesión</span>
+          </a>
+          <span aria-current="page" class="min-h-[40px] px-3 rounded-xl bg-surface-container-lowest text-primary font-label-lg text-label-lg shadow-sm inline-flex items-center justify-center gap-1.5">
+            <span class="material-symbols-outlined text-[18px]">person_add</span>
+            <span>Crear cuenta</span>
+          </span>
+        </nav>
+
+        <div class="flex items-center gap-3 mb-2">
+          <div class="w-12 h-12 rounded-2xl bg-primary-fixed/60 border border-primary/20 flex items-center justify-center p-2 shadow-sm shrink-0">
             <img alt="Logo Asissta" class="w-full h-full object-contain" src="/static/logo-asissta.png">
           </div>
           <div class="flex flex-col min-w-0">
-            <span class="font-label-sm text-label-sm uppercase tracking-wider text-primary">Asissta</span>
+            <span class="font-label-sm text-label-sm uppercase tracking-wider text-primary">Nuevo acceso</span>
             <h1 class="font-headline-md text-headline-md text-on-surface truncate">Crear cuenta</h1>
           </div>
         </div>
-        <p class="font-body-md text-body-md text-on-surface-variant mb-5">
+        <p class="font-body-md text-body-md text-on-surface-variant mb-4">
           Configura tu acceso para gestionar pedidos telefónicos y menú en tiempo real.
         </p>
+
+        <!-- Indicador visual de progreso en 2 pasos -->
+        <div aria-label="Progreso de registro" class="flex items-center gap-2 text-xs font-semibold mb-4">
+          <span class="px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed border border-primary/25" id="regStepPill1">1. Tus datos</span>
+          <span class="material-symbols-outlined text-[16px] text-on-surface-variant">chevron_right</span>
+          <span class="px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant/60" id="regStepPill2">2. Verificación</span>
+        </div>
 
         <form class="flex flex-col gap-3.5" id="registerForm" novalidate="">
           <div class="flex flex-col gap-1">
             <label class="font-label-md text-label-md text-on-surface" for="fullName">Nombre completo</label>
-            <div class="relative flex items-center">
-              <span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px] pointer-events-none">person</span>
-              <input autocomplete="name" class="asissta-input w-full min-h-[46px] pl-11 pr-4 py-2 rounded-xl bg-surface-container-low text-on-surface placeholder:text-outline font-body-md text-body-md" id="fullName" name="fullName" placeholder="Ej. Sofía Ramírez" required="" type="text">
+            <div class="asissta-field-wrap relative flex items-center">
+              <span class="asissta-field-icon material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px] pointer-events-none">person</span>
+              <input autocomplete="name" class="asissta-input w-full min-h-[48px] pl-11 pr-4 py-2 rounded-xl bg-surface-container-low text-on-surface placeholder:text-outline font-body-md text-body-md" id="fullName" name="fullName" placeholder="Ej. Sofía Ramírez" required="" type="text">
             </div>
           </div>
 
           <div class="flex flex-col gap-1">
             <label class="font-label-md text-label-md text-on-surface" for="email">Correo electrónico</label>
-            <div class="relative flex items-center">
-              <span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px] pointer-events-none">mail</span>
-              <input autocomplete="email" class="asissta-input w-full min-h-[46px] pl-11 pr-4 py-2 rounded-xl bg-surface-container-low text-on-surface placeholder:text-outline font-body-md text-body-md" id="email" name="email" placeholder="correo@restaurante.mx" required="" type="email">
+            <div class="asissta-field-wrap relative flex items-center">
+              <span class="asissta-field-icon material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px] pointer-events-none">mail</span>
+              <input autocomplete="email" class="asissta-input w-full min-h-[48px] pl-11 pr-4 py-2 rounded-xl bg-surface-container-low text-on-surface placeholder:text-outline font-body-md text-body-md" id="email" name="email" placeholder="correo@restaurante.mx" required="" type="email">
             </div>
           </div>
 
           <div class="flex flex-col gap-1">
             <label class="font-label-md text-label-md text-on-surface" for="password">Contraseña</label>
-            <div class="relative flex items-center">
-              <span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px] pointer-events-none">lock</span>
-              <input autocomplete="new-password" class="asissta-input w-full min-h-[46px] pl-11 pr-12 py-2 rounded-xl bg-surface-container-low text-on-surface placeholder:text-outline font-body-md text-body-md" id="password" name="password" placeholder="Mínimo 6 caracteres" required="" type="password">
+            <div class="asissta-field-wrap relative flex items-center">
+              <span class="asissta-field-icon material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px] pointer-events-none">lock</span>
+              <input autocomplete="new-password" class="asissta-input w-full min-h-[48px] pl-11 pr-12 py-2 rounded-xl bg-surface-container-low text-on-surface placeholder:text-outline font-body-md text-body-md" id="password" name="password" placeholder="Mínimo 6 caracteres" required="" type="password">
               <button aria-label="Mostrar contraseña" class="absolute right-0.5 min-h-[44px] min-w-[44px] flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer" id="togglePassword" type="button">
                 <span class="material-symbols-outlined text-[20px]">visibility</span>
               </button>
@@ -177,9 +226,9 @@
 
           <div class="flex flex-col gap-1">
             <label class="font-label-md text-label-md text-on-surface" for="confirmPassword">Confirmar contraseña</label>
-            <div class="relative flex items-center">
-              <span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px] pointer-events-none">lock_reset</span>
-              <input autocomplete="new-password" class="asissta-input w-full min-h-[46px] pl-11 pr-12 py-2 rounded-xl bg-surface-container-low text-on-surface placeholder:text-outline font-body-md text-body-md" id="confirmPassword" name="confirmPassword" placeholder="Repite tu contraseña" required="" type="password">
+            <div class="asissta-field-wrap relative flex items-center">
+              <span class="asissta-field-icon material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px] pointer-events-none">lock_reset</span>
+              <input autocomplete="new-password" class="asissta-input w-full min-h-[48px] pl-11 pr-12 py-2 rounded-xl bg-surface-container-low text-on-surface placeholder:text-outline font-body-md text-body-md" id="confirmPassword" name="confirmPassword" placeholder="Repite tu contraseña" required="" type="password">
               <span class="material-symbols-outlined absolute right-3.5 text-[20px] hidden" id="matchIcon">check_circle</span>
             </div>
             <span class="font-body-sm text-body-sm text-error hidden" id="matchMessage">Las contraseñas no coinciden.</span>
@@ -189,7 +238,7 @@
             <span class="font-label-md text-label-md text-on-surface">Tipo de rol</span>
             <input id="selectedRole" name="role" type="hidden" value="COLABORADOR">
             <div aria-label="Tipo de rol" class="grid grid-cols-1 sm:grid-cols-2 gap-3" role="radiogroup">
-              <button aria-checked="true" class="role-card text-left p-3.5 rounded-xl bg-primary-fixed border-2 border-primary text-on-primary-fixed shadow-sm transition-all min-h-[86px] flex flex-col justify-between cursor-pointer" data-role="COLABORADOR" role="radio" type="button">
+              <button aria-checked="true" class="role-card text-left p-3.5 rounded-xl bg-primary-fixed border-2 border-primary text-on-primary-fixed shadow-sm transition-all min-h-[88px] flex flex-col justify-between cursor-pointer" data-role="COLABORADOR" role="radio" type="button">
                 <div class="flex items-center justify-between w-full mb-1">
                   <span class="role-icon material-symbols-outlined text-[20px] text-primary" style="font-variation-settings: 'FILL' 1;">badge</span>
                   <span class="role-check material-symbols-outlined text-[18px] text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
@@ -199,7 +248,7 @@
                   <span class="role-subtitle font-body-sm text-body-sm text-on-primary-fixed-variant leading-snug">Gestión de pedidos y consulta de menú</span>
                 </div>
               </button>
-              <button aria-checked="false" class="role-card text-left p-3.5 rounded-xl bg-surface-container-low border-2 border-transparent text-on-surface hover:bg-surface-container transition-all min-h-[86px] flex flex-col justify-between cursor-pointer" data-role="ADMINISTRADOR" role="radio" type="button">
+              <button aria-checked="false" class="role-card text-left p-3.5 rounded-xl bg-surface-container-low border-2 border-transparent text-on-surface hover:bg-surface-container transition-all min-h-[88px] flex flex-col justify-between cursor-pointer" data-role="ADMINISTRADOR" role="radio" type="button">
                 <div class="flex items-center justify-between w-full mb-1">
                   <span class="role-icon material-symbols-outlined text-[20px] text-on-surface-variant">storefront</span>
                   <span class="role-check material-symbols-outlined text-[18px] text-on-surface-variant opacity-0">check_circle</span>
@@ -217,9 +266,9 @@
             <span id="feedbackText">Cuenta creada correctamente. Redirigiendo...</span>
           </div>
 
-          <button class="asissta-btn-gradient w-full min-h-[48px] mt-1 px-5 py-3 rounded-xl text-on-primary font-label-lg text-label-lg shadow-sm flex items-center justify-center gap-2 cursor-pointer" id="submitBtn" type="submit">
+          <button class="asissta-btn-gradient w-full min-h-[52px] mt-1 px-5 py-3 rounded-xl text-on-primary font-label-lg text-[15px] shadow-md flex items-center justify-center gap-2 cursor-pointer" id="submitBtn" type="submit">
             <span>Crear cuenta</span>
-            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            <span class="asissta-cta-arrow material-symbols-outlined text-[19px]">arrow_forward</span>
           </button>
         </form>
 
@@ -260,10 +309,14 @@
           </form>
         </div>
 
-        <div class="mt-5 pt-4 border-t border-outline-variant/60 flex items-center justify-center">
-          <a class="min-h-[44px] px-3 flex items-center justify-center font-label-lg text-label-lg text-primary hover:text-primary-container transition-colors" href="/login">
+        <div class="mt-5 pt-4 border-t border-outline-variant/60 flex flex-col items-center gap-3">
+          <a class="min-h-[40px] px-3 flex items-center justify-center font-label-lg text-label-lg text-primary hover:text-primary-container transition-colors" href="/login">
             Ya tengo cuenta, iniciar sesión
           </a>
+          <div class="w-full rounded-xl bg-surface-container-low/90 border border-outline-variant/70 px-3.5 py-2.5 flex items-center justify-center gap-2 text-on-surface-variant">
+            <span class="material-symbols-outlined text-[16px] text-primary shrink-0" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+            <span class="font-body-sm text-body-sm text-center">Verificación por correo · Contraseñas cifradas</span>
+          </div>
         </div>
       </div>
     </section>
@@ -465,7 +518,7 @@
             return;
           }
           if (data.requires_verification) {
-            openVerificationStep(data.correo || correo, data.dev_mode ? data.dev_code : '');
+            openVerificationStep(data.correo || correo, data);
             return;
           }
           showFeedback('Cuenta creada correctamente. Redirigiendo...', false);
@@ -500,18 +553,29 @@
           : 'rounded-xl p-3 bg-tertiary-fixed text-on-tertiary-fixed font-body-sm text-body-sm flex items-center gap-2';
       }
 
-      function openVerificationStep(emailTarget, devCode) {
+      function openVerificationStep(emailTarget, info) {
+        const data = typeof info === 'string' ? { dev_mode: !!info, dev_code: info, email_sent: !info } : (info || {});
         pendingVerifyEmail = emailTarget;
         verifyEmailDisplay.textContent = emailTarget;
-        if (devCode) {
-          verifyDevCode.textContent = devCode;
+        if (data.dev_mode && data.dev_code) {
+          verifyDevCode.textContent = data.dev_code;
           verifyDevBanner.classList.remove('hidden');
+          verifyFeedback.classList.add('hidden');
         } else {
           verifyDevBanner.classList.add('hidden');
+          if (data.email_sent === false) {
+            showVerifyFeedback(data.email_warning || 'No se pudo enviar el correo de verificación. Revisa tu configuración SMTP en .env.', true);
+          } else {
+            showVerifyFeedback('Código enviado a tu correo. Revisa también tu carpeta de Spam.', false);
+          }
         }
         form.classList.add('hidden');
         verifySection.classList.remove('hidden');
         verifySection.classList.add('flex');
+        const pill1 = document.getElementById('regStepPill1');
+        const pill2 = document.getElementById('regStepPill2');
+        if (pill1) pill1.className = 'px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed border border-tertiary/25';
+        if (pill2) pill2.className = 'px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed border border-primary/25';
         verifyCodeInput.focus();
       }
 
@@ -567,8 +631,14 @@
           if (data.dev_mode && data.dev_code) {
             verifyDevCode.textContent = data.dev_code;
             verifyDevBanner.classList.remove('hidden');
+            showVerifyFeedback('Modo local sin SMTP: usa el nuevo código mostrado arriba.', false);
+          } else if (data.email_sent === false) {
+            verifyDevBanner.classList.add('hidden');
+            showVerifyFeedback(data.email_warning || 'No se pudo enviar el correo. Revisa la configuración SMTP en .env.', true);
+          } else {
+            verifyDevBanner.classList.add('hidden');
+            showVerifyFeedback('Te enviamos un nuevo código de verificación. Revisa también Spam.', false);
           }
-          showVerifyFeedback('Te enviamos un nuevo código de verificación.', false);
         } catch (err) {
           showVerifyFeedback('Error de conexión al reenviar código.', true);
         } finally {
