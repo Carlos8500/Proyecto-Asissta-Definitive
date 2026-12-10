@@ -16,24 +16,26 @@ Ver [ARQUITECTURA.md](ARQUITECTURA.md) para diagramas detallados de flujo/seguri
 1. **Atención telefónica automatizada por IA (`bot_restaurante.py` + `ws_voicecall.py` + `llm_consulting_sql.py`):**
    - Contesta llamadas reales vía **Telnyx Call Control V2** e inicia audio bidireccional RTP (`mulaw 8 kHz`).
    - Transcripción y síntesis de voz en streaming con **Deepgram** (`nova-3`/`nova-2` STT multilingüe + voces **Aura-2** en español e inglés).
-   - Soporte de **hasta 5+ llamadas simultáneas**, **barge-in** (interrupción natural cuando el cliente habla), memoria por llamada, identificación por número telefónico y **segunda llamada** para modificar o cancelar pedidos existentes.
+   - Soporte de **hasta 5+ llamadas simultáneas**, **interrupción por palabras clave (ES/EN)** con filtro anti-ruido (`clear`/`mark` en Telnyx), precios hablados exclusivamente en **Pesos Mexicanos (MXN)** en ambos idiomas, memoria por llamada, identificación por número telefónico y **segunda llamada** para modificar o cancelar pedidos existentes.
    - **Firewall SQL + anti-prompt-injection:** lista blanca de tablas/operaciones (`productos`, `categorias`, `clientes`, `pedidos`, `detalle_pedido`, `envios_domicilio`), bloqueo de comandos destructivos o acceso a cuentas/caja, y sanitizador de salida de voz.
-2. **Panel Operativo — Colaboradores y Pedidos (`/empleado`):**
-   - Visualización en tiempo real de pedidos entrantes y manuales con tarjetas por estado (`PENDIENTE`, `TOMADO`, `TERMINADO`, `CANCELADO`), modalidad (`Comer aquí`, `Para llevar`, `Domicilio` con dirección desplegable) y creación/edición manual.
-   - Filtros dinámicos configurables por el Administrador y modal de consulta **Ver Menú** (solo lectura).
+2. **Panel Operativo — Pedidos (`/empleado`, vista inicial para ambos roles):**
+   - Visualización en tiempo real de pedidos entrantes y manuales con tarjetas por estado (`PENDIENTE`, `TOMADO`, `TERMINADO`, `CANCELADO`), botones alineados en una sola fila (**Tomado**, **Terminado**, **Editar**, **Eliminar**), modalidad (`Comer aquí`, `Para llevar`, `Domicilio`) y creación/edición manual.
+   - Filtros dinámicos configurables por el Administrador, consulta **Ver Menú** (solo lectura), **Mi Perfil** para Colaboradores (6 avatares, encuadre y botón **Restablecer**) y **UX/UI dedicada para celulares y tablets** sin alterar la vista de escritorio.
    - **Alertas sonoras configurables** vía Web Audio API cuando entra un pedido nuevo (6 tonos sintetizados, volumen `0–100%` y duración `1–120 s`).
 3. **Panel Administrativo — Administrador (`/dueno`):**
    - **Gestión del Menú:** catálogo con buscador y modales para agregar, editar y eliminar productos y categorías.
    - **Filtros de Pedidos:** activar/desactivar filtros visibles para el equipo operativo.
-   - **Colaboradores:** alta modal, verificación de correo por código de 6 dígitos y baja de personal.
+   - **Colaboradores:** alta modal con verificación por correo real de Google (**Gmail SMTP**) y baja de personal.
    - **Corte de Caja:** arqueo del turno con desglose Restaurante/Domicilio, diferencia de efectivo y cierre histórico.
    - **Historial de Ventas:** filtros por rango de fechas, tipo y estado, KPIs, productos más vendidos y detalle con scroll propio.
    - **Notificaciones Sonoras:** interruptor global, selector de 6 tonos con prueba previa, volumen y duración exacta por teclado (`1–120 s`).
-   - **Mi Perfil:** 6 avatares optimizados o subida de imagen con recorte/encuadre (X, Y, Zoom), edición de nombre y cambio de contraseña en modales.
-4. **Personalización y Accesibilidad Global:**
-   - 5 temas de color (*Azul Asissta*, *Modo Oscuro*, *Terracota Gourmet*, *Esmeralda Fresco*, *Amatista Moderno*) y opciones de accesibilidad (tamaño de texto, alto contraste, espaciado dislexia, foco resaltado y reducción de movimiento).
+   - **Mi Perfil:** 6 avatares optimizados o subida de imagen con encuadre (X, Y, Zoom), botón **Restablecer**, edición de nombre/contraseña y **Eliminar cuenta de Administrador** en modal de 2 pasos (contraseña + código enviado a Gmail).
+4. **Acceso Persuasivo, Landing Page y Accesibilidad Global:**
+   - Ventanas de **Login y Registro** rediseñadas con **recuperación de contraseña en 2 pasos vía correo de Google (Gmail SMTP)** y script `asistente-voz/probar_correo.py`.
+   - **Landing Page comercial** independiente (`Landing_Page_Asissta/`, Node.js + Express + React SSR en puerto `3000`) con video demo en reproducción automática continua, 4 pestañas interactivas y cabeceras `CSP` / `X-Frame-Options: DENY`.
+   - 5 temas de color (*Azul Asissta*, *Modo Oscuro*, *Terracota Gourmet*, *Esmeralda Fresco*, *Amatista Moderno*) y accesibilidad WCAG.
 5. **Seguridad:**
-   - Autenticación por roles (`ADMINISTRADOR`, `COLABORADOR`), hashing seguro de contraseñas, rate limiting en rutas Auth, tokens opcionales para `/webhook` y `/ws`, validación de imágenes y PostgreSQL enlazado a `127.0.0.1:5432`.
+   - Autenticación por roles (`ADMINISTRADOR`, `COLABORADOR`), hashing `scrypt`, rate limiting en rutas Auth/eliminación, comparación en tiempo constante (`hmac.compare_digest`), sanitización de errores HTTP 500 (sin filtrar trazas SQL), tokens opcionales para `/webhook` y `/ws`, validación de imágenes y PostgreSQL enlazado a `127.0.0.1:5432`.
 
 ### Qué quedó pendiente (Backlog futuro)
 - Despliegue permanente en servidor cloud con dominio fijo y certificados TLS gestionados (actualmente se expone con Dev Tunnels / ngrok para pruebas).
@@ -52,7 +54,8 @@ Ver [ARQUITECTURA.md](ARQUITECTURA.md) para diagramas detallados de flujo/seguri
 | **Telefonía y Audio IA** | Telnyx Call Control API V2 (RTP bidireccional), Deepgram STT (`nova-3`/`nova-2`) & TTS (`aura-2`) |
 | **Motor LLM (Tool-Calling SQL)** | API OpenAI-compatible (OpenAI, Anthropic Claude, Groq u Ollama local) |
 | **Base de Datos** | PostgreSQL 17 en Docker (`Docker/init/schema.sql` y `seed.sql`) |
-| **Frontend** | HTML5, Tailwind CSS, JavaScript modular (`asissta-prefs.js`, `asissta-sound.js`), CSS Variables (`asissta-ui.css`), Web Audio API |
+| **Frontend Panel Web** | HTML5, Tailwind CSS, JavaScript modular (`asissta-prefs.js`, `asissta-sound.js`), CSS Variables (`asissta-ui.css`), Web Audio API |
+| **Landing Page Comercial** | Node.js, Express 5, React 19 SSR (`renderToStaticMarkup`), CSS moderno (`Landing_Page_Asissta/`) |
 
 ---
 
@@ -105,6 +108,12 @@ pip install -r asistente-voz/requirements.txt
   cd asistente-voz
   ..\asistente-voz\Scripts\uvicorn.exe ws_voicecall:app --reload --port 8000
   ```
+- **Terminal 3 — Landing Page Comercial (`:3000`):**
+  ```powershell
+  cd Landing_Page_Asissta
+  npm install
+  npm start
+  ```
 
 ### 5. Exponer puertos (para llamadas reales de Telnyx)
 Con VS Code Dev Tunnels o `ngrok`:
@@ -119,8 +128,8 @@ Al inicializar PostgreSQL desde Docker por primera vez, quedan listas las siguie
 
 | Rol | Correo | Contraseña | Acceso al iniciar sesión |
 |---|---|---|---|
-| **Administrador** | `admin@asissta.demo` | `AsisstaAdmin2026!` | `/dueno` (Gestión del Menú, Filtros, Colaboradores, Corte de Caja, Historial de Ventas, Notificaciones, Mi Perfil) + enlace a Pedidos |
-| **Colaborador** | `colaborador@asissta.demo` | `AsisstaColab2026!` | `/empleado` (Panel de Pedidos en tiempo real y consulta de Menú) |
+| **Administrador** | `admin@asissta.demo` | `AsisstaAdmin2026!` | Inicia en Pedidos (`/empleado`) con acceso total a `/dueno` (Gestión del Menú, Filtros, Colaboradores, Corte de Caja, Historial de Ventas, Notificaciones, Mi Perfil + Eliminar cuenta) |
+| **Colaborador** | `colaborador@asissta.demo` | `AsisstaColab2026!` | Inicia en Pedidos (`/empleado`), consulta de Menú y Mi Perfil (sin eliminar cuenta) |
 
 Además, se precargan **6 categorías**, **11 productos**, **4 clientes**, **5 pedidos** (en estados `PENDIENTE`, `TOMADO` y `TERMINADO`, tanto en restaurante como a domicilio) y **1 corte de caja histórico**.
 
